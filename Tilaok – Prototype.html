@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tilaok – Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--cv:#FDF8F2;--cd:#fff;--ink:#4C1D09;--pe:#FCE2BF;--mg:#E18E04;--am:#813C01;--rd:#B92A18;--mu:#7A5C4B;--sg:#E3EDE7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}body{background:#2b1005;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.app{width:390px;height:844px;max-height:100%;background:var(--cv);border:4px solid var(--ink);border-radius:28px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media(max-width:430px){body{background:var(--cv)}.app{width:100%;height:100%;border:0;border-radius:0}}
+header{background:var(--pe);height:56px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1.25px solid var(--ink);flex:none}
+header b{flex:1;font-size:17px}
+.ib{width:44px;height:44px;border:1.25px solid var(--ink);border-radius:12px;background:#fff;font-size:20px;color:var(--ink)}
+main{flex:1;overflow-y:auto;padding:14px 14px 24px}
+nav{display:flex;border-top:1.25px solid var(--ink);background:#fff;flex:none}
+nav button{flex:1;height:56px;border:0;background:none;font-size:10px;font-weight:800;color:var(--mu);letter-spacing:.3px;position:relative}
+nav button.on{color:var(--ink);background:var(--pe)}nav i{display:block;font-style:normal;font-size:18px}
+nav .bd{position:absolute;top:6px;right:16px;background:var(--rd);color:#fff;border-radius:9px;font-size:9px;padding:1px 5px}
+.card{background:#fff;border:1.25px solid var(--ink);border-radius:16px;padding:14px;margin-bottom:14px}
+.row{display:flex;gap:12px}.row>*{flex:1}.sb{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.big{font-size:30px;font-weight:800;line-height:1.1}.mid{font-size:20px;font-weight:800}.mu{color:var(--mu);font-size:12px}.sm{font-size:13px}
+.pill{display:inline-block;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800;white-space:nowrap;border:1px solid rgba(76,29,9,.25)}
+.btn{min-height:44px;border-radius:12px;border:1.25px solid var(--ink);background:var(--ink);color:var(--cv);font-weight:800;font-size:14px;padding:0 14px}
+.btn.alt{background:#fff;color:var(--ink)}.btn.gold{background:var(--mg);color:var(--ink)}.btn.full{width:100%}
+input,select,textarea{width:100%;min-height:44px;border:1.25px solid var(--ink);border-radius:12px;padding:0 12px;font-size:15px;background:#fff;color:var(--ink)}
+label{font-size:12px;font-weight:800;color:var(--mu);display:block;margin:10px 0 4px}
+.strip{display:flex;justify-content:space-between;margin-bottom:14px}
+.dy{width:46px;height:70px;border-radius:14px;border:1.25px solid transparent;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;color:var(--mu);font-weight:600}
+.dy.on{background:var(--pe);border-color:var(--ink);color:var(--ink)}.dy b{font-size:16px;color:var(--ink)}
+.dot{width:10px;height:10px;border-radius:50%;background:transparent}.dot.l{background:var(--ink)}.dot.f{background:var(--am)}.dot.p{border:1.5px dashed var(--ink)}
+.ov{position:absolute;inset:0;background:rgba(76,29,9,.55);z-index:20;display:flex;align-items:flex-end}
+.sheet{background:var(--cv);border-radius:24px 24px 0 0;border-top:1.25px solid var(--ink);padding:18px 16px 22px;width:100%;max-height:90%;overflow-y:auto}
+.dr{position:absolute;top:0;bottom:0;left:0;width:78%;background:var(--cv);border-right:1.25px solid var(--ink);z-index:30;padding:20px 12px;display:flex;flex-direction:column;gap:6px}
+.dr button{min-height:48px;text-align:left;border:0;border-radius:12px;background:none;font-size:15px;font-weight:600;padding:0 12px;color:var(--ink)}.dr button:active{background:var(--pe)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;padding:0 14px;border:1.25px solid var(--ink);border-radius:99px;background:#fff;font-weight:600;font-size:13px;color:var(--ink)}.chip.on{background:var(--ink);color:var(--cv)}
+.bar{height:8px;background:var(--pe);border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%}
+.tg{position:absolute;left:20px;right:20px;bottom:76px;background:var(--ink);color:#fff;padding:12px;border-radius:12px;font-size:13px;text-align:center;z-index:40}
+.wr{background:#fff7e8;border:1px solid var(--mg);border-radius:10px;padding:8px 10px;font-size:12px;margin-top:6px}
+.tab{display:flex;gap:8px;margin-bottom:12px}.tab button{flex:1}
+.cam{height:200px;background:#1c0a03;border-radius:16px;position:relative;margin-bottom:12px;display:flex;align-items:center;justify-content:center;color:#d9c3ae;font-size:12px}
+.cam:after{content:"";position:absolute;inset:36px 70px;border:2px solid var(--mg);border-radius:10px}
+.tag{width:190px;margin:0 auto 12px;border:2px solid var(--ink);border-radius:12px;padding:14px;background:#fff;text-align:center}
+.tag div{display:flex;justify-content:center}.tag b{display:block;margin-top:8px;font-size:18px;letter-spacing:1px}
+.ldg{padding:28px 24px 22px;text-align:center;background:#fef6e9;border-bottom:1.25px solid var(--ink)}
+</style></head><body><div class="app" id="app"></div>
+<script>
+const $=s=>document.querySelector(s),A=$('#app');
+const ST={ok:['#E3EDE7','#4C1D09'],low:['#E18E04','#4C1D09'],drop:['#FCE2BF','#4C1D09'],dan:['#813C01','#fff'],em:['#B92A18','#fff']};
+const pill=(t,k)=>`<span class="pill" style="background:${ST[k][0]};color:${ST[k][1]}">${t}</span>`;
+const T0=new Date(2026,10,8),fd=n=>{const d=new Date(T0);d.setDate(d.getDate()+n);return d.toLocaleDateString('en',{month:'short',day:'numeric'})};
+const THI=(t,h)=>(1.8*t+32)-(0.55-0.0055*h)*(1.8*t-26);
+const Z=x=>x<70?{n:'COMFORT',k:'ok',s:'Hens are comfortable',tip:'Keep routine going'}:x<76?{n:'ALERT',k:'low',s:'Getting warm for hens',tip:'Refresh water, watch panting'}:x<=81?{n:'DANGER',k:'dan',s:'Too hot & humid for hens',tip:'Check waterers, run fans, shift feeding'}:{n:'EXTREME',k:'em',s:'Dangerous heat for hens',tip:'Cool the house now, add water'};
+const sin=i=>Math.sin(i*1.7);
+const S={role:'Owner',scr:'login',menu:0,sel:29,hens:3000,liveBefore:3001,lead:2,farm:'Sample Layer Farm',town:'Nagcarlan, Laguna',flock:'Flock A',feedBefore:2330,deliv:0,offline:true,
+ w:{t:28,h:80,c:'Partly cloudy',wd:9,fc:[[32,78],[29,72],[28,70],[26,65]]},dis:new Set(),hist:[],aTab:0,logOpen:0,confirm:0,
+ days:[...Array(30)].map((_,i)=>{const hot=i>=25;return{rate:i==29?88.2:i<25?91.6+.12*sin(i):[91.6,91.5,91.7,91.6][i-25],feed:i==29?330:i<25?335+2*sin(i):322,t:hot?(i==25?27:28):22,h:hot?(i==25?78:80):60,mort:i==29?1:0,eggs:0}}),
+ stock:{ca:{n:'Calcium / Shell Grit',kg:120,use:25,lead:4},gr:{n:'Grower Crumble',kg:800,use:40,lead:3}},
+ hl:[{id:'26A-0101',c:'Green',leg:'Left',house:'House 1 · Row A',age:'43 wks',tl:['Today · Normal eating, laying well','Nov 6 · Routine health check'],next:'Nov 12'},
+ {id:'26A-0102',c:'Yellow',leg:'Left',house:'House 1 · Row A',age:'43 wks',tl:['Today · Low appetite noted','Nov 7 · Moved to observation'],next:'Nov 10'},
+ {id:'26A-0104',c:'Red',leg:'Right',house:'House 1 · Row B',age:'43 wks',tl:['Today · Medication dose given','Nov 6 · Panting reported'],next:'Nov 9'}],hs:2,hOpen:0,sq:''};
+S.days.forEach(d=>d.eggs=Math.round(d.rate/100*3000));
+const CC={Green:['#3E8E5A','Active Layer'],Yellow:['#E8C230','Observation'],Red:['#B92A18','Medication'],Blue:['#2F6FB5','New Batch']};
+const avgF=()=>S.days.slice(23).reduce((a,d)=>a+d.feed,0)/7;
+const avgR=i=>{const a=S.days.slice(Math.max(0,i-7),i);return a.reduce((s,d)=>s+d.rate,0)/a.length};
+const dropAt=i=>avgR(i)-S.days[i].rate;
+const feedKg=()=>S.feedBefore-S.days[29].feed+S.deliv;
+function items(){const m={n:'Layer Mash',kg:feedKg(),use:avgF(),lead:S.lead,id:'mash'};
+ return [m,...Object.entries(S.stock).map(([id,o])=>({...o,id}))].map(o=>{o.d=o.kg/o.use;o.by=Math.max(0,Math.floor(o.d-o.lead-1));o.st=o.d<=o.lead+1?['ORDER NOW','em']:o.d<=7?['LOW STOCK','low']:['OK','ok'];o.u=o.d-o.lead;return o}).sort((a,b)=>a.u-b.u)}
+function alerts(){const a=[],d=S.days[29],z=Z(THI(d.t,d.h)),dr=dropAt(29);
+ if(z.n!='COMFORT'&&z.n!='ALERT')a.push({k:'heat'+z.n,t:'Heat Stress: '+z.n[0]+z.n.slice(1).toLowerCase(),s:`${d.t}°C · ${d.h}% humidity — ${z.s}`,p:pill(z.n=='EXTREME'?'EMERGENCY':'DANGER · HIGH HEAT',z.k)});
+ if(dr>3)a.push({k:'drop'+dr.toFixed(1),t:`Egg Output Down ${dr.toFixed(1)}%`,s:'Below your 7-day average',p:pill('EGG DROP','drop')});
+ items().forEach(o=>{if(o.st[1]!='ok')a.push({k:o.id+o.st[0],t:`${o.n} · ${o.st[0]=='LOW STOCK'?'Low stock':'Order now'}`,s:`${o.kg.toFixed(0)} kg · ${o.d.toFixed(1)} days left`,p:pill(o.st[0]=='LOW STOCK'?'LOW STOCK':'EMERGENCY · ORDER NOW',o.st[1])})});
+ (S.issues||[]).forEach(x=>a.push(x));return a.filter(x=>!S.dis.has(x.k))}
+const go=s=>{S.scr=s;S.menu=0;S.modal=null;render()};
+function toast(t){const e=document.createElement('div');e.className='tg';e.textContent=t;A.appendChild(e);setTimeout(()=>e.remove(),2200)}
+function render(){if(S.scr=='login')return A.innerHTML=login();
+ const T={home:'Dashboard',log:"Today's Log",hens:'Chickens',stock:'Stocks',alerts:'Alerts',setup:'Farm Setup'};
+ const n=alerts().length;
+ A.innerHTML=`<header><button class="ib" onclick="S.menu=1;render()">☰</button><b>${T[S.scr]}</b>${S.offline?'<span class="mu">Offline mode</span>':''}</header><main id="m">${({home,log,hens,stock,alerts:alr,setup})[S.scr]()}</main>
+ <nav>${[['home','⌂','HOME'],['log','✎','LOG'],['hens','◍','CHICKENS'],['stock','▤','STOCKS'],['alerts','!','ALERTS']].map(([k,i,l])=>`<button class="${S.scr==k?'on':''}" onclick="go('${k}')"><i>${i}</i>${l}${k=='alerts'&&n?`<span class="bd">${n}</span>`:''}</button>`).join('')}</nav>
+ ${S.menu?`<div class="ov" style="z-index:25" onclick="S.menu=0;render()"></div><div class="dr"><div style="padding:8px 12px">${logo(44)}<b style="font-size:20px;letter-spacing:1px;display:block;text-align:center">TILAOK</b></div><span class="mu" style="padding:0 12px 8px">${S.farm} · ${S.role}</span>${[['home','Dashboard (Home)'],['hens','Chickens'],['stock','Stocks'],['log','Daily Log'],['alerts','Alerts'],...(S.role=='Owner'?[['setup','Farm Setup']]:[])].map(([k,l])=>`<button onclick="go('${k}')">${l}</button>`).join('')}<button style="margin-top:auto;color:var(--rd)" onclick="S.scr='login';render()">Sign Out</button></div>`:''}
+ ${S.modal||''}`;
+ if(S.after){S.after();S.after=null}}
+function login(){return`<div class="ldg">${logo(84)}<h1 style="font-size:34px;font-weight:800;letter-spacing:2px;margin-top:6px">TILAOK</h1><p class="sm" style="margin-top:2px;font-weight:600">Catch heat stress &amp; egg drops early</p></div>
+<div style="padding:20px 18px"><div class="card"><div class="tab">${['Owner','Caretaker'].map(r=>`<button class="chip ${S.role==r?'on':''}" onclick="S.role='${r}';render()">${r}</button>`).join('')}</div><label>Email</label><input value="demo@tilaok.ph"><label>Password</label><input type="password" value="tilaok2026"><div style="height:16px"></div><button class="btn full" onclick="go('home');loadW()">Sign In</button></div><p class="mu" style="text-align:center">Demo credentials pre-filled</p></div>`}
+let LG=0;function logo(w){const m='lm'+(LG++);return`<svg width="${w}" height="${Math.round(w*1.5)}" viewBox="690 350 560 860" role="img" aria-label="Tilaok logo" style="display:block;margin:0 auto"><defs><mask id="${m}" maskUnits="userSpaceOnUse" x="690" y="350" width="560" height="860"><rect x="690" y="350" width="560" height="860" fill="#fff"/><polyline points="680,1042 890,835 985,928 1230,685" fill="none" stroke="#000" stroke-width="66" stroke-linejoin="miter" stroke-miterlimit="10"/></mask></defs><path mask="url(#${m})" fill="#E18E04" d="M965,525C1050,525 1125,600 1190,760C1215,830 1225,880 1225,915C1225,1070 1110,1185 965,1185C860,1185 780,1120 735,1040C715,1000 708,950 708,910C708,780 790,525 965,525Z"/><path fill="#B92A18" d="M860,533C835,515 828,490 822,455C818,435 818,420 825,418C860,412 895,430 916,457C920,430 912,400 913,382C915,365 930,366 945,368C985,375 1005,410 1016,455C1030,435 1040,415 1055,408C1085,398 1112,420 1112,455C1110,490 1095,520 1078,539C1040,510 1000,497 965,497C920,497 885,515 860,533Z"/></svg>`}
+function home(){const i=S.sel,d=S.days[i],th=THI(d.t,d.h),z=Z(th),dr=dropAt(i),flag=dr>3,mash=items().find(o=>o.id=='mash');
+ const strip=[...Array(7)].map((_,k)=>{const n=k-3,ix=29+n,dd=S.days[ix];const cls=ix>29?(n==3?'p':''):(Z(THI(dd.t,dd.h)).n=='DANGER'||dropAt(ix)>3?'f':'l');
+ return`<button class="dy ${ix==i?'on':''}" onclick="${ix<=29?`S.sel=${ix};render()`:`toast('${fd(n)} · ${n==3?'Reorder by this day':'Next check'}')`}"><span>${fd(n).split(' ')[0]}</span><b>${fd(n).split(' ')[1]}</b><span class="dot ${cls}"></span></button>`}).join('');
+ const w=S.w,wz=Z(THI(w.t,w.h));
+ return`<div class="strip">${strip}</div>
+ <div class="row"><div class="card"><div class="mu">EGG OUTPUT</div><div class="big">${d.rate.toFixed(1)}%</div><div class="sm">${d.eggs.toLocaleString()} eggs</div><div style="margin-top:8px">${flag?pill('DOWN '+dr.toFixed(1)+'%','drop'):pill('ON TRACK','ok')}</div></div>
+ <div class="card"><div class="mu">HEAT STRESS</div><div class="big" style="font-size:24px">${z.n}</div><div class="sm">${d.t}°C, ${d.h}% humid</div><div class="mu" style="margin-top:6px">${z.tip}</div></div></div>
+ <div class="card"><div class="sb"><div><div class="mu">FEED STOCK · LAYER MASH</div><div class="mid">${mash.kg.toFixed(0).replace(/\B(?=(\d{3})+$)/g,',')} kg left</div><div class="mu">Reorder in ${Math.max(0,Math.floor(mash.d-S.lead-1))} days by ${fd(mash.by)}</div></div><button class="btn gold" onclick="recDel('mash')">+ Delivery</button></div></div>
+ <div class="card"><div class="sb"><div><div class="mu">WEATHER · NAGCARLAN</div><div class="mid">${w.t}°C · ${w.c}</div><div class="mu">${w.h}% humidity · ${w.wd} km/h wind</div></div>${pill(wz.n,wz.k)}</div>
+ ${S.offline?'<div class="mu" style="margin-top:6px">Offline mode · Saved on phone</div>':''}
+ <div class="sb" style="margin-top:12px">${w.fc.map((f,k)=>{const q=Z(THI(f[0],f[1]));const c={ok:'#6aa383',low:'#E18E04',dan:'#813C01',em:'#B92A18'}[q.k];return`<div style="text-align:center;font-size:11px"><div class="mu">${fd(k+1).replace(' ',' ')}</div><div style="color:${c};font-size:16px">●</div>${q.n[0]+q.n.slice(1).toLowerCase()}</div>`}).join('')}</div></div>
+ <div class="card"><div class="mid" style="margin-bottom:6px">30-Day Story</div>${chart()}<div class="sm" style="margin-top:6px">Egg output dropped ${dropAt(29).toFixed(1)}% after 4 straight days of high heat</div></div><div style="height:16px"></div>`}
+function chart(){const W=330,H=150,p=14,x=i=>p+i*(W-2*p)/29,S2=[['rate',86,93,'#4C1D09',3],['feed',315,340,'#E18E04',2],['heat',60,82,'#813C01',2]];
+ const y=(v,a,b)=>H-p-(Math.min(b,Math.max(a,v))-a)/(b-a)*(H-2*p);
+ const path=pts=>{let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const a=pts[i-1]||pts[i],b=pts[i],c=pts[i+1],e=pts[i+2]||c;d+=`C${b[0]+(c[0]-a[0])/6},${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6},${c[1]-(e[1]-b[1])/6} ${c[0]},${c[1]}`}return d};
+ const L=S2.map(([k,a,b,c,w])=>{const pts=S.days.map((d,i)=>[x(i),y(k=='heat'?THI(d.t,d.h):d[k],a,b)]);return`<path d="${path(pts)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`}).join('');
+ const dx=x(29),dy=y(S.days[29].rate,86,93);
+ return`<svg viewBox="0 0 ${W} ${H+8}" width="100%"><rect x="${x(25)}" y="6" width="${x(28)-x(25)}" height="${H-p-4}" fill="#FCE2BF" opacity=".7" rx="6"/>${L}<circle cx="${dx}" cy="${dy}" r="6" fill="#B92A18" stroke="#fff" stroke-width="2"/><text x="${dx-10}" y="${dy+20}" text-anchor="end" font-size="14" font-weight="800" fill="#4C1D09" stroke="#FDF8F2" stroke-width="4" paint-order="stroke">${S.days[29].rate.toFixed(1)}%</text></svg>
+ <div class="sm" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px"><span><b style="color:#4C1D09">●</b> Egg Output</span><span><b style="color:#E18E04">●</b> Feed Eaten</span><span><b style="color:#813C01">●</b> Heat Level</span></div>`}
+function log(){const d=S.days[29],f=S.f||(S.f={eggs:d.eggs,mort:d.mort,used:Math.round(d.feed),del:0,man:0,t:d.t,h:d.h});const live=S.liveBefore-(+f.mort||0),over=f.eggs>live;
+ const th=Z(THI(+f.t,+f.h));
+ return`<div class="sb" style="margin-bottom:6px"><div class="mid">${fd(0)}</div>${S.offline?'<span class="pill" style="background:var(--pe)">Offline mode · Saved on phone</span>':pill('Live weather','ok')}</div><p class="mu" style="margin-bottom:6px">Editing today's log</p>
+ <label>Eggs collected</label><input inputmode="numeric" value="${f.eggs}" oninput="S.f.eggs=+this.value;S.confirm=0;chk()">
+ <div id="wn">${over?`<div class="wr">Above your ${live.toLocaleString()} live hens—double-check?</div>`:''}</div>
+ <div class="row"><div><label>Mortality</label><input inputmode="numeric" value="${f.mort}" oninput="S.f.mort=+this.value;chk()"></div><div><label>Feed used (kg)</label><input inputmode="numeric" value="${f.used}" oninput="S.f.used=+this.value"></div></div>
+ <label>Feed delivered (kg)</label><input inputmode="numeric" value="${f.del}" oninput="S.f.del=+this.value">
+ <div class="card" style="margin-top:14px"><div class="sb"><div><div class="mu">AUTO WEATHER</div><div class="mid">${f.t}°C · ${f.h}% humidity</div><div class="mu">${th.n} — ${th.s}</div></div><button class="chip ${f.man?'on':''}" onclick="S.f.man=!S.f.man;render()">Manual Override</button></div>
+ ${f.man?`<div class="row"><div><label>Temp °C</label><input inputmode="numeric" value="${f.t}" oninput="S.f.t=+this.value"></div><div><label>Humidity %</label><input inputmode="numeric" value="${f.h}" oninput="S.f.h=+this.value"></div></div>`:''}</div>
+ <button class="btn full" id="sv" onclick="saveLog()">${S.confirm?'Save anyway':'Save Log'}</button>`}
+function chk(){const live=S.liveBefore-(+S.f.mort||0);$('#wn').innerHTML=S.f.eggs>live?`<div class="wr">Above your ${live.toLocaleString()} live hens—double-check?</div>`:'';$('#sv').textContent='Save Log'}
+function saveLog(){const f=S.f,live=S.liveBefore-(+f.mort||0);if(f.eggs>live&&!S.confirm){S.confirm=1;$('#sv').textContent='Save anyway';toast('Check eggs count first');return}
+ const d=S.days[29];Object.assign(d,{eggs:+f.eggs,mort:+f.mort,rate:f.eggs/live*100,feed:+f.used,t:+f.t,h:+f.h});S.hens=live;S.deliv+=+f.del;f.del=0;S.confirm=0;S.sel=29;go('home');toast('Saved · Home, Stocks & Alerts updated')}
+function hens(){const h=S.hl[S.hs],c=CC[h.c];
+ return`<div class="row" style="margin-bottom:10px"><button class="btn" onclick="scan()">Scan Band QR</button><button class="btn gold" onclick="addHen()">+ Add Hen</button></div>
+ <input placeholder="Search ID, e.g. 26A-0104" value="${S.sq}" oninput="S.sq=this.value;const i=S.hl.findIndex(x=>x.id.toLowerCase().includes(this.value.toLowerCase())&&this.value);if(i>=0){S.hs=i;S.sq=this.value;render();const e=$('input');e.focus();e.setSelectionRange(99,99)}" style="margin-bottom:14px">
+ <div class="card"><div class="sb"><div class="big" style="font-size:26px">${h.id}</div><button class="btn alt" style="min-height:44px" onclick="showQR('${h.id}')">View QR Tag</button></div>
+ <div style="margin:10px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="width:14px;height:14px;border-radius:50%;background:${c[0]};border:1px solid var(--ink)"></span>${pill(h.c+' · '+c[1],h.c=='Red'?'dan':h.c=='Yellow'?'low':'ok')}${pill(h.leg+' Leg','drop')}</div>
+ <div class="mu">${h.house} · ${h.age}</div><div class="sm" style="margin-top:8px">Last logged: ${h.tl[0]}</div>
+ <div style="margin:10px 0;background:var(--pe);border-radius:10px;padding:10px;font-weight:800" class="sm">Next predicted check · ${h.next}</div>
+ <button class="btn full" onclick="issue()">+ Log Sudden Issue</button></div>
+ <div class="card"><button class="sb" style="width:100%;background:none;border:0;min-height:36px;font-weight:800;font-size:14px;color:var(--ink)" onclick="S.hOpen=!S.hOpen;render()"><span>Timeline</span><span>${S.hOpen?'▲':'▼'}</span></button>${S.hOpen?h.tl.slice(0,2).map(t=>`<div class="sm" style="padding:8px 0;border-top:1px solid var(--pe)">${t}</div>`).join(''):''}</div>`}
+const ov=h=>`<div class="ov" onclick="if(event.target==this){S.modal=null;render()}"><div class="sheet">${h}</div></div>`;
+const hsel=id=>{const i=S.hl.findIndex(x=>x.id==id);if(i<0)return toast('ID not found');S.hs=i;S.modal=null;S.sq='';render();toast('Found '+id)};
+function scan(){S.modal=ov(`<div class="mid" style="margin-bottom:10px">Scan Band QR</div><div class="cam">Point camera at leg-band tag</div><button class="btn gold full" onclick="hsel('26A-0104')">Simulate Scan: 26A-0104</button><label>Can't scan? Type the code</label><div class="row" style="gap:8px"><input id="mid" placeholder="26A-0101"><button class="btn" style="flex:none" onclick="hsel($('#mid').value.trim().toUpperCase())">Find</button></div>`);render()}
+function showQR(id,nw){S.modal=ov(`<div class="mid" style="text-align:center;margin-bottom:10px">${nw?'Tag created!':'Leg-Band Tag'}</div><div class="tag"><div id="qr"></div><b>${id}</b></div><button class="btn full" onclick="dlQR('${id}')">Download / Print Tag</button>`);S.after=()=>{try{new QRCode($('#qr'),{text:'TILAOK:'+id,width:150,height:150,correctLevel:QRCode.CorrectLevel.M})}catch(e){$('#qr').textContent='TILAOK:'+id}};render()}
+function dlQR(id){const c=$('#qr canvas');if(!c)return toast('Tag ready to print');const a=document.createElement('a');a.href=c.toDataURL();a.download=id+'.png';a.click();toast('Tag downloaded')}
+let nh={c:'Green',leg:'Left'};
+function addHen(){const id='26A-01'+String(S.hl.length+2).padStart(2,'0');nh={c:'Green',leg:'Left',id};S.modal=ov(`<div class="mid">Add Hen</div><p class="mu">Auto-assigned code ${id}</p><label>House / Row</label><select id="hr"><option>House 1 · Row A</option><option>House 1 · Row B</option><option>House 2 · Row A</option></select><label>Age (weeks)</label><input id="ag" inputmode="numeric" value="43"><label>Band color</label><div class="chips">${Object.keys(CC).map(c=>`<button class="chip ${nh.c==c?'on':''}" onclick="nh.c='${c}';addSel(this)">${c}</button>`).join('')}</div><label>Leg</label><div class="chips">${['Left','Right'].map(l=>`<button class="chip ${nh.leg==l?'on':''}" onclick="nh.leg='${l}';addSel(this)">${l} Leg</button>`).join('')}</div><div style="height:16px"></div><button class="btn full" onclick="saveHen()">Save &amp; Generate QR</button>`);render()}
+function addSel(b){[...b.parentNode.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+function saveHen(){S.hl.push({id:nh.id,c:nh.c,leg:nh.leg,house:$('#hr').value,age:$('#ag').value+' wks',tl:['Today · Tag registered','—'],next:fd(3)});S.hs=S.hl.length-1;showQR(nh.id,1)}
+let is='';
+function issue(){const L=['Low Appetite','Panting / Too Hot','Soft-Shell Eggs','Weak / Quiet','Injury','Isolated','Mortality'];is='';S.modal=ov(`<div class="mid" style="margin-bottom:10px">Log Sudden Issue · ${S.hl[S.hs].id}</div><div class="chips">${L.map(l=>`<button class="chip" onclick="is='${l}';addSel(this)">${l}</button>`).join('')}</div><label>Note (optional)</label><input placeholder="e.g. noticed this morning"><div style="height:16px"></div><button class="btn full" onclick="saveIssue()">Save Issue</button>`);render()}
+function saveIssue(){if(!is)return toast('Pick one issue');const h=S.hl[S.hs];h.tl.unshift('Today · '+is);if(['Weak / Quiet','Injury','Mortality'].includes(is)){S.issues=S.issues||[];S.issues.push({k:'i'+h.id+is+Date.now(),t:`${h.id} · ${is}`,s:'Hen needs attention today',p:pill('EMERGENCY','em')})}S.modal=null;render();toast('Issue logged'+(['Weak / Quiet','Injury','Mortality'].includes(is)?' · Alert raised':''))}
+function stock(){return items().map(o=>`<div class="card" style="${o.st[1]=='em'?'border-left:4px solid var(--rd)':''}"><div class="sb"><b>${o.n}</b>${pill(o.st[0],o.st[1])}</div>
+ <div class="mid" style="margin-top:8px">${Math.round(o.kg)} kg · ${o.d.toFixed(1)} days left</div><div class="bar"><i style="width:${Math.min(100,o.d/14*100)}%;background:${o.st[1]=='em'?'var(--rd)':o.st[1]=='low'?'var(--mg)':'#6aa383'}"></i></div>
+ <div class="mu">${Math.round(o.use)} kg/day · ${o.lead}-day delivery</div><div class="sb" style="margin-top:10px"><div class="sm"><b>ORDER BY ${o.by?fd(o.by):'TODAY'}</b></div><button class="btn alt" onclick="recDel('${o.id}')">Record Delivery</button></div></div>`).join('')}
+function recDel(id){const o=items().find(x=>x.id==id),kg=id=='mash'?1500:500;S.modal=ov(`<div class="mid">Record Delivery</div><label>Item</label><input value="${o.n}" readonly><label>Delivered (kg)</label><input id="dk" inputmode="numeric" value="${kg}"><div style="height:16px"></div><button class="btn full" onclick="addDel('${id}')">Save Delivery</button>`);render()}
+function addDel(id){const k=+$('#dk').value||0;if(id=='mash')S.deliv+=k;else S.stock[id].kg+=k;S.modal=null;render();toast('Delivery recorded · Stock updated')}
+function alr(){const a=alerts();return`<div class="tab"><button class="chip ${S.aTab?'':'on'}" onclick="S.aTab=0;render()">Active (${a.length})</button><button class="chip ${S.aTab?'on':''}" onclick="S.aTab=1;render()">History</button></div>`+
+ (S.aTab?(S.hist.length?S.hist.map(h=>`<div class="card sm">✓ ${h}</div>`).join(''):'<p class="mu">Nothing resolved yet</p>'):(a.length?a:[{t:'All clear',s:'No active alerts',p:pill('NORMAL','ok')}]).map(x=>`<div class="card"><div class="sb"><b>${x.t}</b></div><div style="margin:6px 0">${x.p}</div><div class="sb"><span class="mu">${x.s}</span>${x.k?`<button class="btn alt" style="min-height:44px" onclick="done('${x.k}','${x.t.replace(/'/g,'')}')">Done ✓</button>`:''}</div></div>`).join(''))}
+function done(k,t){S.dis.add(k);S.hist.unshift(t);render();toast('Marked done')}
+function setup(){return`<div class="card"><label style="margin-top:0">Farm name &amp; town</label><input value="${S.farm}" oninput="S.farm=this.value"><input value="${S.town}" style="margin-top:8px" oninput="S.town=this.value"><label>Flock name</label><input value="${S.flock}" oninput="S.flock=this.value"><label>Live hens</label><input inputmode="numeric" value="${S.liveBefore-1}" oninput="S.liveBefore=(+this.value||0)+1"><label>Feed lead time (days)</label><input inputmode="numeric" value="${S.lead}" oninput="S.lead=+this.value||1"><div style="height:16px"></div><button class="btn full" onclick="S.f=null;toast('Farm saved');go('home')">Save</button></div>`}
+async function loadW(){try{const c=new AbortController();setTimeout(()=>c.abort(),4000);const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=14.1367&longitude=121.4167&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,relative_humidity_2m_mean&timezone=Asia%2FManila&forecast_days=5',{signal:c.signal});const j=await r.json(),q=j.current;
+ S.w={t:Math.round(q.temperature_2m),h:Math.round(q.relative_humidity_2m),c:q.weather_code<3?'Partly cloudy':q.weather_code<50?'Cloudy':'Rainy',wd:Math.round(q.wind_speed_10m),fc:[1,2,3,4].map(i=>[j.daily.temperature_2m_max[i],j.daily.relative_humidity_2m_mean[i]])};S.offline=false;S.days[29].t=S.w.t;S.days[29].h=S.w.h;S.f=null;if(S.scr=='home')render()}catch(e){S.offline=true}}
+render();
+</script></body></html>
