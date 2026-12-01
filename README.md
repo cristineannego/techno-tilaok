@@ -6,6 +6,8 @@ A mobile app prototype for small layer-hen farms in the Philippines. It helps ow
 
 Built by Group 4 for a Technopreneurship course. The data is mock data, apart from the live weather for Nagcarlan, Laguna.
 
+This is **v4**, built from the form-test feedback: the daily log is kept on the phone when there's no signal, a draft survives leaving the screen, the egg-drop and order-by wording is plainer, the chart shows one line at a time, a missing-log reminder appears after 4 PM, and a **Filipino | English** switch sits on the login screen and in the side menu. Earlier versions are tagged in git (`v3`).
+
 ## Run it locally
 
 The whole prototype is one file, `index.html`, with no build step. Open it in a browser.

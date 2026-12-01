@@ -7,7 +7,7 @@
 
 **Deadlines:** classroom defense on **Thu, Dec 3, 2026**. Techno Festival on Dec 9, if our group is endorsed.
 
-> **Ground rule:** the professor accepts an MVP that runs on **mock data**. No backend, no real login and no saving between sessions are all expected. (v4 does keep today's daily log on the phone; everything else still resets.) Don't build S1 to S7 or E1 to E6 for the defense (see section D). This list is about making the prototype **match what we claim** and **not break in front of the panel**.
+> **Ground rule:** the professor accepts an MVP that runs on **mock data**. No backend, no real login and no saving between sessions are all expected. (v4 does keep today's daily log and the chosen language on the phone; everything else still resets.) Don't build S1 to S7 or E1 to E6 for the defense (see section D). This list is about making the prototype **match what we claim** and **not break in front of the panel**.
 
 Line numbers refer to `index.html` as of `da41a46`.
 
@@ -60,7 +60,7 @@ C7 is a deliberate demo choice for now: alerting at Danger shows the example on 
 
 Don't build these for the defense. They are how we answer "what's next".
 
-- **Should-Have (next build, before pilot farms):** S1 accounts and saved data (Supabase) · S2 camera QR scanning (**partly done in v3**, see E1) · S3 feed-intake drop flag · S4 entry audit trail · S5 off-app alerts (SMS or messaging) · S6 reports and export · S7 offline entry and Filipino.
+- **Should-Have (next build, before pilot farms):** S1 accounts and saved data (Supabase) · S2 camera QR scanning (**partly done in v3**, see E1) · S3 feed-intake drop flag · S4 entry audit trail · S5 off-app alerts (SMS or messaging) · S6 reports and export · S7 offline entry and Filipino (**partly done in v4**: logs wait to send with no signal (#4), and a Filipino | English switch covers Home, Daily log and Alerts (#10)).
 - **Future:** E1 egg forecasting (ML) · E2 feed requirement forecasting · E3 sensors · E4 multi-farm · E5 buyer supply report · E6 native Android and iOS apps.
 - **Planned stack:** React + Vite as an installable web app (PWA), Supabase (Postgres, Auth, row-level security), Vercel, Open-Meteo commercial plan. The prototype stays a single HTML file until then (see `CLAUDE.md`).
 

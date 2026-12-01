@@ -7,9 +7,9 @@ Tilaok is a mobile app prototype for small layer-hen farms in the Philippines. I
 | File | What it is |
 |---|---|
 | `README.md` | Short human-facing intro: live link, how to run, folder map |
-| `index.html` | **Current prototype (v3)**, served on GitHub Pages from the repo root, so it must stay there. It uses the grocery-app visual language described in the `tilaok-ui` skill. Make UI changes here. |
+| `index.html` | **Current prototype (v4)**, served on GitHub Pages from the repo root, so it must stay there. It uses the grocery-app visual language described in the `tilaok-ui` skill. Make UI changes here. |
 | `assets/img/` | Photos used by `index.html` (hens, egg, feeds) |
-| `.claude/skills/tilaok-ui/` | The design guidelines, component recipes and reference screenshots for v2. |
+| `.claude/skills/tilaok-ui/` | The design guidelines, component recipes and reference screenshots (some screenshots still show v3). |
 | `docs/vision/` | **What the app is meant to be:** the Week 4 spec, pitch-defense briefs and decisions. Start with `docs/vision/PROTOTYPE_ALIGNMENT.md`, the gap list between `index.html` and the envisioned app. |
 
 The prototype is a **single self-contained HTML file** with no build step, framework or package.json. Open it in a browser to run it. The only external dependencies are Google Fonts (Figtree), plus `qrcodejs` and `jsQR` from cdnjs. Camera scanning needs HTTPS or localhost.
@@ -22,13 +22,15 @@ Before changing behaviour (not just looks), check `docs/vision/`:
 - Keep the worked example intact: 3,000 hens, 2,646 eggs = 88.2%; 28 °C / 80% = THI 79.7, Danger; 2,000 kg Layer Mash, 2-day lead time = order by Nov 11. The pitch and demo depend on it.
 - Mock data is fine; the professor accepts it. Don't add a backend, accounts or other S1 to S7 / E1 to E6 roadmap items unless asked. Do make sure labels don't claim things the prototype doesn't do (e.g. "saved", "predicted").
 
-## How the code is laid out (v2)
+## How the code is laid out (v4)
 
 - `S` is the global state object (screen, selected day, hens, stock, weather, alerts). Mutate `S`, then call `render()`.
 - `render()` rebuilds the whole `#app` from template-string functions: `login()`, `home()`, `log()`, `hens()`, `stock()`, `alr()`, `setup()`.
 - `go(screen)` switches screens. Each screen gets the bottom nav. Only `home` has the cream header and the floating egg-goal bar (`fab()`).
 - Bottom sheets: set `S.modal = ov(html)` and then call `render()`. Close one with `S.modal = null`.
 - The domain logic is shared with v1 and must keep working. It includes `THI()` (temperature-humidity index), `Z()` (heat zones COMFORT/ALERT/DANGER/EXTREME), `items()` (days of feed left and order-by dates), `alerts()`, and `loadW()` (live weather from Open-Meteo for Nagcarlan, Laguna, falling back to offline mode).
+- **Language:** every string on Home, Daily log, Alerts, the nav, the drawer and their sheets and toasts goes through `L(english, filipino)`. `setLang()` switches (login screen and drawer) and saves the choice. Chickens, Stocks, Farm Setup and Login stay English for now. Keep "THI" and the heat-zone names (Comfort, Alert, Danger, Extreme) in English in both languages.
+- **Saved on the phone:** `store` wraps `localStorage` (key `tilaok.v4`): today's daily log and its effects, the draft, the waiting-to-send list, the No signal demo switch and the language. `restore()` reads it at start; **Reset demo data** (`resetDemo()`) clears everything except the language.
 - Icons are inline SVG in the `IC` map. Category and illustration icons are emoji.
 
 ## Rules

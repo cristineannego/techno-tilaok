@@ -2,7 +2,7 @@
 
 This folder holds what the group has decided Tilaok *should* be, so the prototype can be kept in line with it. Copied on Dec 1, 2026 from the Technology Lead's pitch-defense folder.
 
-**Start with [`PROTOTYPE_ALIGNMENT.md`](PROTOTYPE_ALIGNMENT.md).** It is the gap list between the current `index.html` (v3) and the envisioned app, sorted by what to fix first.
+**Start with [`PROTOTYPE_ALIGNMENT.md`](PROTOTYPE_ALIGNMENT.md).** It is the gap list between the current `index.html` (v4) and the envisioned app, sorted by what to fix first.
 
 ## When sources disagree
 

@@ -464,7 +464,7 @@ Use this to decide what to say during the demo. "Mock" is expected in an MVP; ju
 | Icons | Inline SVG icons plus emoji | Lucide-style icons copied by hand | — |
 | QR codes | **qrcodejs 1.0.0** (from cdnjs): generates the QR and the PNG download | — | Same, plus camera scanning (S2) with a library such as html5-qrcode or ZXing |
 | Weather | **Open-Meteo API** (free, no key, **non-commercial use only**); Nagcarlan coordinates, Asia/Manila time zone | — | Open-Meteo **commercial plan**, per farm location, before charging farms (price to confirm) |
-| Data storage | **Browser storage (`localStorage`)** for today's daily log and its effects, the waiting-to-send list and the No signal demo switch. Everything else is kept in page memory and resets on reload. | — | **Supabase** (PostgreSQL) |
+| Data storage | **Browser storage (`localStorage`)** for today's daily log and its effects, the waiting-to-send list, the No signal demo switch and the language (Filipino or English). Everything else is kept in page memory and resets on reload. | — | **Supabase** (PostgreSQL) |
 | Login | **Simulated** (credentials not checked) | — | **Supabase Auth** with row-level security |
 | Calculations | JavaScript functions in the page (THI, 7-day averages, order-by) | — | SQL views or TypeScript functions (same formulas) |
 | AI / ML | **None** | — | ML forecasting (roadmap E1), once farms have data |
@@ -498,7 +498,7 @@ PLANNED BUILD (Week 4, Figure 4)
 ### 6.4 Privacy and security (what to say)
 
 **Prototype:**
-- It keeps today's daily log and the logs waiting to send in the phone's browser storage (`localStorage`). Nothing is sent to a server.
+- It keeps today's daily log, the logs waiting to send and the chosen language in the phone's browser storage (`localStorage`). Nothing is sent to a server.
 - The only outside requests are the font, the QR library and weather, and none of them carries farm data.
 
 **Production:**
@@ -524,7 +524,7 @@ Week 4 marks all eight Must-Have features as "Built". This table shows what "bui
 | F6 Home dashboard | ✅ (visual) | Tiles, 7-day strip, weather, 30-day chart with Eggs / Feed / Heat tabs (mock history; no tooltips), egg-goal bar |
 | F7 Hen tagging and follow-up | ✅ Camera scan simulated | QR tags generated for real; search and type-the-code work; timeline; 7 issue types; next check date is a set date (label still says "predicted") |
 | F8 Alerts | ✅ | Active / History tabs; heat, egg-drop, stock and hen emergencies; Mark done |
-| S1 to S7 (accounts, camera scanning, feed-intake flag, audit trail, SMS alerts, reports, offline/Filipino) | ❌ (expected) | Next build, before pilot farms |
+| S1 to S7 (accounts, camera scanning, feed-intake flag, audit trail, SMS alerts, reports, offline/Filipino) | ❌ (expected), offline and Filipino partly in v4 | Next build, before pilot farms. v4 already keeps logs waiting to send with no signal, and has a Filipino / English switch (login and side menu) for Home, Daily log and Alerts; Chickens, Stocks and Farm Setup are still English. |
 | E1 to E6 (ML forecasting, feed forecasting, sensors, multi-farm, buyer report, native apps) | ❌ (expected) | After testing and validation |
 
 **Sofia's Dec 1 items, now inside Week 4:**
