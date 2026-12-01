@@ -246,20 +246,22 @@ From top to bottom:
      - a status pill: Active Layer, Observation, Medication or New Batch;
      - "Row A · 43 wks";
    - the last card is a dashed **+ Add hen**.
-10. **30-day story (the chart):**
-    - **Lines:**
+10. **30-day story (the chart, v4):**
+    - **Tabs:** **Eggs | Feed | Heat**, Eggs first. One line at a time:
 
-      | Line | Colour |
-      |---|---|
-      | Egg output | Green, thick |
-      | Feed eaten | Amber |
-      | Heat level (THI) | Red |
+      | Tab | Line | Colour |
+      |---|---|---|
+      | Eggs | Egg output (%) | Green |
+      | Feed | Feed eaten (kg a day) | Amber |
+      | Heat | THI (temperature-humidity index) | Red |
 
-    - a shaded band over the last few hot days;
-    - a red dot on today's rate, labelled "88.2%";
-    - legend underneath;
-    - a yellow note: "⚠️ Egg output dropped 3.4% after 4 straight days of high heat".
-    - **Chart type:** hand-drawn line chart. **No axes, dates, gridlines or hover tooltips.**
+    - **Labels (13px or larger):** today's value next to a dot ("88.2%"; on Heat, "THI 79.7"), the 30-day low and high on two light gridlines, the start date ("Oct 10") and "Today".
+    - **Hot days** (Danger heat or worse) are shaded in the Danger tint on every tab, with a small "Hot days" key underneath.
+    - **One plain caption per tab; it never names a cause:**
+      - Eggs: "About 3 fewer eggs per 100 hens than usual (usual = last 7 days)", shown only when there is a drop;
+      - Feed: "Hens ate about 327 kg a day this week, down from 335 kg before";
+      - Heat: "5 days in Danger heat or worse this week".
+    - **Chart type:** hand-drawn SVG line chart; no hover tooltips.
     - **Data:** **mock** for the first 29 days; **live** for today.
 11. **Floating goal bar** (sticks to the bottom):
     - "2,646 of 2,761 egg goal today", with a progress bar and a **Log** button;
@@ -519,7 +521,7 @@ Week 4 marks all eight Must-Have features as "Built". This table shows what "bui
 | F3 Heat-stress level and 4-day outlook | ✅ | Formula exact; zones Comfort / Alert / Danger / Extreme; tip per zone; 4-day outlook from the live forecast |
 | F4 Egg-drop flag | ✅ | Exact rule |
 | F5 Stocks and order-by dates | ✅ | Live for Layer Mash; Calcium and Grower Crumble are sample figures with the same formula; Record delivery works |
-| F6 Home dashboard | ✅ (visual) | Tiles, 7-day strip, weather, 30-day chart (mock history; no axes or tooltips), egg-goal bar |
+| F6 Home dashboard | ✅ (visual) | Tiles, 7-day strip, weather, 30-day chart with Eggs / Feed / Heat tabs (mock history; no tooltips), egg-goal bar |
 | F7 Hen tagging and follow-up | ✅ Camera scan simulated | QR tags generated for real; search and type-the-code work; timeline; 7 issue types; next check date is a set date (label still says "predicted") |
 | F8 Alerts | ✅ | Active / History tabs; heat, egg-drop, stock and hen emergencies; Mark done |
 | S1 to S7 (accounts, camera scanning, feed-intake flag, audit trail, SMS alerts, reports, offline/Filipino) | ❌ (expected) | Next build, before pilot farms |
@@ -562,7 +564,7 @@ Week 4 marks all eight Must-Have features as "Built". This table shows what "bui
 - **Scan sheet:** add a close or cancel button (right now you have to tap outside it).
 - **Hens chip on Home:** make it update when Live hens changes in Farm Setup.
 - **Hidden extra hen:** the code starts from 3,001 hens; with 0 mortality the app shows 3,001.
-- **Chart note:** show "Egg output dropped … after 4 straight days of high heat" only when there really is a drop.
+- ~~**Chart note:** show "Egg output dropped … after 4 straight days of high heat" only when there really is a drop.~~ Done in v4 (#7): the note is gone; the Eggs tab caption shows only when there is a drop and names no cause.
 - **Typo:** "1 item need reordering" should read "1 item needs".
 - **Favicon:** add one (the only console error is a missing favicon).
 - **CLAUDE.md:** it still mentions the deleted v1 file.
@@ -867,7 +869,7 @@ These are "how exactly?" questions a panelist could ask, where our documents or 
 - **The gap:**
   - We have no source for 3 specifically.
   - Laying rate also falls naturally as hens age, and with molting, disease or a feed change, not only heat.
-  - The chart note blames heat automatically.
+  - ~~The chart note blames heat automatically.~~ Fixed in v4 (#7): chart captions never name a cause.
 - **Suggested answer:**
   - "3 points is a starting threshold. We tune it in the pilot."
   - The flag says **"egg drop"**, not "caused by heat". The dashboard puts heat next to it so the farmer can judge the cause.

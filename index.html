@@ -170,7 +170,7 @@ const kg=n=>Math.round(n).toLocaleString();
 function items(){const m={n:'Layer Mash',kg:feedKg(),use:avgF(),lead:S.lead,id:'mash',e:'<img class="feed-img" src="assets/img/layer-mash.jpg" alt="Layer Mash">'};
  return [m,...Object.entries(S.stock).map(([id,o])=>({...o,id}))].map(o=>{o.d=o.kg/o.use;o.by=Math.max(0,Math.floor(o.d-o.lead-1));o.st=o.d<=o.lead+1?['ORDER NOW','em']:o.d<=7?['LOW STOCK','low']:['OK','ok'];o.u=o.d-o.lead;return o}).sort((a,b)=>a.u-b.u)}
 function alerts(){const a=[],d=S.days[29],z=Z(THI(d.t,d.h)),dr=dropAt(29);
- if(z.n!='COMFORT'&&z.n!='ALERT')a.push({k:'heat'+z.n,e:'🌡️',t:'Heat Stress: '+cap(z.n),s:`${d.t}°C · ${d.h}% humidity — ${z.s}`,p:pill(z.n=='EXTREME'?'EMERGENCY':'DANGER · HIGH HEAT',z.k)});
+ if(hotDay(d))a.push({k:'heat'+z.n,e:'🌡️',t:'Heat Stress: '+cap(z.n),s:`${d.t}°C · ${d.h}% humidity — ${z.s}`,p:pill(z.n=='EXTREME'?'EMERGENCY':'DANGER · HIGH HEAT',z.k)});
  if(S.pm4&&!S.logSaved)a.unshift({k:'miss',e:'⏰',t:S.role=='Owner'?L("Caretaker hasn't logged today",'Hindi pa nag-log ang caretaker ngayon'):L("Today's log isn't saved yet",'Hindi pa naka-save ang log ngayon'),s:L("It's past 4 PM and there's no log for today",'Lampas 4 PM na at wala pang log ngayon'),p:pill(L('MISSING LOG','WALANG LOG'),'low')});
  if(dr>3)a.push({k:'drop'+dr.toFixed(1),e:'<img class="egg-img" src="assets/img/egg.jpg" alt="Egg">',t:L(`Fewer eggs: about ${Math.round(dr)} fewer per 100 hens than usual`,`Kumonti ang itlog: mga ${Math.round(dr)} kulang bawat 100 manok kaysa karaniwan`),s:L('Usual = your last 7 days','Karaniwan = huling 7 araw'),p:pill(L('EGG DROP','BUMABA ANG ITLOG'),'drop')});
  items().forEach(o=>{if(o.st[1]!='ok')a.push({k:o.id+o.st[0],e:o.e,t:`${o.n} · ${o.st[0]=='LOW STOCK'?'Low stock':'Order now'}`,s:`${o.kg.toFixed(0)} kg · ${o.d.toFixed(1)} days left`,p:pill(o.st[0]=='LOW STOCK'?'LOW STOCK':'ORDER NOW',o.st[1])})});
@@ -218,32 +218,32 @@ function home(){const i=S.sel,d=S.days[i],th=THI(d.t,d.h),z=Z(th),dr=dropAt(i),f
  <div class="sec"><h2>${L('Your flock','Mga manok mo')}</h2><button onclick="go('hens')">${L('Show all','Lahat')}</button></div>
  <div class="hs">${S.hl.map((h,k)=>{const c=CC[h.c];return`<button class="pc" onclick="S.hs=${k};go('hens')"><div class="im" style="border:3px solid ${c[0]}">${henImg(k,'flock-photo')}<span class="ad" onclick="event.stopPropagation();S.hs=${k};issue()">${IC.plus}</span></div><div style="font-weight:800;font-size:16px">${h.id}</div><div style="margin:4px 0">${pill(c[1],c[2])}</div><div class="mu">${h.house.split(' · ')[1]} · ${h.age}</div></button>`}).join('')}<button class="pc" onclick="go('hens');addHen()"><div class="im" style="border:1.5px dashed #C9CACE;background:#fff"><span style="font-size:15px;font-weight:700;color:var(--g)">+ Add hen</span></div></button></div>
  <div class="sec"><h2>${L('Last 30 days','Huling 30 araw')}</h2></div>
- <div class="chips" style="margin-bottom:12px">${[['rate','🥚',L('Eggs','Itlog')],['feed','🌾',L('Feed','Patuka')],['heat','🌡️',L('Heat','Init')]].map(([k,e,l])=>`<button class="chip ${S.ct==k?'on':''}" onclick="S.ct='${k}';render()">${e} ${l}</button>`).join('')}</div>
- <div class="card">${chart1()}</div>`}
-function chart1(){const k=S.ct,W=330,H=170,pl=54,pr=16,pt=18,pb=26,x=i=>pl+i*(W-pl-pr)/29;
- const val=d=>k=='heat'?THI(d.t,d.h):d[k],vs=S.days.map(val),lo=Math.floor(Math.min(...vs)-1),hi=Math.ceil(Math.max(...vs)+1);
+ <div class="chips" role="tablist" style="margin-bottom:12px">${[['rate','🥚',L('Eggs','Itlog')],['feed','🌾',L('Feed','Patuka')],['heat','🌡️',L('Heat','Init')]].map(([k,e,l])=>`<button class="chip ${S.ct==k?'on':''}" role="tab" aria-selected="${S.ct==k}" onclick="S.ct='${k}';render()">${e} ${l}</button>`).join('')}</div>
+ <div class="card">${chart()}</div>`}
+// Hot day = Danger heat or worse, the same cut-off as the heat alert.
+const hotDay=d=>['DANGER','EXTREME'].includes(Z(THI(d.t,d.h)).n);
+// 30-day chart: one line at a time (S.ct = rate | feed | heat), hot days shaded, one plain caption that never names a cause.
+// viewBox is narrower than the card so its text renders at 13px or more, even on a 360px phone.
+function chart(){const k=S.ct,W=310,H=176,pl=54,pr=14,pt=14,pb=30,st=(W-pl-pr)/29,x=i=>pl+i*st;
+ const val=d=>k=='heat'?THI(d.t,d.h):d[k],vs=S.days.map(val),mn=Math.min(...vs),mx=Math.max(...vs),pad=(mx-mn||1)*.25,lo=mn-pad,hi=mx+pad;
  const y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb),col={rate:'#2F8A2B',feed:'#F2A900',heat:'#D6262E'}[k];
- const pts=vs.map((v,i)=>[x(i),y(v)]),path='M'+pts.map(p=>p.join(',')).join('L');
- const unit=k=='rate'?'%':k=='feed'?' kg':'',fmt=v=>(k=='rate'?v.toFixed(1):Math.round(v))+unit,last=vs[29];
- const hot=S.days.filter((d,i)=>i>=23&&Z(THI(d.t,d.h)).n!='COMFORT'&&Z(THI(d.t,d.h)).n!='ALERT').length,dr=dropAt(29);
+ const path='M'+vs.map((v,i)=>x(i)+','+y(v)).join('L'),last=vs[29];
+ const fmt=v=>k=='rate'?v.toFixed(1)+'%':k=='feed'?Math.round(v)+' kg':v.toFixed(1);
+ const runs=[];S.days.forEach((d,i)=>{if(!hotDay(d))return;const r=runs[runs.length-1];if(r&&r[1]==i-1)r[1]=i;else runs.push([i,i])});
+ const shade=runs.map(([a,b])=>{const x0=Math.max(pl-4,x(a)-st/2),x1=Math.min(W-pr+4,x(b)+st/2);return`<rect x="${x0}" y="${pt-6}" width="${x1-x0}" height="${H-pt-pb+12}" fill="${ST.dan[0]}" rx="6"/>`}).join('');
+ const hot=S.days.slice(23).filter(hotDay).length,dr=dropAt(29);
  const wk=Math.round(S.days.slice(23).reduce((a,d)=>a+d.feed,0)/7),bf=Math.round(S.days.slice(0,23).reduce((a,d)=>a+d.feed,0)/23);
- const cap={rate:dr>3?L(`Today ${last.toFixed(1)}% · about ${Math.round(dr)} fewer eggs per 100 hens than usual`,`Ngayon ${last.toFixed(1)}% · mga ${Math.round(dr)} kulang na itlog bawat 100 manok kaysa karaniwan`):L(`Today ${last.toFixed(1)}% · on track`,`Ngayon ${last.toFixed(1)}% · ayos`),
-  feed:L(`Hens ate about ${wk} kg a day this week, ${wk<bf?'down':'up'} from ${bf}`,`Mga ${wk} kg ang kinain kada araw ngayong linggo, galing ${bf}`),
-  heat:L(`${hot} days in Danger heat or worse this week`,`${hot} araw na Danger o mas mainit ngayong linggo`)}[k];
- return`<svg viewBox="0 0 ${W} ${H}" width="100%"><rect x="${x(25)}" y="${pt-6}" width="${x(29)-x(25)+6}" height="${H-pt-pb+6}" fill="#FFF3C4" rx="6"/>
- <text x="${x(27)}" y="${pt+6}" text-anchor="middle" font-size="12" font-weight="700" fill="#6B5200">${L('Hot days','Mainit')}</text>
- ${[hi,lo].map(v=>`<text x="${pl-8}" y="${y(v)+5}" text-anchor="end" font-size="13" font-weight="600" fill="#72767E">${fmt(v)}</text><line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#E3E4E6"/>`).join('')}
+ const txt={rate:dr>3?L(`About ${Math.round(dr)} fewer eggs per 100 hens than usual (usual = last 7 days)`,`Mga ${Math.round(dr)} kulang na itlog bawat 100 manok kaysa karaniwan (karaniwan = huling 7 araw)`):'',
+  feed:wk==bf?L(`Hens ate about ${wk} kg a day this week, same as before`,`Mga ${wk} kg kada araw ang kinain ngayong linggo, pareho ng dati`):L(`Hens ate about ${wk} kg a day this week, ${wk<bf?'down':'up'} from ${bf} kg before`,`Mga ${wk} kg kada araw ang kinain ngayong linggo, ${wk<bf?'bumaba':'tumaas'} mula ${bf} kg dati`),
+  heat:hot?L(`${hot} ${hot==1?'day':'days'} in Danger heat or worse this week`,`${hot} araw na Danger o mas mainit ngayong linggo`):L('No days in Danger heat this week','Walang araw na Danger ang init ngayong linggo')}[k];
+ const name={rate:L('Egg output','Dami ng itlog'),feed:L('Feed eaten','Kinaing patuka'),heat:'THI'}[k];
+ return`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${name}, ${L('last 30 days','huling 30 araw')}">${shade}
+ ${(mx==mn?[mx]:[mx,mn]).map(v=>`<text x="${pl-8}" y="${y(v)+5}" text-anchor="end" font-size="14" font-weight="600" fill="#72767E">${fmt(v)}</text><line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#E3E4E6"/>`).join('')}
  <path d="${path}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
- <circle cx="${x(29)}" cy="${y(last)}" r="6" fill="${col}" stroke="#fff" stroke-width="2"/><text x="${x(29)-10}" y="${y(last)+(y(last)>H/2?-12:24)}" text-anchor="end" font-size="16" font-weight="800" fill="#343538" stroke="#fff" stroke-width="4" paint-order="stroke">${fmt(last)}</text>
- <text x="${pl}" y="${H-6}" font-size="13" font-weight="600" fill="#72767E">${fd(-29)}</text><text x="${W-pr}" y="${H-6}" text-anchor="end" font-size="13" font-weight="600" fill="#72767E">${L('Today','Ngayon')}</text></svg>
- <div style="font-size:15px;font-weight:700;margin-top:8px">${cap}</div>`}
-function chart(){const W=330,H=150,p=14,x=i=>p+i*(W-2*p)/29,S2=[['rate',86,93,'#2F8A2B',3],['feed',315,340,'#F2A900',2],['heat',60,82,'#D6262E',2]];
- const y=(v,a,b)=>H-p-(Math.min(b,Math.max(a,v))-a)/(b-a)*(H-2*p);
- const path=pts=>{let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const a=pts[i-1]||pts[i],b=pts[i],c=pts[i+1],e=pts[i+2]||c;d+=`C${b[0]+(c[0]-a[0])/6},${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6},${c[1]-(e[1]-b[1])/6} ${c[0]},${c[1]}`}return d};
- const L=S2.map(([k,a,b,c,w])=>{const pts=S.days.map((d,i)=>[x(i),y(k=='heat'?THI(d.t,d.h):d[k],a,b)]);return`<path d="${path(pts)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`}).join('');
- const dx=x(29),dy=y(S.days[29].rate,86,93);
- return`<svg viewBox="0 0 ${W} ${H+8}" width="100%"><rect x="${x(25)}" y="6" width="${x(28)-x(25)}" height="${H-p-4}" fill="#FFF3C4" rx="6"/>${L}<circle cx="${dx}" cy="${dy}" r="6" fill="#D6262E" stroke="#fff" stroke-width="2"/><text x="${dx-10}" y="${dy+20}" text-anchor="end" font-size="14" font-weight="800" fill="#343538" stroke="#fff" stroke-width="4" paint-order="stroke">${S.days[29].rate.toFixed(1)}%</text></svg>
- <div class="mu" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-weight:600">${[['#2F8A2B','Egg output'],['#F2A900','Feed eaten'],['#D6262E','Heat level']].map(([c,l])=>`<span style="display:flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:${c}"></i>${l}</span>`).join('')}</div>`}
+ <circle cx="${x(29)}" cy="${y(last)}" r="6" fill="${col}" stroke="#fff" stroke-width="2"/><text x="${x(29)-10}" y="${y(last)+(y(last)>(H-pb+pt)/2?-12:24)}" text-anchor="end" font-size="17" font-weight="800" fill="#343538" stroke="#fff" stroke-width="4" paint-order="stroke">${k=='heat'?'THI ':''}${fmt(last)}</text>
+ <text x="${pl}" y="${H-6}" font-size="14" font-weight="600" fill="#72767E">${fd(-29)}</text><text x="${W-pr}" y="${H-6}" text-anchor="end" font-size="14" font-weight="600" fill="#72767E">${L('Today','Ngayon')}</text></svg>
+ ${runs.length?`<div class="mu" style="display:flex;align-items:center;gap:6px;margin-top:4px"><i style="width:12px;height:12px;border-radius:3px;background:${ST.dan[0]}"></i>${L('Hot days (Danger heat or worse)','Mainit na araw (Danger o mas mainit)')}</div>`:''}
+ ${txt?`<div id="chartcap" style="font-size:15px;font-weight:700;margin-top:8px">${txt}</div>`:''}`}
 function log(){const d=S.days[29],f=S.f||(S.f={eggs:d.eggs,mort:d.mort,used:Math.round(d.feed),del:0,t:d.t,h:d.h,src:d.t==S.w.t&&d.h==S.w.h?(S.offline?'sample':'live'):'saved'});const live=S.liveBefore-(+f.mort||0),over=f.eggs>live;
  const ws=S.q.length?pill(L('Waiting to send','Naghihintay maipadala'),'low'):S.dirty?pill(L('Draft · not saved','Draft · hindi pa naka-save'),'drop'):S.logSaved?(S.sent?pill(L('Sent','Naipadala na'),'ok'):pill(L('Saved on this phone','Naka-save sa phone'),'ok')):pill(L('Not saved yet','Hindi pa naka-save'),'drop');
  return`<div class="sb"><div><div class="mid">${fd(0)}</div><div class="mu">${L("Today's log","Log ngayong araw")}</div></div>${ws}</div>
