@@ -36,3 +36,17 @@ Before changing behaviour (not just looks), check `docs/vision/`:
 - Keep the prototype a single file. Don't split out CSS or JS, and don't add a framework.
 - Keep the Tilaok name and logo (`logo()` SVG). Never use another company's name, logo or brand assets. We borrow the layout patterns, not the brand.
 - After changing UI, render the screens and look at them (see "Verify" in the skill).
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues on `cristineannego/techno-tilaok` (via the `gh` CLI). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root (both created lazily). See `docs/agents/domain.md`.
