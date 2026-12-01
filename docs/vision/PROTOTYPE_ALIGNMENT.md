@@ -1,0 +1,90 @@
+# Prototype alignment: v3 (`index.html`) vs. the envisioned Tilaok
+
+**Checked:** Dec 1, 2026, against commit `da41a46` ("prototype v3").
+**Compared with:**
+- the updated Week 4 chapter (`Documents/Group4_Technopreneurship_Week 4.docx.pdf`, dated Dec 1). This is the submitted spec.
+- the decisions in `Tilaok_Prototype_Tech_Brief.md`, Part 11. They are marked 🟢 there and were agreed on Dec 1.
+
+**Deadlines:** classroom defense on **Thu, Dec 3, 2026**. Techno Festival on Dec 9, if our group is endorsed.
+
+> **Ground rule:** the professor accepts an MVP that runs on **mock data**. No backend, no real login and no saving between sessions are all expected. Don't build S1 to S7 or E1 to E6 for the defense (see section D). This list is about making the prototype **match what we claim** and **not break in front of the panel**.
+
+Line numbers refer to `index.html` as of `da41a46`.
+
+---
+
+## A. Fix before Thursday: a panelist could catch these live
+
+| # | Problem | Where | Suggested fix |
+|---|---|---|---|
+| A1 | **Dates are frozen at Nov 8, 2026.** With live weather on, the real forecast for the next days is labelled "Nov 9 to 12". | `T0` at `index.html:148`; forecast labels at `:212` | Keep Nov 8 as the demo "today" so the worked example still holds (order by Nov 11). When `loadW()` succeeds, label the 4-day outlook with the real dates from `j.daily.time`. |
+| A2 | **The log form accepts anything.** Typing letters in Eggs collected shows "NaN%" and "NaN eggs" on Home. A negative Mortality *adds* hens. | `log()` at `:227` to `:233`; `saveLog()` at `:237` | Use `type="number" min="0"` and refuse to save if any value isn't a non-negative number. Week 4 lists "input limits" as a risk mitigation (Table 11). |
+| A3 | **"Saved on phone" / "Offline · saved on phone" is untrue.** Nothing is saved; a reload resets everything. | `:205`, `:226` | Relabel it "Sample weather" or "Demo data". |
+| A4 | **"Next predicted check" says predicted.** Week 4 F7 says "next check date", and our Q&A answer is "scheduled, not AI". | `:245` | Rename it "Next scheduled check". |
+| A5 | **The chart note always blames heat.** "Egg output dropped X% after 4 straight days of high heat" shows even when there's no drop. It also claims a cause, which we said we won't (Tech Brief 11.13). | `:216` | Show it only when `dropAt(29) > 3`. Reword it without causation, e.g. "Egg output down 3.4 pts · 4 hot days in a row". |
+| A6 | **Hidden extra hen.** `liveBefore` starts at 3,001. Saving a log with 0 mortality shows 3,001 hens. | `:154`, `:238` | Keep yesterday's live count and today's deaths separately: live = hens at start of day − today's mortality. |
+
+## B. Small polish (do if there's time)
+
+| # | Problem | Where | Suggested fix |
+|---|---|---|---|
+| B1 | The hens chip on Home doesn't change when Live hens changes in Farm Setup | `setup()` at `:327` | Also set `S.hens` on input. |
+| B2 | Typo: "1 item need reordering" | `stock()` at `:317` | Use "needs" for 1 item. |
+| B3 | The note in Log sudden issue is thrown away. Week 4 Table 9 lists "Hen issue: type, note" as stored data. | `issue()` `:313`, `saveIssue()` `:315` | Add the note to the timeline entry. |
+| B4 | The page title still says "Prototype v2" | `:4` | "Tilaok". |
+| B5 | No favicon: the only console error is a 404 for it | `<head>` | Add an inline SVG favicon of the logo. |
+| B6 | A new hen without a photo gets a stock photo of a different hen | `henImg()` `:163` | Use a placeholder (🐔 or the band-colour circle) when there's no photo. |
+| B7 | "Down 3.4%" is really **3.4 percentage points** | `home()` `:207`, `alerts()` `:173` | **Optional.** If you change it to "Down 3.4 pts", change the pitch deck at the same time; the deck says "Down 3.4%". |
+
+## C. Decided behaviour the prototype doesn't do yet
+
+These were agreed on Dec 1 (Tech Brief, Part 11). None is required for Thursday. In the demo, describe them as "how it works in the next build". If you build one, follow the rule as written so it matches the Q&A answers.
+
+| # | Decided rule | Prototype today | Source |
+|---|---|---|---|
+| C1 | **Status is separate from band colour.** The band colour marks the hen's *batch* and never changes. The *status* (Active Layer, Observation, Medication, New Batch) lives in the app and can change. A serious issue *prompts* a change, e.g. "Move 26A-0104 to Observation?" | Status = band colour (`CC` map, `:162`), chosen once at Add hen, can't change | 11.1 |
+| C2 | **Next check comes from a schedule:** Medication → daily · Observation → every 2 days · after a serious issue → next day · Active Layer (sentinel) → weekly. Vaccination and deworming dates can be added later. | New hens get today + 3 days (`saveHen()` `:311`); sample hens have fixed dates | 11.4 |
+| C3 | **A hen "Mortality" issue archives the hen** and adds 1 to today's daily-log mortality, so the death isn't counted twice or not at all | The hen stays active and the hen count doesn't change | 11.5 |
+| C4 | **Eggs are entered as trays × 30 + loose eggs**, totalled across collections. Cracked eggs count. | One "Eggs collected" number | 11.12 |
+| C5 | **Feed used is entered as sacks × 50 kg** (feed given, not eaten) | "Feed used (kg)" | 11.14 |
+| C6 | **Mark done asks what was done** with a quick chip ("Ran fans", "Ordered feed") and records who did it. A condition that's still true raises a new alert the next day. | Mark done only moves the title to History | 11.23 |
+| C7 | **Heat alerts fire on rising risk or Extreme**, not on every Danger day (Week 4 Table 11) | Alerts on Danger *and* Extreme (`:172`) | Week 4 risk table; Tech Brief Part 8 item 5 |
+| C8 | **"Missing log" reminder** if today's log isn't saved | Not present | Week 4 Table 11 |
+| C9 | **"Today's checks" list:** hens on medication or observation, and sentinel hens due today | Not present | Tech Brief B1 (the daily-workflow story) |
+| C10 | **Weekly stock count:** the app compares the physical count with expected stock and shows "120 kg unaccounted this week". Usage is logged for every supply, not only Layer Mash. | No count. Calcium and Grower Crumble have fixed usage. | 11.15 (our answer to Riverfarm's losses; **not in Week 4**) |
+| C11 | Danger and Extreme days prompt a sentinel-hen check. Several "Panting" issues on one day raise a heat alert. | No link between heat and hen issues | 11.11 (**still open**, not decided) |
+
+C7 is a deliberate demo choice for now: alerting at Danger shows the example on screen. If asked: "In the pilot we alert at Danger, and tighten it to rising risk or Extreme once farmers say it's too frequent."
+
+## D. Out of scope for the prototype (roadmap only)
+
+Don't build these for the defense. They are how we answer "what's next".
+
+- **Should-Have (next build, before pilot farms):** S1 accounts and saved data (Supabase) · S2 camera QR scanning (**partly done in v3**, see E1) · S3 feed-intake drop flag · S4 entry audit trail · S5 off-app alerts (SMS or messaging) · S6 reports and export · S7 offline entry and Filipino.
+- **Future:** E1 egg forecasting (ML) · E2 feed requirement forecasting · E3 sensors · E4 multi-farm · E5 buyer supply report · E6 native Android and iOS apps.
+- **Planned stack:** React + Vite as an installable web app (PWA), Supabase (Postgres, Auth, row-level security), Vercel, Open-Meteo commercial plan. The prototype stays a single HTML file until then (see `CLAUDE.md`).
+
+## E. Where v3 is ahead of the documents (update the docs, not the app)
+
+v3 added features after Week 4 and the Tech Brief were written. Tell the team so the deck, demo script and Q&A don't undersell or contradict the app.
+
+| # | New in v3 | What's now out of date |
+|---|---|---|
+| E1 | **Real camera QR scanning** (BarcodeDetector, with jsQR as fallback). It needs HTTPS, which GitHub Pages provides, and camera permission. The **"Simulate scan: 26A-0104" button is gone.** | Week 4 F7 "Built (camera scan simulated)" and S2. Tech Brief demo path (Part 2), Part 3.5 scan sheet, Part 5 "QR scanning: Mock", Part 9 limitation 3, Q&A #6. **The demo script must change:** print a tag (e.g. 26A-0104) beforehand and scan it live, or use "Type the code". |
+| E2 | **Hen photos** (take or choose a photo when adding a hen) | Not in Week 4 F7 or Table 9. Photos are kept in page memory only. |
+| E3 | **The leg-band code can be edited** on Add hen. It is still pre-filled with the auto code. | Week 4 says "auto code". This is fine; it also covers re-tagging a hen that already has a band. |
+| E4 | The scan sheet has a **Close** button | Tech Brief Part 8 nice-to-have: done |
+| E5 | Product photos for feeds, eggs and hens | Cosmetic only |
+
+---
+
+## Where to look
+
+| Need | File |
+|---|---|
+| The submitted spec: features F1 to F8, screens, data, formulas, risks | `Documents/Group4_Technopreneurship_Week 4.docx.pdf` (Parts C, D and E) |
+| Business model, pricing, go-to-market, team | `Tilaok_Project_Overview.md` |
+| Screen-by-screen description of v2, the formulas checked, live vs. mock, Q&A, all Dec 1 decisions | `Tilaok_Prototype_Tech_Brief.md` (Parts 3, 4, 5, 8 and 11) |
+| What the PM first imagined (per-hen barcodes, side menu, alert levels) | `Screenshot 2026-12-01 143957.png`; how each item landed is in the Overview, Part 2B |
+| What the demo has to show, and how it's graded | `Documents/Technopreneurship_Final_Group_Project_UPDATED_v2.pdf`, `Documents/Technopreneurship_Elevator_Pitch_Guide_15min_Updated.pdf` |
+| What v2 looked like on Dec 1 (before v3) | `prototype-screenshots/01` to `21` |
