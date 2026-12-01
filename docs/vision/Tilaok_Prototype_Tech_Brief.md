@@ -931,7 +931,7 @@ These are "how exactly?" questions a panelist could ask, where our documents or 
 ### 11E. Daily workflow and alerts
 
 **11.21 Who logs, when, and how long does it take?** 🟢 Decided (Dec 1): the suggested answer below. ⚠️ To do before Thursday: time a real test run of the daily log and write the number here.
-- **What we have:** Week 4 says the form is "short" and mentions a "missing log" reminder (not in the prototype).
+- **What we have:** Week 4 says the form is "short" and mentions a "missing log" reminder (in the v4 prototype: after 4 PM with no saved log, a Home banner for the caretaker and an alert for the owner; demo it with Demo controls → "It's 4 PM, no log yet").
 - **The gap:**
   - We have no measured time to complete the log.
   - We haven't set a time of day for it.
