@@ -154,23 +154,23 @@ const sin=i=>Math.sin(i*1.7);
 const S={role:'Owner',scr:'login',menu:0,sel:29,hens:3000,liveBefore:3001,lead:2,farm:'Sample Layer Farm',town:'Nagcarlan, Laguna',flock:'Flock A',feedBefore:2330,deliv:0,offline:true,
  w:{t:28,h:80,c:'Partly cloudy',wd:9,fc:[[32,78],[29,72],[28,70],[26,65]]},dis:new Set(),hist:[],aTab:0,logOpen:0,confirm:0,
  days:[...Array(30)].map((_,i)=>{const hot=i>=25;return{rate:i==29?88.2:i<25?91.6+.12*sin(i):[91.6,91.5,91.7,91.6][i-25],feed:i==29?330:i<25?335+2*sin(i):322,t:hot?(i==25?27:28):22,h:hot?(i==25?78:80):60,mort:i==29?1:0,eggs:0}}),
- stock:{ca:{n:'Calcium / Shell Grit',kg:120,use:25,lead:4,e:'<img class="feed-img" src="Shell-Grit.jpg" alt="Shell Grit">'},gr:{n:'Grower Crumble',kg:800,use:40,lead:3,e:'<img class="feed-img" src="Grower-Crumble.png" alt="Grower Crumble">'}},
+ stock:{ca:{n:'Calcium / Shell Grit',kg:120,use:25,lead:4,e:'<img class="feed-img" src="assets/img/shell-grit.jpg" alt="Shell Grit">'},gr:{n:'Grower Crumble',kg:800,use:40,lead:3,e:'<img class="feed-img" src="assets/img/grower-crumble.jpg" alt="Grower Crumble">'}},
  hl:[{id:'26A-0101',c:'Green',leg:'Left',house:'House 1 · Row A',age:'43 wks',tl:['Today · Normal eating, laying well','Nov 6 · Routine health check'],next:'Nov 12'},
  {id:'26A-0102',c:'Yellow',leg:'Left',house:'House 1 · Row A',age:'43 wks',tl:['Today · Low appetite noted','Nov 7 · Moved to observation'],next:'Nov 10'},
  {id:'26A-0104',c:'Red',leg:'Right',house:'House 1 · Row B',age:'43 wks',tl:['Today · Medication dose given','Nov 6 · Panting reported'],next:'Nov 9'}],hs:2,hOpen:1,sq:''};
 S.days.forEach(d=>d.eggs=Math.round(d.rate/100*3000));
 const CC={Green:['#3E8E5A','Active Layer','ok'],Yellow:['#E8C230','Observation','low'],Red:['#D6262E','Medication','dan'],Blue:['#2F6FB5','New Batch','ok']};
-const henImg=(k,size='',band='')=>`<img class="hen-img ${size}" src="${S.hl[k]?.photo||'Hen-'+(((k%3)+1))+'.jpg'}" alt="Hen"${band?` style="box-shadow:0 0 0 3px ${band}"`:''}>`;
+const henImg=(k,size='',band='')=>`<img class="hen-img ${size}" src="${S.hl[k]?.photo||'assets/img/hen-'+(((k%3)+1))+'.jpg'}" alt="Hen"${band?` style="box-shadow:0 0 0 3px ${band}"`:''}>`;
 const avgF=()=>S.days.slice(23).reduce((a,d)=>a+d.feed,0)/7;
 const avgR=i=>{const a=S.days.slice(Math.max(0,i-7),i);return a.reduce((s,d)=>s+d.rate,0)/a.length};
 const dropAt=i=>avgR(i)-S.days[i].rate;
 const feedKg=()=>S.feedBefore-S.days[29].feed+S.deliv;
 const kg=n=>Math.round(n).toLocaleString();
-function items(){const m={n:'Layer Mash',kg:feedKg(),use:avgF(),lead:S.lead,id:'mash',e:'<img class="feed-img" src="Layer-Mash.jpg" alt="Layer Mash">'};
+function items(){const m={n:'Layer Mash',kg:feedKg(),use:avgF(),lead:S.lead,id:'mash',e:'<img class="feed-img" src="assets/img/layer-mash.jpg" alt="Layer Mash">'};
  return [m,...Object.entries(S.stock).map(([id,o])=>({...o,id}))].map(o=>{o.d=o.kg/o.use;o.by=Math.max(0,Math.floor(o.d-o.lead-1));o.st=o.d<=o.lead+1?['ORDER NOW','em']:o.d<=7?['LOW STOCK','low']:['OK','ok'];o.u=o.d-o.lead;return o}).sort((a,b)=>a.u-b.u)}
 function alerts(){const a=[],d=S.days[29],z=Z(THI(d.t,d.h)),dr=dropAt(29);
  if(z.n!='COMFORT'&&z.n!='ALERT')a.push({k:'heat'+z.n,e:'🌡️',t:'Heat Stress: '+cap(z.n),s:`${d.t}°C · ${d.h}% humidity — ${z.s}`,p:pill(z.n=='EXTREME'?'EMERGENCY':'DANGER · HIGH HEAT',z.k)});
- if(dr>3)a.push({k:'drop'+dr.toFixed(1),e:'<img class="egg-img" src="Egg.jpg" alt="Egg">',t:`Egg Output Down ${dr.toFixed(1)}%`,s:'Below your 7-day average',p:pill('EGG DROP','drop')});
+ if(dr>3)a.push({k:'drop'+dr.toFixed(1),e:'<img class="egg-img" src="assets/img/egg.jpg" alt="Egg">',t:`Egg Output Down ${dr.toFixed(1)}%`,s:'Below your 7-day average',p:pill('EGG DROP','drop')});
  items().forEach(o=>{if(o.st[1]!='ok')a.push({k:o.id+o.st[0],e:o.e,t:`${o.n} · ${o.st[0]=='LOW STOCK'?'Low stock':'Order now'}`,s:`${o.kg.toFixed(0)} kg · ${o.d.toFixed(1)} days left`,p:pill(o.st[0]=='LOW STOCK'?'LOW STOCK':'ORDER NOW',o.st[1])})});
  (S.issues||[]).forEach(x=>a.push(x));return a.filter(x=>!S.dis.has(x.k))}
 const go=s=>{stopScanner();S.scr=s;S.menu=0;S.modal=null;render();const m=$('main');if(m)m.scrollTop=0};
@@ -186,7 +186,7 @@ function render(){if(S.scr=='login')return A.innerHTML=login();
  A.innerHTML=`${head}<main id="m" style="${isH?'padding-bottom:90px':''}">${({home,log,hens,stock,alerts:alr,setup})[S.scr]()}</main>
  ${isH?fab():''}
  <nav>${[['home',IC.home,'Home'],['log',IC.pen,'Log'],['hens',IC.hen,'Chickens'],['stock',IC.box,'Stocks'],['alerts',IC.bell,'Alerts']].map(([k,i,l])=>`<button class="${S.scr==k?'on':''}" onclick="go('${k}')">${i}${l}${k=='alerts'&&n?`<span class="bd">${n}</span>`:''}</button>`).join('')}</nav>
- ${S.menu?`<div class="ov" style="z-index:25" onclick="S.menu=0;render()"></div><div class="dr"><div class="top">${logo(40)}<b style="font-size:20px;letter-spacing:1px;display:block;text-align:center;margin-top:6px">TILAOK</b><div class="mu" style="text-align:center;margin-top:2px">${S.farm} · ${S.role}</div></div><div style="padding:8px 0;flex:1;display:flex;flex-direction:column">${[['home','🏠','Home'],['hens','<img class="cat-hen-img" src="Hen-1.jpg" alt="Hen">','Chickens'],['stock','🌾','Stocks'],['log','📝','Daily Log'],['alerts','🔔','Alerts'],...(S.role=='Owner'?[['setup','🏡','Farm Setup']]:[])].map(([k,e,l])=>`<button class="it" onclick="go('${k}')"><span style="font-size:22px">${e}</span>${l}</button>`).join('')}<button class="it" style="margin-top:auto;color:var(--rd)" onclick="S.scr='login';render()">Sign out</button></div></div>`:''}
+ ${S.menu?`<div class="ov" style="z-index:25" onclick="S.menu=0;render()"></div><div class="dr"><div class="top">${logo(40)}<b style="font-size:20px;letter-spacing:1px;display:block;text-align:center;margin-top:6px">TILAOK</b><div class="mu" style="text-align:center;margin-top:2px">${S.farm} · ${S.role}</div></div><div style="padding:8px 0;flex:1;display:flex;flex-direction:column">${[['home','🏠','Home'],['hens','<img class="cat-hen-img" src="assets/img/hen-1.jpg" alt="Hen">','Chickens'],['stock','🌾','Stocks'],['log','📝','Daily Log'],['alerts','🔔','Alerts'],...(S.role=='Owner'?[['setup','🏡','Farm Setup']]:[])].map(([k,e,l])=>`<button class="it" onclick="go('${k}')"><span style="font-size:22px">${e}</span>${l}</button>`).join('')}<button class="it" style="margin-top:auto;color:var(--rd)" onclick="S.scr='login';render()">Sign out</button></div></div>`:''}
  ${S.modal||''}`;
  if(S.after){S.after();S.after=null}}
 function fab(){const d=S.days[29],goal=Math.round(S.liveBefore*.92),p=Math.min(100,d.eggs/goal*100);
@@ -206,7 +206,7 @@ function home(){const i=S.sel,d=S.days[i],th=THI(d.t,d.h),z=Z(th),dr=dropAt(i),f
  <div class="days">${strip}</div>
  <div class="row" style="margin-top:14px"><div class="tile"><div class="lb">🥚 Egg output</div><div class="big" style="margin:6px 0 2px">${d.rate.toFixed(1)}%</div><div class="mu">${d.eggs.toLocaleString()} eggs</div><div style="margin-top:10px">${flag?pill('Down '+dr.toFixed(1)+'%','low'):pill('On track','ok')}</div></div>
  <div class="tile"><div class="lb">🌡️ Heat stress</div><div class="big" style="margin:6px 0 2px;font-size:24px;line-height:32px;color:${ZC[z.k]}">${cap(z.n)}</div><div class="mu">${d.t}°C · ${d.h}% humid</div><div class="mu" style="margin-top:10px;color:var(--ink);font-weight:600">${z.tip}</div></div></div>
- <div class="promo"><div style="flex:1;min-width:0"><div class="mu" style="font-weight:600;margin-bottom:6px">Layer Mash · ${kg(mash.kg)} kg left</div><h3>Reorder feed <span class="hl">in ${rin} days</span></h3><div class="mu" style="margin:6px 0 12px">Order by ${fd(mash.by)} to beat the ${S.lead}-day delivery</div><button class="btn blk" onclick="recDel('mash')">+ Record delivery</button></div><img class="feed-promo-img" src="Layer-Mash.jpg" alt="Layer Mash"></div>
+ <div class="promo"><div style="flex:1;min-width:0"><div class="mu" style="font-weight:600;margin-bottom:6px">Layer Mash · ${kg(mash.kg)} kg left</div><h3>Reorder feed <span class="hl">in ${rin} days</span></h3><div class="mu" style="margin:6px 0 12px">Order by ${fd(mash.by)} to beat the ${S.lead}-day delivery</div><button class="btn blk" onclick="recDel('mash')">+ Record delivery</button></div><img class="feed-promo-img" src="assets/img/layer-mash.jpg" alt="Layer Mash"></div>
  <div class="sec"><h2>Weather · ${S.town.split(',')[0]}</h2>${pill(cap(wz.n),wz.k)}</div>
  <div class="card" style="margin-bottom:0"><div class="sb"><div><div class="big" style="font-size:36px">${w.t}°</div><div class="mu">${w.c} · ${w.h}% humidity · ${w.wd} km/h</div></div><div style="font-size:48px">${w.c=='Rainy'?'🌧️':w.c=='Cloudy'?'☁️':'⛅'}</div></div><div class="dv"></div>
  <div class="sb">${w.fc.map((f,k)=>{const q=Z(THI(f[0],f[1]));return`<div style="text-align:center;flex:1"><div class="mu">${fd(k+1)}</div><div style="font-weight:800;font-size:16px;margin:4px 0">${Math.round(f[0])}°</div><span class="pill" style="background:${ST[q.k][0]};color:${ST[q.k][1]};font-size:11px">${cap(q.n)}</span></div>`}).join('')}</div></div>

@@ -6,8 +6,9 @@ Tilaok is a mobile app prototype for small layer-hen farms in the Philippines. I
 
 | File | What it is |
 |---|---|
-| `index.html` | **Current prototype (v3)**, served on GitHub Pages. It uses the grocery-app visual language described in the `tilaok-ui` skill. Make UI changes here. (The skill still calls this file `Tilaok – Prototype v2.html`; it was renamed in v3.) |
-| `*.jpg`, `*.png` in the root | Photos used by `index.html` (hens, egg, feeds) |
+| `README.md` | Short human-facing intro: live link, how to run, folder map |
+| `index.html` | **Current prototype (v3)**, served on GitHub Pages from the repo root, so it must stay there. It uses the grocery-app visual language described in the `tilaok-ui` skill. Make UI changes here. |
+| `assets/img/` | Photos used by `index.html` (hens, egg, feeds) |
 | `.claude/skills/tilaok-ui/` | The design guidelines, component recipes and reference screenshots for v2. |
 | `docs/vision/` | **What the app is meant to be:** the Week 4 spec, pitch-defense briefs and decisions. Start with `docs/vision/PROTOTYPE_ALIGNMENT.md`, the gap list between `index.html` and the envisioned app. |
 
@@ -17,7 +18,7 @@ The prototype is a **single self-contained HTML file** with no build step, frame
 
 Before changing behaviour (not just looks), check `docs/vision/`:
 
-- The submitted spec is `docs/vision/Documents/Group4_Technopreneurship_Week 4.docx.pdf`: features F1 to F8, the 8 screens, data and formulas. When sources disagree, it wins. Next come the Dec 1 decisions in `Tilaok_Prototype_Tech_Brief.md`, Part 11.
+- The submitted spec is `docs/vision/sources/week4-spec.pdf`: features F1 to F8, the 8 screens, data and formulas. When sources disagree, it wins. Next come the Dec 1 decisions in `Tilaok_Prototype_Tech_Brief.md`, Part 11.
 - Keep the worked example intact: 3,000 hens, 2,646 eggs = 88.2%; 28 °C / 80% = THI 79.7, Danger; 2,000 kg Layer Mash, 2-day lead time = order by Nov 11. The pitch and demo depend on it.
 - Mock data is fine; the professor accepts it. Don't add a backend, accounts or other S1 to S7 / E1 to E6 roadmap items unless asked. Do make sure labels don't claim things the prototype doesn't do (e.g. "saved", "predicted").
 

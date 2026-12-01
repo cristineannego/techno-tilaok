@@ -4,7 +4,7 @@
 **Classroom defense:** Thursday, December 3, 2026
 **Techno Festival (if endorsed):** Wednesday, December 9, 2026
 
-Sources: `Documents/Group4_Technopreneurship_Week 4.docx.pdf` (our Week 4 submission, **updated version dated Dec 1, 2026**), `Documents/Technopreneurship_Final_Group_Project_UPDATED_v2.pdf` (project brief), `Documents/Technopreneurship_Elevator_Pitch_Guide_15min_Updated.pdf` (defense guide). The earlier Week 4 version is kept as `Documents/OLD_Copy of week 4 techno.pdf`.
+Sources: `sources/week4-spec.pdf` (our Week 4 submission, **updated version dated Dec 1, 2026**), `sources/project-brief-rubric.pdf` (project brief), `sources/elevator-pitch-guide.pdf` (defense guide). The earlier Week 4 version is kept as `Documents/OLD_Copy of week 4 techno.pdf`.
 
 > **Updated Dec 1, 2026 to match the new Week 4 chapter.** The new chapter now includes per-hen QR tagging, live weather, eight MVP features (F1 to F8) and the working prototype as the MVP. The old Part 2B (group-chat additions) is now folded into Part 2. For the full list of changes, see **Part 2C**.
 
@@ -47,7 +47,7 @@ Find a real problem, prove customers have it, build a tech solution and a workin
 | 3:30 to 4:30 | Show the main result and how it solves the problem |
 | 4:30 to 5:00 | State current limitations and what comes next |
 
-**Have a backup video or screenshots** in case the internet or device fails. (Screenshots are ready in `prototype-screenshots/`; the 5-minute demo script is in `Tilaok_Prototype_Tech_Brief.md`, Part 2.)
+**Have a backup video or screenshots** in case the internet or device fails. (Screenshots are ready in `screenshots/v2/`; the 5-minute demo script is in `Tilaok_Prototype_Tech_Brief.md`, Part 2.)
 
 ### Suggested slide deck (7 to 9 slides)
 1. Name, tagline, intro
@@ -359,7 +359,7 @@ Tilaok is viable if a small number of farms pay for it. The remaining question i
 
 ## Part 2B: How Sofia's Dec 1 group-chat message landed in Week 4
 
-Source: `Screenshot 2026-12-01 143957.png`, a message from **Sofia Andrea (Project Manager)** describing per-chicken tracking. The updated Week 4 now covers it:
+Source: `screenshots/pm-message-per-hen.png`, a message from **Sofia Andrea (Project Manager)** describing per-chicken tracking. The updated Week 4 now covers it:
 
 | Sofia's item | Where it is now |
 |---|---|
@@ -413,7 +413,7 @@ Know these so nobody quotes an old number on Thursday.
 - [ ] **Customer validation evidence (Weeks 1 to 2):** How many farms were interviewed (minimum 10)? Key quotes, numbers, pain points? *This is 15 points and the panel will ask.* Week 4 still says every BMC block is "a draft to be confirmed in customer interviews."
 - [ ] **Competitor analysis (Weeks 3 and 6):** Week 4 now prices FarmKeep and Farmbrite. Anything local? Feed-company technicians are a likely question (Tech Brief B9).
 - [x] ~~**Prototype status:**~~ Prototype v2 is built and is the MVP. See `Tilaok_Prototype_Tech_Brief.md`.
-- [ ] **Backup demo video:** screenshots exist in `prototype-screenshots/`; is anyone recording a video?
+- [ ] **Backup demo video:** screenshots exist in `screenshots/v2/`; is anyone recording a video?
 - [ ] **User testing results (Week 6):** Week 4 lists "usability test with pilot farmers" as the next step. Has any farmer tried it yet?
 - [x] ~~**Changes since Week 4:**~~ Documented in Part 2C.
 - [ ] **Financial projection (Week 6):** still not seen; Week 4 says the full first-year projection is in Week 6.
