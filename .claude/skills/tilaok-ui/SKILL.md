@@ -13,7 +13,7 @@ Before designing, look at the reference screenshots of the finished UI in `refer
 |---|---|
 | `01-login.png` | Dark-green hero, yellow highlight headline, white sheet with underline tabs |
 | `02-home.png` / `03-home-full.png` | Cream header, search pill, emoji shortcuts, chips, day picker, stat tiles, promo banner, weather, flock carousel, chart, floating bar |
-| `04-log.png` | Form fields, toggle switch, primary button |
+| `04-log.png` | Form fields, card with inline inputs and a live zone pill, primary button |
 | `05-chickens.png` | Search, button pair, detail card, timeline, list rows |
 | `06-stocks.png` | Cream summary banner, stock cards with progress bars |
 | `07-alerts.png` | Underline tabs, alert cards, grey "Mark done" buttons |
@@ -27,7 +27,7 @@ Before designing, look at the reference screenshots of the finished UI in `refer
 
 1. **White and airy.** Screens are white. Don't use heavy outlines; separate things with 1px `--ln` borders, 16px radius and whitespace. The only tinted area is the cream (`--cr`) home header, banners and the drawer top.
 2. **One green action.** Each screen or sheet has one primary action: a full-width green pill (`.btn`). Secondary actions are grey pills (`.btn.alt`), outlined pills (`.btn.out`) or a small black pill inside banners (`.btn.blk`).
-3. **Yellow highlights for what matters now.** Use `.hl` (a yellow marker behind text) for the key phrase in a headline ("in 3 days", "2 items") and yellow pills for warnings and dates. Use it sparingly, once or twice per screen.
+3. **Yellow highlights for what matters now.** Use `.hl` (a yellow marker behind text) for the key phrase in a headline ("on or before Nov 11", "2 items") and yellow pills for warnings and dates. Use it sparingly, once or twice per screen.
 4. **Big, bold, friendly type.** Figtree. Use 800 weight for numbers and headings and 600 for labels. Write copy in sentence case ("Record delivery", not "RECORD DELIVERY"). The status pill text from `alerts()` is the only all-caps text.
 5. **Emoji as illustration.** Category shortcuts, list icons, banner art and empty states use emoji in soft grey (`#F6F5F2`) rounded squares. UI chrome (back, bell, search, nav) uses the stroke SVGs in `IC`.
 6. **Thumb-friendly.** Buttons are ≥38px (primary 50px), inputs 52px and nav 58px. Primary actions sit at the bottom: sheets end with the green button and then "Not now".

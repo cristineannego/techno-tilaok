@@ -1,0 +1,83 @@
+# Tilaok
+
+Tilaok helps small layer-hen farms catch heat stress and egg-output drops early and order feed on time. These are the words the app, the docs and the tickets use.
+
+## Daily record
+
+**Daily log**:
+The one record a caretaker saves each day: eggs collected, mortality, feed used, feed delivered, and the house temperature and humidity.
+_Avoid_: Entry form, report
+
+**Draft**:
+A daily log that has been typed but not yet saved.
+_Avoid_: Unsaved entry, autosave
+
+**Waiting to send**:
+A saved daily log, kept on the phone, that has not yet reached the farm's shared record because there was no signal.
+_Avoid_: Pending, queued, offline entry
+
+**No signal**:
+The phone can't reach the internet, so saved daily logs wait to send. Not the same as **Sample weather**.
+_Avoid_: Offline (on its own)
+
+**Missing log**:
+A day on which no daily log has been saved by 4 PM.
+_Avoid_: Late log, overdue entry
+
+## Eggs
+
+**Egg output**:
+Eggs collected today divided by live hens, as a percentage (2,646 of 3,000 = 88.2%).
+_Avoid_: Laying rate, hen-day production (in the UI)
+
+**Usual**:
+The average egg output of the 7 days before the day being looked at.
+_Avoid_: Baseline, normal, average (in the UI)
+
+**Egg drop**:
+How far today's egg output is below usual, said as "about N fewer eggs per 100 hens". It is flagged when it is more than 3. It never names a cause.
+_Avoid_: "pts", "% drop", heat drop
+
+**Egg goal**:
+The day's target number of eggs, shown in the bar at the bottom of Home.
+_Avoid_: Quota
+
+## Heat
+
+**House temperature / house humidity**:
+The reading inside the poultry house that the caretaker confirms in the daily log. It starts as the outdoor reading.
+_Avoid_: Manual override
+
+**Outdoor reading**:
+Temperature and humidity from the weather service for the farm's town. It is a starting suggestion, not the house reading.
+_Avoid_: Auto weather
+
+**Sample weather**:
+Built-in weather shown when the live weather can't load.
+_Avoid_: Offline weather, "saved on phone"
+
+**THI**:
+The temperature-humidity index, worked out from house temperature and humidity (28 °C / 80% = 79.7).
+
+**Heat zone**:
+The band a THI falls in: Comfort, Alert, Danger or Extreme.
+_Avoid_: Heat level, heat status
+
+## Feed
+
+**Lead time**:
+The number of days between ordering feed and it arriving at the farm.
+_Avoid_: Delivery time
+
+**Order-by date**:
+The last day feed can be ordered so it arrives before stock runs out (Nov 11 in the worked example). Always shown as a date, never as "in N days".
+_Avoid_: Reorder in N days, reorder date
+
+## People
+
+**Owner**:
+The person who runs the farm and decides on purchases. Sees Farm Setup and is told about missing logs.
+
+**Caretaker**:
+The person who does the daily work in the poultry house and saves the daily log.
+_Avoid_: Worker, staff, user

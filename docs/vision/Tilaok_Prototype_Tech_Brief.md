@@ -54,7 +54,7 @@
 - two of the three stock items;
 - the login (any credentials work);
 - the QR *scanning* (simulated with a button);
-- data storage (resets on page reload).
+- data storage: only today's daily log is kept on the phone (browser storage); everything else resets on page reload.
 
 **Screens:**
 1. Login
@@ -135,14 +135,14 @@ There are no web addresses for individual screens. Everything happens on one pag
 | Time | Do this | Screenshot |
 |---|---|---|
 | 0:00 to 0:30 | Open the app. "Tilaok, catch heat stress and egg drops before they cost you." Sign in as **Owner**. | `01-login.png` |
-| 0:30 to 1:15 | **Home tour:** egg output 88.2% "Down 3.4%", heat **Danger**, "Reorder feed in 3 days · order by Nov 11", weather and 4-day outlook, 30-day chart. | `02-home-dashboard.png` |
-| 1:15 to 2:15 | **Today's Log:** show the fields, turn on **Manual override**, enter 28 °C and 80 %, then **Save log**. The toast says "Saved · Home, Stocks & Alerts updated". Return to Home to show it recalculated. | `04`, `06`, `07` |
+| 0:30 to 1:15 | **Home tour:** egg output 88.2% "3 fewer per 100 hens" (than usual, the last 7 days), heat **Danger**, "Order feed on or before Nov 11 · Delivery takes 2 days", weather and 4-day outlook, 30-day chart. | `02-home-dashboard.png` |
+| 1:15 to 2:15 | **Today's Log:** show the fields, check **House temp °C** is 28 and **Humidity %** is 80 (the heat-zone pill reads Danger), then **Save log**. The toast says "Saved · Home, Stocks & Alerts updated". Return to Home to show it recalculated. | `04`, `06`, `07` |
 | 2:15 to 2:45 | **Alerts:** heat, egg drop and low stock. Tap **Mark done** on one and show History. | `16`, `17` |
 | 2:45 to 3:15 | **Stocks:** Calcium "Order now", Layer Mash "Low stock". **Record delivery** and the days left update. | `14`, `15` |
 | 3:15 to 4:30 | **Chickens:** select a hen and show its timeline. **+ Add hen**, then **Save & generate QR** gives a real QR tag. **Log sudden issue → Injury** creates an emergency alert. | `08`, `10`, `11`, `12`, `13` |
 | 4:30 to 5:00 | **Limitations and next steps** (Part 9): demo data, simulated scan, cloud database next. | — |
 
-> **Demo tip:** if the room has internet, live weather replaces today's temperature and humidity when you sign in. Today's real weather may be in a calmer zone, so turn on **Manual override** in Today's Log and enter **28 °C and 80 %** to show the Danger example from our pitch.
+> **Demo tip:** if the room has internet, live weather replaces today's temperature and humidity when you sign in. Today's real weather may be in a calmer zone, so type **28 °C and 80 %** into **House temp °C** and **Humidity %** in Today's Log to show the Danger example from our pitch.
 > - **If the internet fails,** the app falls back to built-in sample weather and still works.
 > - **Backup:** the screenshots in `screenshots/v2/`.
 
@@ -204,18 +204,18 @@ From top to bottom:
 2. **Search pill:** "Search hens, stocks, and logs". It's a button that opens Chickens, not a real search box.
 3. **Shortcut row:** 📝 Log · 🐔 Chickens · 🌾 Stocks · 🔔 Alerts · 🏡 Farm (Owner only).
 4. **Chip row** (scrolls sideways; information only):
-   - weather status: "Offline · saved on phone", or "● Live weather";
+   - weather status: "Sample weather" when the live weather can't load, or "● Live weather";
    - "🐔 3,000 hens";
    - "📍 Nagcarlan";
    - "🚚 2-day feed delivery".
 5. **7-day picker:** Nov 5 to Nov 11, with **Nov 8 = today**.
-   - **Dots:** orange means a heat-Danger or egg-drop day, green means normal, dashed (Nov 11) marks the reorder day.
+   - **Dots:** orange means a heat-Danger or egg-drop day, green means normal, dashed (Nov 11) marks the order-by date.
    - **Tapping a past day** switches the two tiles below to that day.
-   - **Tapping a future day** shows a toast: "Nov 9 · Next check" or "Nov 11 · Reorder by this day".
+   - **Tapping a future day** shows a toast: "Nov 9 · Next check" or "Nov 11 · Last day to order feed".
 6. **Two tiles:**
    - **🥚 Egg output:**
      - laying rate (**88.2%**) and egg count (**2,646 eggs**);
-     - a pill: yellow **"Down 3.4%"** if more than 3 points below the 7-day average, otherwise green "On track".
+     - a pill: yellow **"3 fewer per 100 hens"** with "than usual (last 7 days)" under it if more than 3 points below the 7-day average, otherwise green "On track". N = the drop in points, rounded; it's never shown as "%" or "pts".
    - **🌡️ Heat stress:**
      - zone name in its colour (**Danger**);
      - "28°C · 80% humid";
@@ -229,9 +229,8 @@ From top to bottom:
      | Extreme | "Cool the house now, add water" |
 
 7. **Feed banner** (🚚):
-   - "Layer Mash · 2,000 kg left";
-   - **"Reorder feed in 3 days"**;
-   - "Order by Nov 11 to beat the 2-day delivery";
+   - **"Order feed on or before Nov 11"** (or **"Order feed today"** once that date is today or has passed);
+   - "Delivery takes 2 days · 2,000 kg Layer Mash left";
    - black **+ Record delivery** button, which opens the delivery sheet.
 8. **Weather · Nagcarlan:**
    - a zone pill;
@@ -282,13 +281,12 @@ Screenshots: `04-daily-log.png`, `05-daily-log-egg-warning.png`, `06-daily-log-m
 
 | Part | Details |
 |---|---|
-| Date header | **Nov 8** · "Editing today's log". The pill reads "Saved on phone" offline or "Live weather" online. |
+| Date header | **Nov 8** · "Today's log". The pill shows whether the log is saved, e.g. "Saved on this phone". Saving keeps the log and its effects (today's numbers, feed delivered) on the phone, so they survive a reload. |
 | **Eggs collected** | Number field, default 2646. If eggs exceed live hens, it warns: "⚠️ Above your 3,000 live hens — double-check?" |
 | **Mortality** | Default 1 |
 | **Feed used (kg)** | Default 330 |
 | **Feed delivered (kg)** | Default 0. Adds to Layer Mash stock. |
-| **Auto weather** card | "28°C · 80%", a zone pill, and a sentence such as "Too hot & humid for hens" |
-| **Manual override** toggle | Reveals **Temp °C** and **Humidity %** fields, for farms with a thermo-hygrometer or no internet |
+| **Inside the poultry house** card | **House temp °C** (28) and **Humidity %** (80) are always shown, filled in from the outdoor reading, with the hint "From outdoor weather. Change it if your house thermometer reads differently." The heat-zone pill (Danger) updates as you type. |
 | **Save log** | Recalculates the laying rate, THI, feed stock and alerts, then returns Home with the toast "Saved · Home, Stocks & Alerts updated". If eggs exceed hens, the first tap changes it to **"Save anyway"** with the toast "Check eggs count first". |
 
 Only today can be edited. There is no history list and no date picker.
@@ -351,7 +349,7 @@ Screenshots: `14-stocks.png`, `15-record-delivery.png`
   - kg used per day · delivery lead time;
   - big stock figure;
   - days left, with a coloured progress bar;
-  - "Order by [date]";
+  - "Order on or before [date]", or "Order today" once that date is today or has passed;
   - **Record delivery** button.
 
 | Item | Stock | Use per day | Lead time | Days left | Order by | Status | Live or mock |
@@ -383,7 +381,7 @@ Screenshots: `16-alerts-active.png`, `17-alerts-history.png`
 | Alert | When it appears | Example text |
 |---|---|---|
 | Heat stress | Zone is Danger or Extreme | "Heat Stress: Danger" · **DANGER · HIGH HEAT** · "28°C · 80% humidity — Too hot & humid for hens" |
-| Egg drop | Laying rate more than 3 points below the 7-day average | "Egg Output Down 3.4%" · **EGG DROP** · "Below your 7-day average" |
+| Egg drop | Laying rate more than 3 points below the 7-day average | "Fewer eggs: about 3 fewer per 100 hens than usual" · **EGG DROP** · "Usual = your last 7 days" |
 | Stock | Any item at Low stock or Order now | "Layer Mash · Low stock" · **LOW STOCK** · "2000 kg · 6.1 days left" |
 | Hen emergency | Weak / quiet, Injury or Mortality logged | "26A-0104 · Injury" · **EMERGENCY** · "Hen needs attention today" |
 
@@ -412,9 +410,9 @@ Inputs are the Week 4 worked example: 3,000 live hens, 2,646 eggs, 28 °C, 80 % 
 | **Heat stress (THI)** | (1.8T + 32) − (0.55 − 0.0055 × RH) × (1.8T − 26) | **79.7 → Danger** | ✅ Exact (NRC 1971 formula) |
 | **Heat zones** | < 70 Comfort · 70 to < 76 Alert · 76 to 81 Danger · > 81 Extreme | Boundaries tested at 69.99 / 70 / 75.99 / 76 / 81 / 81.01 | ✅ The cut-offs match. ✅ "Extreme" is now the Week 4 label too. |
 | **Laying rate** | eggs ÷ live hens × 100 | **88.2 %** | ✅ |
-| **Egg-drop flag** | Today's rate more than 3 points below the average of the previous 7 days (91.6 %) | **"Down 3.4%"**, flagged | ✅ ⚠️ The "3.4%" is really **3.4 percentage points** |
+| **Egg-drop flag** | Today's rate more than 3 points below the average of the previous 7 days (91.6 %) | **"3 fewer per 100 hens"**, flagged | ✅ 3.4 percentage points, rounded and said in plain words |
 | **Feed days left** | Stock ÷ 7-day average daily use (327 kg) | **6.1 days** | ✅ |
-| **Order-by date** | Today + days left − lead time − 1 buffer, rounded down | **"Reorder in 3 days · Order by Nov 11"** | ✅ Same answer as Week 4 |
+| **Order-by date** | Today + days left − lead time − 1 buffer, rounded down | **"Order feed on or before Nov 11"** | ✅ Same answer as Week 4 |
 | **Stock status** | Order now if days ≤ lead + 1; Low if ≤ 7 | Layer Mash → Low stock | ✅ Now written into Week 4 (analytics method 3) |
 | **Daily egg goal** | 92 % of live hens | **2,761** | 🟡 Week 4 lists the egg-goal bar (F6) but doesn't state the 92 % target |
 | **4-day heat outlook** | THI from the forecast high temperature and average humidity | Zone pill per day | ✅ Same formula |
@@ -432,7 +430,7 @@ Use this to decide what to say during the demo. "Mock" is expected in an MVP; ju
 | THI, heat zone, action tips | **Live** | "Calculated the moment you save the log." |
 | Laying rate and egg-drop flag | **Live** | "Compared with the flock's own 7-day average." |
 | Feed days left and order-by date | **Live** (Layer Mash) | "Based on the last 7 days of actual use and the supplier's lead time." |
-| Current weather and 4-day outlook | **Live** (Open-Meteo, Nagcarlan) | "Pulled automatically, so caretakers don't have to type it; they can override it with a thermometer reading." |
+| Current weather and 4-day outlook | **Live** (Open-Meteo, Nagcarlan) | "Pulled automatically, so caretakers don't have to type it; they change it to a thermometer reading when they have one." |
 | Alerts and Mark done | **Live** (rules on live numbers) | "Every alert comes from the same formulas." |
 | QR tag generation and download | **Live** | "Each hen gets a printable leg-band QR." |
 | Hen issue → emergency alert | **Live** | "Serious issues escalate immediately." |
@@ -443,7 +441,7 @@ Use this to decide what to say during the demo. "Mock" is expected in an MVP; ju
 | Calcium and Grower Crumble stock | **Mock figures** (live formula) | "Sample supplies; same reorder logic." |
 | Login | **Mock** | "Sign-in is simulated in the prototype; production uses Supabase Auth." |
 | QR scanning | **Mock** (simulate button) | "Scanning is simulated here; the production app uses the phone camera." |
-| Saving data | **Mock** (resets on reload) | "The prototype runs in the browser; production saves to a cloud database." |
+| Saving data | **Live on the phone only.** Today's daily log is kept in the browser's storage and survives a reload; hens, stocks and setup reset. Drawer → Demo controls → **Reset demo data** brings back the worked example. | "Your log stays on this phone even after you close the app; production also sends it to a cloud database." |
 | "Today" = Nov 8, 2026 | **Mock** (fixed demo date) | "We fixed the demo date to match our worked example." |
 | Phone login, Terms/Privacy links, farm switcher ▾ | **Placeholder** | Don't tap these during the demo. |
 
@@ -463,7 +461,7 @@ Use this to decide what to say during the demo. "Mock" is expected in an MVP; ju
 | Icons | Inline SVG icons plus emoji | Lucide-style icons copied by hand | — |
 | QR codes | **qrcodejs 1.0.0** (from cdnjs): generates the QR and the PNG download | — | Same, plus camera scanning (S2) with a library such as html5-qrcode or ZXing |
 | Weather | **Open-Meteo API** (free, no key, **non-commercial use only**); Nagcarlan coordinates, Asia/Manila time zone | — | Open-Meteo **commercial plan**, per farm location, before charging farms (price to confirm) |
-| Data storage | **None.** Kept in page memory; nothing in browser storage; resets on reload | — | **Supabase** (PostgreSQL) |
+| Data storage | **Browser storage (`localStorage`)** for today's daily log and its effects. Everything else is kept in page memory and resets on reload. | — | **Supabase** (PostgreSQL) |
 | Login | **Simulated** (credentials not checked) | — | **Supabase Auth** with row-level security |
 | Calculations | JavaScript functions in the page (THI, 7-day averages, order-by) | — | SQL views or TypeScript functions (same formulas) |
 | AI / ML | **None** | — | ML forecasting (roadmap E1), once farms have data |
@@ -481,7 +479,7 @@ Use this to decide what to say during the demo. "Mock" is expected in an MVP; ju
 PROTOTYPE (today)
   Caretaker types the daily log ─┐
   Open-Meteo weather (live) ─────┼─► formulas in the page ─► Home tiles, Alerts, Stocks, chart
-  Sample history and hens (mock)─┘          (memory only, resets on reload)
+  Sample history and hens (mock)─┘          (daily log kept on the phone; the rest resets on reload)
 
 PLANNED BUILD (Week 4, Figure 4)
   Phone browser (React PWA) ─► HTTPS ─► Supabase (PostgreSQL + Auth + row-level security)
@@ -516,7 +514,7 @@ Week 4 marks all eight Must-Have features as "Built". This table shows what "bui
 | Week 4 feature | In the prototype? | Notes |
 |---|---|---|
 | F1 Sign-in, roles and farm setup | ✅ Login simulated | Owner / Caretaker roles work; Farm Setup has 5 fields, Owner only. Flock name not displayed yet. Phone-number sign-in is a placeholder. |
-| F2 Daily log with live weather | ✅ | Today only; weather fills in automatically or by manual override; warns if eggs exceed live hens |
+| F2 Daily log with live weather | ✅ | Today only; house temperature and humidity fill in from the outdoor reading and can be changed; warns if eggs exceed live hens |
 | F3 Heat-stress level and 4-day outlook | ✅ | Formula exact; zones Comfort / Alert / Danger / Extreme; tip per zone; 4-day outlook from the live forecast |
 | F4 Egg-drop flag | ✅ | Exact rule |
 | F5 Stocks and order-by dates | ✅ | Live for Layer Mash; Calcium and Grower Crumble are sample figures with the same formula; Record delivery works |
@@ -552,11 +550,10 @@ Week 4 marks all eight Must-Have features as "Built". This table shows what "bui
 3. **Validate the log form.**
    - **Problem:** typing letters in Eggs collected shows "NaN%" and "NaN eggs" on Home, and a negative Mortality increases the hen count.
    - **Fix:** use number fields with `min="0"` and reject anything that isn't a number.
-4. **Change the "Saved on phone" / "Offline · saved on phone" label.**
-   - **Problem:** nothing is actually saved, so a panelist who reloads the page would catch it.
-   - **Fix:** relabel it "Sample weather" or "Demo data".
+4. ~~**Change the "Saved on phone" / "Offline · saved on phone" label.**~~ **Done in v4 (#3).** Saving the daily log now keeps it on the phone, so "Saved on this phone" is true. When live weather fails, the chip says "Sample weather".
+   - **Problem (v3):** nothing was actually saved, so a panelist who reloaded the page would catch it.
 5. ~~**The Alert zone (THI 70 to < 76) creates no alert.**~~ **Not a bug any more (Dec 1).** Week 4's risk table says to show the level on Home and **alert only on rising risk or Extreme**, so no alert in the Alert zone is the intended behaviour.
-   - **Demo only:** live weather may land in a calm zone (the test run gave 24 °C / 95 % = THI 74.7, Alert). Use **Manual override** with 28 °C / 80 % to show the Danger example.
+   - **Demo only:** live weather may land in a calm zone (the test run gave 24 °C / 95 % = THI 74.7, Alert). Type 28 °C / 80 % into the house temperature and humidity fields to show the Danger example.
    - **Small mismatch to know about:** the prototype raises a heat alert at **Danger** as well as Extreme, while the Week 4 mitigation says "Extreme". If asked: "In the pilot we start alerting at Danger and tighten it to rising risk or Extreme once farmers tell us the alerts are too frequent."
 
 **Nice-to-have:**
@@ -594,7 +591,7 @@ Say these confidently; the professor expects an MVP.
 | 4 | **How is heat stress computed?** | "With the THI formula from NRC (1971), used by Kim et al. (2024). Example: 28 °C and 80 % humidity gives THI 79.7, which is the Danger zone. Above 81 is the top zone; the research calls it Emergency and our app calls it Extreme." Show Part 4. |
 | 5 | **How do you tag thousands of hens?** | "We don't tag every hen. We tag any hen the moment a problem is spotted, plus 20 to 50 healthy 'sentinel' hens per house as an early-warning sample. The flock-level daily log covers everyone. For caged hens the QR goes on the cage front, so there's no handling; floor-raised hens get printable QR leg bands, generated in the app." See 11.2 and 11.3. |
 | 6 | **Does the barcode scanning work?** | "The QR tags are generated for real and can be printed. Camera scanning is simulated in the prototype; the production app uses the phone camera with an open-source scanner library. You can also type the ID." |
-| 7 | **What happens without internet?** | "The calculations don't need internet. Weather falls back to a manual thermometer reading using Manual override. Offline entry is on the roadmap (S7)." |
+| 7 | **What happens without internet?** | "The calculations don't need internet. The caretaker can always type a thermometer reading into the house temperature and humidity fields. Offline entry is on the roadmap (S7)." |
 | 8 | **Where is the data stored? Is it secure?** | "The prototype stores nothing. Production uses Supabase with PostgreSQL and row-level security, so each farm only sees its own data, over HTTPS, with consent under RA 10173." |
 | 9 | **What technology did you use?** | "The prototype is a lightweight web app (HTML, CSS, JavaScript) hosted free on GitHub Pages, with Open-Meteo for weather and a QR library. The next build uses React as an installable web app with Supabase for login and data, all on free tiers during the MVP. Native phone apps come later." |
 | 10 | **Why does the prototype stack differ from your plan?** | See Part 6.2: "fast, zero-cost testing of the workflow; same formulas carry over." |
@@ -602,7 +599,7 @@ Say these confidently; the professor expects an MVP.
 | 12 | **What if Philippine summers are always 'Danger'? Won't farmers ignore alerts?** | "Real risk. We show the level on the dashboard, notify only on rising risk or Extreme, and calibrate the thresholds with an animal-science adviser using pilot data." |
 | 13 | **How much does it cost to run?** | "₱0 during the MVP on free tiers. After launch, hosting is about ₱1,600 a month, within about ₱12,200 a month of fixed costs. A commercial weather licence comes on top; we're confirming its price." |
 | 14 | **Can it scale to multiple farms or houses?** | "The data model is per farm, with houses and rows already on each hen's tag. Multi-house comparison is in the Standard plan, and multi-farm management is on the roadmap (E4)." |
-| 15 | **What does "Down 3.4%" mean exactly?** | "Today's laying rate is 3.4 percentage points below the flock's average for the previous 7 days. Our flag fires at more than 3 points." |
+| 15 | **What does "3 fewer per 100 hens" mean exactly?** | "Today's laying rate is 3.4 percentage points below the flock's average for the previous 7 days. Per 100 hens that's about 3 fewer eggs, so we say it that way instead of a percentage. Our flag fires at more than 3 points." |
 | 16 | **How does this help Riverfarm's unaccounted inventory losses?** | "Every week the caretaker counts what's in the storeroom. Tilaok compares that with what deliveries and daily use say should be there, and shows the gap, e.g., '120 kg unaccounted this week'. Losses become visible within a week instead of at the next delivery. And every entry shows who logged it and when (S4, entry audit trail)." The audit trail is Week 4's answer (S4); the weekly count is our addition. Both are planned, not in the prototype. See 11.15. |
 | 17 | **Who actually uses the app every day?** | "The caretaker logs once a day, after the last egg collection, in under 2 minutes. It replaces the paper logbook they already keep. The owner gets the alerts, even when away from the farm, and makes the decisions that cost money: ordering feed, calling the vet." See B1 to B3. |
 | 18 | **How will you get customers?** | "We start local and hands-on. In January and February 2027, 3 to 5 farms near Nagcarlan, starting with Riverfarm, use Tilaok free for 30 days. From March to June we convert them to paid plans and add farms through referrals, egg-producer associations and feed dealers, aiming for about 14 paying farms, our break-even. In the second half of 2027 we expand to Batangas and Quezon." See B4. |
@@ -640,7 +637,7 @@ These are "how exactly?" questions a panelist could ask, where our documents or 
 - **How we know a hen is sick** (11.1): a checklist of visible signs. The hen's status lives in the app, separate from its band colour.
 - **How we tag thousands of hens** (11.2, 11.3): only problem hens plus 20 to 50 "sentinel" hens per house. Caged hens get a QR on the cage front; floor-raised hens get leg bands.
 - **What "predicted next check" means** (11.4): a check schedule based on the hen's status, not a prediction.
-- **Where temperature comes from** (11.8): **revised to match Week 4.** Live town weather fills it in automatically; a caretaker with a thermometer overrides it with an in-house reading at about 2 pm; pilot farms compare the two.
+- **Where temperature comes from** (11.8): **revised to match Week 4.** Live town weather fills it in automatically; a caretaker with a thermometer changes it to an in-house reading at about 2 pm; pilot farms compare the two.
 
 ### 11.0 Business and daily operations (start here)
 
@@ -820,7 +817,7 @@ These are "how exactly?" questions a panelist could ask, where our documents or 
 **11.8 Where and when is temperature measured?** 🟢 **Revised Dec 1 to match the updated Week 4**
 - **What we have:**
   - **Live weather** is Open-Meteo's **outdoor** reading for the farm's town. Week 4 makes it the **default**: temperature and humidity fill in automatically.
-  - **Manual override** takes a thermometer reading.
+  - The **House temp °C** and **Humidity %** fields take a thermometer reading.
   - The daily log stores **one** reading per day.
 - **The gap:**
   - Inside a poultry house is usually **hotter and more humid** than outside.
@@ -828,7 +825,7 @@ These are "how exactly?" questions a panelist could ask, where our documents or 
 - **Our earlier answer** (thermometer in every house as the main reading, Open-Meteo only as fallback) **contradicts Week 4**. Drop it.
 - **Answer (Week 4's position):**
   - Live town weather fills in automatically, so **no equipment is needed** to start.
-  - Where the farm has a thermo-hygrometer, the caretaker reads it **inside the house at hen height, at about 2 pm**, and uses Manual override.
+  - Where the farm has a thermo-hygrometer, the caretaker reads it **inside the house at hen height, at about 2 pm**, and types it into the house temperature and humidity fields.
   - **Pilot farms compare both**, to learn how far town weather is from in-house conditions (Week 4 risk table).
   - Sensors (E3) become worth their cost once pilot farms show they act on the alerts.
 

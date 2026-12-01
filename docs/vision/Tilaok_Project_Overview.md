@@ -129,7 +129,7 @@ Problems it addresses:
 
 **What makes us different:**
 - Competitors (FarmKeep, Farmbrite) are **record-keeping only**, with no weather-based heat-stress alerts and no feed order-by dates.
-- **No sensors needed.** Live local weather fills in temperature and humidity automatically; caretakers can override it with a thermometer reading.
+- **No sensors needed.** Live local weather fills in the house temperature and humidity automatically; caretakers change them to a thermometer reading when they have one.
 - **One Home screen for the whole farm**: eggs, heat and feed read together.
 - **Transparent formulas, not a black-box AI.** Farmers and panelists can follow the math.
 - **Runs in any phone browser**, with no app-store step.
@@ -145,7 +145,7 @@ Features were prioritized by the problem they address, importance to the value p
 | # | Feature | What it does | Status |
 |---|---|---|---|
 | F1 | Sign-in, roles and farm setup | Owner and Caretaker sign-in; Owner sets farm name, town, flock, live hens and feed lead time | Built |
-| F2 | Daily log with live weather | Eggs, mortality, feed used, feed delivered; temperature and humidity fill in automatically, with a manual override; warns if eggs exceed live hens | Built |
+| F2 | Daily log with live weather | Eggs, mortality, feed used, feed delivered; house temperature and humidity are always shown, filled in from the outdoor reading and editable; warns if eggs exceed live hens | Built |
 | F3 | Heat-stress level and 4-day outlook | THI zones **Comfort, Alert, Danger, Extreme**, with a tip; heat level for each of the next 4 days | Built |
 | F4 | Egg-drop flag | Flags a day when the laying rate is more than 3 points below the 7-day average | Built |
 | F5 | Stocks and order-by dates | Several feed and supply items, each with days left, an order-by date and an OK / Low stock / Order now status; record deliveries | Built |
@@ -193,7 +193,7 @@ Features were prioritized by the problem they address, importance to the value p
 ### App screens (8) and the screen flow
 1. **Sign in** (F1): Owner and Caretaker tabs; email and password, or phone number
 2. **Home** (F3, F4, F5, F6): tiles, 7-day strip, weather and 4-day outlook, tagged hens, 30-day chart, egg-goal bar
-3. **Today's Log** (F2): eggs, mortality, feed used and delivered; automatic weather with manual override
+3. **Today's Log** (F2): eggs, mortality, feed used and delivered; house temperature and humidity filled in from the outdoor reading, editable
 4. **Side menu and Farm Setup** (F1): reach every module; Owner edits farm details
 5. **Chickens** (F7): scan band QR, search, add a hen and print its tag; timeline and next check date
 6. **Log sudden issue** (F7): pick an issue and add a note; serious issues raise an Emergency alert
@@ -223,7 +223,7 @@ Features were prioritized by the problem they address, importance to the value p
 
 **Why no AI or machine learning yet?** A new farm has no history to train a model on. Published forecasting models were trained on years of commercial farm records (Adejola et al., 2025). Machine learning is on the roadmap (E1) once farms build up data.
 
-**Why no sensors yet?** Live weather for the farm's town gives temperature and humidity automatically, and caretakers can override it with a thermometer reading. Town weather can differ from conditions inside the poultry house, so pilot farms will compare both. Sensors (E3) become worth their cost once pilot farms show they act on the alerts.
+**Why no sensors yet?** Live weather for the farm's town fills in the house temperature and humidity automatically, and caretakers change them to a thermometer reading when they have one. Town weather can differ from conditions inside the poultry house, so pilot farms will compare both. Sensors (E3) become worth their cost once pilot farms show they act on the alerts.
 
 **Privacy:** The prototype has no real login and stores no farm data. The planned build uses Supabase Auth, and row-level security makes each farm's records visible only to its own users, with HTTPS throughout. Pilot farms give written consent under the **Data Privacy Act of 2012 (RA 10173)**, own their data, and can export or delete it. No data is shared with feed suppliers or others without consent.
 
@@ -337,7 +337,7 @@ Tilaok is viable if a small number of farms pay for it. The remaining question i
 
 | Risk | Mitigation |
 |---|---|
-| Town weather differs from inside the poultry house | Manual override; compare with in-house thermometer readings during pilots; sensors later |
+| Town weather differs from inside the poultry house | Caretaker types the house thermometer reading into the daily log; compare with in-house thermometer readings during pilots; sensors later |
 | THI zones from controlled studies may mark most summer days as "Danger", so farmers ignore warnings | Show the level on Home; **alert only on rising risk or Extreme**; calibrate with an adviser |
 | Caretakers skip or mistype entries | Short form, input limits (eggs above live hens is flagged), "missing log" reminder |
 | Leg-band tags lost or unreadable | Search or type the code; reprint the tag |
@@ -391,7 +391,7 @@ Know these so nobody quotes an old number on Thursday.
 | Product description | Web and mobile app; one daily log → three warnings | **Mobile farm app**; daily log **+ live local weather** → three warnings, **+ QR leg bands** for hens |
 | Users | Caretakers log; farm managers read the dashboard | Owner (pays, manages Farm Setup) and Caretaker (logs, tags hens, records issues), each with their own sign-in |
 | MVP | 6 planned features (F1 to F6), wireframes | **8 features (F1 to F8), all built** in Prototype v2 |
-| Weather | Manual thermo-hygrometer readings | **Live weather (Open-Meteo)** with manual override, plus a **4-day outlook** |
+| Weather | Manual thermo-hygrometer readings | **Live weather (Open-Meteo)** filling in editable house temperature and humidity, plus a **4-day outlook** |
 | Top heat zone label | Emergency | **Extreme** in the app (the research term is still Emergency) |
 | Feed | One feed with a reorder date | **Several supply items**, each with OK / Low stock / Order now |
 | Platform plan | React web + React Native mobile app | Mobile web app now → **React + Vite installable web app (PWA)** → native apps later (**E6**) |

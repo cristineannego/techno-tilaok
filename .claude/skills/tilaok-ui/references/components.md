@@ -23,7 +23,7 @@ Button pair: `<div class="row"><button class="btn alt sm">…</button><button cl
 <div class="hs"><span class="chip">${IC.pin} Nagcarlan</span><span class="chip">🐔 3,000 hens</span></div>  <!-- scrolling chip row -->
 <div class="chips"><button class="chip on">Green</button><button class="chip">Yellow</button></div>     <!-- single-select (use addSel(this)) -->
 ${pill('Low stock','low')}   <!-- status: ok | low | drop | dan | em -->
-<span class="hl">in 3 days</span>   <!-- yellow marker inside a headline -->
+<span class="hl">on or before Nov 11</span>   <!-- yellow marker inside a headline -->
 ```
 
 ## Cards and tiles
@@ -38,9 +38,8 @@ ${pill('Low stock','low')}   <!-- status: ok | low | drop | dan | em -->
 ```html
 <div class="promo">
   <div style="flex:1;min-width:0">
-    <div class="mu" style="font-weight:600">🌾 Layer Mash · 2,000 kg left</div>
-    <h3>Reorder feed <span class="hl">in 3 days</span></h3>
-    <div class="mu">Order by Nov 11 to beat the 2-day delivery</div>
+    <h3>Order feed <span class="hl">on or before Nov 11</span></h3>   <!-- always a date, or "Order feed today"; never "in N days" -->
+    <div class="mu">Delivery takes 2 days · 2,000 kg Layer Mash left</div>
     <button class="btn blk">+ Record delivery</button>
   </div>
   <div style="width:84px;font-size:64px;align-self:flex-end">🚚</div>
@@ -74,7 +73,7 @@ For the cream summary variant (Stocks), add `style="background:var(--cr);border:
 ```html
 <label>Eggs collected</label><input inputmode="numeric" value="…">
 <div class="wr">⚠️ <span>Above your 3,000 live hens — double-check?</span></div>
-<div class="sb"><span style="font-weight:700">Manual override</span><button class="sw on"></button></div>
+<div class="sb"><span style="font-weight:700">No signal</span><button class="sw on"></button></div>
 <div class="utabs"><button class="on">Active (4)</button><button>History</button></div>
 <div class="srch">${IC.search}<input placeholder="Search ID"></div>
 ```

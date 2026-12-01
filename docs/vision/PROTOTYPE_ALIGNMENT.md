@@ -7,7 +7,7 @@
 
 **Deadlines:** classroom defense on **Thu, Dec 3, 2026**. Techno Festival on Dec 9, if our group is endorsed.
 
-> **Ground rule:** the professor accepts an MVP that runs on **mock data**. No backend, no real login and no saving between sessions are all expected. Don't build S1 to S7 or E1 to E6 for the defense (see section D). This list is about making the prototype **match what we claim** and **not break in front of the panel**.
+> **Ground rule:** the professor accepts an MVP that runs on **mock data**. No backend, no real login and no saving between sessions are all expected. (v4 does keep today's daily log on the phone; everything else still resets.) Don't build S1 to S7 or E1 to E6 for the defense (see section D). This list is about making the prototype **match what we claim** and **not break in front of the panel**.
 
 Line numbers refer to `index.html` as of `da41a46`.
 
@@ -19,7 +19,7 @@ Line numbers refer to `index.html` as of `da41a46`.
 |---|---|---|---|
 | A1 | **Dates are frozen at Nov 8, 2026.** With live weather on, the real forecast for the next days is labelled "Nov 9 to 12". | `T0` at `index.html:148`; forecast labels at `:212` | Keep Nov 8 as the demo "today" so the worked example still holds (order by Nov 11). When `loadW()` succeeds, label the 4-day outlook with the real dates from `j.daily.time`. |
 | A2 | **The log form accepts anything.** Typing letters in Eggs collected shows "NaN%" and "NaN eggs" on Home. A negative Mortality *adds* hens. | `log()` at `:227` to `:233`; `saveLog()` at `:237` | Use `type="number" min="0"` and refuse to save if any value isn't a non-negative number. Week 4 lists "input limits" as a risk mitigation (Table 11). |
-| A3 | **"Saved on phone" / "Offline · saved on phone" is untrue.** Nothing is saved; a reload resets everything. | `:205`, `:226` | Relabel it "Sample weather" or "Demo data". |
+| A3 | ~~**"Saved on phone" / "Offline · saved on phone" is untrue.**~~ **Done in v4 (#3):** saving the daily log keeps it and its effects (today's numbers, feed delivered) in `localStorage`, so a reload keeps them. When live weather fails, the chip says "Sample weather". Drawer → Demo controls → **Reset demo data** restores the worked example. | `saveLog()`, `restore()`, `resetDemo()` | — |
 | A4 | **"Next predicted check" says predicted.** Week 4 F7 says "next check date", and our Q&A answer is "scheduled, not AI". | `:245` | Rename it "Next scheduled check". |
 | A5 | **The chart note always blames heat.** "Egg output dropped X% after 4 straight days of high heat" shows even when there's no drop. It also claims a cause, which we said we won't (Tech Brief 11.13). | `:216` | Show it only when `dropAt(29) > 3`. Reword it without causation, e.g. "Egg output down 3.4 pts · 4 hot days in a row". |
 | A6 | **Hidden extra hen.** `liveBefore` starts at 3,001. Saving a log with 0 mortality shows 3,001 hens. | `:154`, `:238` | Keep yesterday's live count and today's deaths separately: live = hens at start of day − today's mortality. |
@@ -34,7 +34,7 @@ Line numbers refer to `index.html` as of `da41a46`.
 | B4 | The page title still says "Prototype v2" | `:4` | "Tilaok". |
 | B5 | No favicon: the only console error is a 404 for it | `<head>` | Add an inline SVG favicon of the logo. |
 | B6 | A new hen without a photo gets a stock photo of a different hen | `henImg()` `:163` | Use a placeholder (🐔 or the band-colour circle) when there's no photo. |
-| B7 | "Down 3.4%" is really **3.4 percentage points** | `home()` `:207`, `alerts()` `:173` | **Optional.** If you change it to "Down 3.4 pts", change the pitch deck at the same time; the deck says "Down 3.4%". |
+| B7 | ~~"Down 3.4%" is really **3.4 percentage points**~~ **Done in v4 (#6):** shown as "3 fewer per 100 hens" (never "%" or "pts"). | `home()`, `alerts()` | Change the pitch deck to match; it still says "Down 3.4%". |
 
 ## C. Decided behaviour the prototype doesn't do yet
 
