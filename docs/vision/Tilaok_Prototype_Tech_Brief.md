@@ -441,7 +441,8 @@ Use this to decide what to say during the demo. "Mock" is expected in an MVP; ju
 | Calcium and Grower Crumble stock | **Mock figures** (live formula) | "Sample supplies; same reorder logic." |
 | Login | **Mock** | "Sign-in is simulated in the prototype; production uses Supabase Auth." |
 | QR scanning | **Mock** (simulate button) | "Scanning is simulated here; the production app uses the phone camera." |
-| Saving data | **Live on the phone only.** Today's daily log is kept in the browser's storage and survives a reload; hens, stocks and setup reset. Drawer → Demo controls → **Reset demo data** brings back the worked example. | "Your log stays on this phone even after you close the app; production also sends it to a cloud database." |
+| Saving data | **Live on the phone only.** Today's daily log, and whether it is waiting to send, are kept in the browser's storage and survive a reload; hens, stocks and setup reset. Drawer → Demo controls → **Reset demo data** brings back the worked example. | "Your log stays on this phone even after you close the app; production also sends it to a cloud database." |
+| Sending entries | **Mock (no server).** With no signal (Drawer → Demo controls → **No signal**, or the phone really offline), a saved log shows **"Waiting to send"** on the log and on Home. When signal returns it changes to **"Sent"** and a toast appears; nothing is actually uploaded. | "No signal at the farm? The log is saved on the phone and sends itself when signal comes back." |
 | "Today" = Nov 8, 2026 | **Mock** (fixed demo date) | "We fixed the demo date to match our worked example." |
 | Phone login, Terms/Privacy links, farm switcher ▾ | **Placeholder** | Don't tap these during the demo. |
 
@@ -461,7 +462,7 @@ Use this to decide what to say during the demo. "Mock" is expected in an MVP; ju
 | Icons | Inline SVG icons plus emoji | Lucide-style icons copied by hand | — |
 | QR codes | **qrcodejs 1.0.0** (from cdnjs): generates the QR and the PNG download | — | Same, plus camera scanning (S2) with a library such as html5-qrcode or ZXing |
 | Weather | **Open-Meteo API** (free, no key, **non-commercial use only**); Nagcarlan coordinates, Asia/Manila time zone | — | Open-Meteo **commercial plan**, per farm location, before charging farms (price to confirm) |
-| Data storage | **Browser storage (`localStorage`)** for today's daily log and its effects. Everything else is kept in page memory and resets on reload. | — | **Supabase** (PostgreSQL) |
+| Data storage | **Browser storage (`localStorage`)** for today's daily log and its effects, the waiting-to-send list and the No signal demo switch. Everything else is kept in page memory and resets on reload. | — | **Supabase** (PostgreSQL) |
 | Login | **Simulated** (credentials not checked) | — | **Supabase Auth** with row-level security |
 | Calculations | JavaScript functions in the page (THI, 7-day averages, order-by) | — | SQL views or TypeScript functions (same formulas) |
 | AI / ML | **None** | — | ML forecasting (roadmap E1), once farms have data |
@@ -495,7 +496,7 @@ PLANNED BUILD (Week 4, Figure 4)
 ### 6.4 Privacy and security (what to say)
 
 **Prototype:**
-- It stores nothing.
+- It keeps today's daily log and the logs waiting to send in the phone's browser storage (`localStorage`). Nothing is sent to a server.
 - The only outside requests are the font, the QR library and weather, and none of them carries farm data.
 
 **Production:**
@@ -591,8 +592,8 @@ Say these confidently; the professor expects an MVP.
 | 4 | **How is heat stress computed?** | "With the THI formula from NRC (1971), used by Kim et al. (2024). Example: 28 °C and 80 % humidity gives THI 79.7, which is the Danger zone. Above 81 is the top zone; the research calls it Emergency and our app calls it Extreme." Show Part 4. |
 | 5 | **How do you tag thousands of hens?** | "We don't tag every hen. We tag any hen the moment a problem is spotted, plus 20 to 50 healthy 'sentinel' hens per house as an early-warning sample. The flock-level daily log covers everyone. For caged hens the QR goes on the cage front, so there's no handling; floor-raised hens get printable QR leg bands, generated in the app." See 11.2 and 11.3. |
 | 6 | **Does the barcode scanning work?** | "The QR tags are generated for real and can be printed. Camera scanning is simulated in the prototype; the production app uses the phone camera with an open-source scanner library. You can also type the ID." |
-| 7 | **What happens without internet?** | "The calculations don't need internet. The caretaker can always type a thermometer reading into the house temperature and humidity fields. Offline entry is on the roadmap (S7)." |
-| 8 | **Where is the data stored? Is it secure?** | "The prototype stores nothing. Production uses Supabase with PostgreSQL and row-level security, so each farm only sees its own data, over HTTPS, with consent under RA 10173." |
+| 7 | **What happens without internet?** | "The calculations don't need internet. The caretaker can always type a thermometer reading into the house temperature and humidity fields. With no signal, the daily log is saved on the phone and marked 'Waiting to send'; it sends when signal returns. In the prototype the sending is simulated, because there's no server yet." |
+| 8 | **Where is the data stored? Is it secure?** | "The prototype keeps today's log only in the phone's browser storage and sends nothing to a server. Production uses Supabase with PostgreSQL and row-level security, so each farm only sees its own data, over HTTPS, with consent under RA 10173." |
 | 9 | **What technology did you use?** | "The prototype is a lightweight web app (HTML, CSS, JavaScript) hosted free on GitHub Pages, with Open-Meteo for weather and a QR library. The next build uses React as an installable web app with Supabase for login and data, all on free tiers during the MVP. Native phone apps come later." |
 | 10 | **Why does the prototype stack differ from your plan?** | See Part 6.2: "fast, zero-cost testing of the workflow; same formulas carry over." |
 | 11 | **How was it built? Did you use AI?** | "Yes, we used AI-assisted development (Claude Code) to build the prototype quickly. The product decisions are ours: the formulas, thresholds, screens and workflow, all from our customer research and Week 4 design." Decide as a team whether to volunteer this. It's visible in the public repo. |
