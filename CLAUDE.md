@@ -12,7 +12,7 @@ Tilaok is a mobile app prototype for small layer-hen farms in the Philippines. I
 | `.claude/skills/tilaok-ui/` | The design guidelines, component recipes and reference screenshots (some screenshots still show v3). |
 | `docs/vision/` | **What the app is meant to be:** the Week 4 spec, pitch-defense briefs and decisions. Start with `docs/vision/PROTOTYPE_ALIGNMENT.md`, the gap list between `index.html` and the envisioned app. |
 
-The prototype is a **single self-contained HTML file** with no build step, framework or package.json. Open it in a browser to run it. The only external dependencies are Google Fonts (Figtree), plus `qrcodejs` and `jsQR` from cdnjs. Camera scanning needs HTTPS or localhost.
+The prototype is a **single self-contained HTML file** with no build step, framework or package.json. Open it in a browser to run it. The only external dependencies are Google Fonts (Figtree), plus `qrcodejs` from cdnjs and `jsQR` from jsDelivr (jsQR isn't on cdnjs). Camera scanning needs HTTPS or localhost.
 
 ## Product vision
 

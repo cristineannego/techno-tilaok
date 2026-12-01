@@ -31,7 +31,7 @@ Line numbers refer to `index.html` as of `da41a46`.
 | B1 | The hens chip on Home doesn't change when Live hens changes in Farm Setup | `setup()` at `:327` | Also set `S.hens` on input. |
 | B2 | Typo: "1 item need reordering" | `stock()` at `:317` | Use "needs" for 1 item. |
 | B3 | The note in Log sudden issue is thrown away. Week 4 Table 9 lists "Hen issue: type, note" as stored data. | `issue()` `:313`, `saveIssue()` `:315` | Add the note to the timeline entry. |
-| B4 | The page title still says "Prototype v2" | `:4` | "Tilaok". |
+| B4 | ~~The page title still says "Prototype v2"~~ **Done in v4:** the title is "Tilaok". | `:4` | — |
 | B5 | No favicon: the only console error is a 404 for it | `<head>` | Add an inline SVG favicon of the logo. |
 | B6 | A new hen without a photo gets a stock photo of a different hen | `henImg()` `:163` | Use a placeholder (🐔 or the band-colour circle) when there's no photo. |
 | B7 | ~~"Down 3.4%" is really **3.4 percentage points**~~ **Done in v4 (#6):** shown as "3 fewer per 100 hens" (never "%" or "pts"). | `home()`, `alerts()` | Change the pitch deck to match; it still says "Down 3.4%". |
@@ -70,7 +70,7 @@ v3 added features after Week 4 and the Tech Brief were written. Tell the team so
 
 | # | New in v3 | What's now out of date |
 |---|---|---|
-| E1 | **Real camera QR scanning** (BarcodeDetector, with jsQR as fallback). It needs HTTPS, which GitHub Pages provides, and camera permission. The **"Simulate scan: 26A-0104" button is gone.** | Week 4 F7 "Built (camera scan simulated)" and S2. Tech Brief demo path (Part 2), Part 3.5 scan sheet, Part 5 "QR scanning: Mock", Part 9 limitation 3, Q&A #6. **The demo script must change:** print a tag (e.g. 26A-0104) beforehand and scan it live, or use "Type the code". |
+| E1 | **Real camera QR scanning** (BarcodeDetector, with jsQR as fallback; since v4 jsQR loads from jsDelivr, because the v3 cdnjs link was a 404 and iPhone Safari, which has no BarcodeDetector, couldn't decode). It needs HTTPS, which GitHub Pages provides, and camera permission. The **"Simulate scan: 26A-0104" button is gone.** | Week 4 F7 "Built (camera scan simulated)" and S2. Tech Brief demo path (Part 2), Part 3.5 scan sheet, Part 5 "QR scanning: Mock", Part 9 limitation 3, Q&A #6. **The demo script must change:** print a tag (e.g. 26A-0104) beforehand and scan it live, or use "Type the code". |
 | E2 | **Hen photos** (take or choose a photo when adding a hen) | Not in Week 4 F7 or Table 9. Photos are kept in page memory only. |
 | E3 | **The leg-band code can be edited** on Add hen. It is still pre-filled with the auto code. | Week 4 says "auto code". This is fine; it also covers re-tagging a hen that already has a band. |
 | E4 | The scan sheet has a **Close** button | Tech Brief Part 8 nice-to-have: done |
