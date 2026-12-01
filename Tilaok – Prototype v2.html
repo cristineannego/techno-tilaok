@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tilaok – Prototype v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#fff;--cr:#FAF1E5;--g:#2F8A2B;--gd:#1F6E1C;--gt:#E8F3E4;--dg:#003D29;--ink:#343538;--mu:#72767E;--ln:#E3E4E6;--ch:#F1F1F2;--hl:#FFE34D;--or:#F07C13;--rd:#D6262E;--egg:#F2A900;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;font-family:'Figtree',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}body{background:#ECE8E1;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+button{cursor:pointer;font:inherit;color:inherit}
+.app{width:390px;height:844px;max-height:100%;background:var(--bg);border-radius:44px;position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 10px #111,0 30px 60px rgba(0,0,0,.25)}
+@media(max-width:430px){body{background:#fff}.app{width:100%;height:100%;border-radius:0;box-shadow:none}}
+.sbar{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0;font-weight:700;font-size:15px}
+@media(max-width:430px){.sbar{height:env(safe-area-inset-top,0px);padding:0;overflow:hidden}.sbar *{display:none}}
+/* headers */
+.hd{flex:none;padding:6px 16px 12px}.hd.cr{background:var(--cr)}
+.hrow{display:flex;align-items:center;gap:10px;min-height:44px}
+.loc{flex:1;display:flex;align-items:center;gap:4px;font-weight:800;font-size:17px;background:none;border:0;padding:0;text-align:left}
+.ttl{flex:1;font-size:22px;font-weight:800}
+.ib{width:40px;height:40px;border:0;border-radius:50%;background:none;display:grid;place-items:center;position:relative}
+.ib.s{background:rgba(0,0,0,.05)}
+.ib .bd{position:absolute;top:4px;right:2px;background:var(--rd);color:#fff;border-radius:9px;font-size:10px;font-weight:800;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px;border:2px solid var(--cr)}
+.srch{display:flex;align-items:center;gap:10px;height:46px;border:1px solid #D9D2C7;border-radius:24px;background:#fff;padding:0 16px;color:var(--mu);font-size:15px;margin-top:6px;width:100%}
+.srch input{border:0;min-height:0;padding:0;height:100%;font-size:15px;outline:none;background:none}
+.cats{display:flex;justify-content:space-between;margin-top:14px}
+.cat{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:600;width:64px}
+.cat i{font-style:normal;font-size:30px;line-height:36px}
+main{flex:1;overflow-y:auto;padding:14px 16px 28px;scrollbar-width:none}main::-webkit-scrollbar{display:none}
+/* nav */
+nav{display:flex;border-top:1px solid var(--ln);background:#fff;flex:none;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;height:58px;border:0;background:none;font-size:11px;font-weight:600;color:var(--mu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative}
+nav button.on{color:var(--gd);font-weight:800}
+nav .bd{position:absolute;top:6px;left:calc(50% + 6px);background:var(--rd);color:#fff;border-radius:9px;font-size:10px;font-weight:800;padding:1px 5px}
+/* chips & pills */
+.hs{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
+.chip{flex:none;height:36px;padding:0 14px;border:0;border-radius:18px;background:var(--ch);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip.on{background:var(--ink);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-block;padding:3px 8px;border-radius:6px;font-size:12px;font-weight:700;white-space:nowrap}
+.hl{background:var(--hl);padding:0 4px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* type */
+.big{font-size:32px;font-weight:800;line-height:1.05;letter-spacing:-.5px}.mid{font-size:20px;font-weight:800;letter-spacing:-.2px}
+.mu{color:var(--mu);font-size:13px}.sm{font-size:14px}.lb{font-size:13px;font-weight:600;color:var(--mu)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 12px}.sec h2{font-size:21px;font-weight:800;letter-spacing:-.3px}
+.sec button{background:none;border:0;font-size:14px;font-weight:700;text-decoration:underline;padding:0}
+/* cards */
+.card{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:16px;margin-bottom:12px}
+.tile{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:14px}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}.sb{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dv{height:1px;background:var(--ln);margin:12px 0}
+/* buttons */
+.btn{min-height:50px;border-radius:25px;border:0;background:var(--g);color:#fff;font-weight:700;font-size:17px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{background:var(--gd)}.btn.alt{background:var(--ch);color:var(--ink)}.btn.out{background:#fff;border:1px solid #C9CACE;color:var(--ink)}
+.btn.blk{background:var(--ink);color:#fff;min-height:38px;font-size:14px;padding:0 16px}.btn.sm{min-height:38px;font-size:14px;padding:0 14px}
+.btn.full{width:100%}.lnk{background:none;border:0;color:var(--g);font-weight:700;font-size:14px}
+/* forms */
+input,select,textarea{width:100%;min-height:52px;border:1px solid #C9CACE;border-radius:12px;padding:0 14px;font-size:16px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+label{font-size:14px;font-weight:700;display:block;margin:14px 0 6px}
+.utabs{display:flex;border-bottom:1px solid var(--ln);margin-bottom:16px}
+.utabs button{flex:1;height:44px;border:0;background:none;font-size:15px;font-weight:600;color:var(--mu);border-bottom:2px solid transparent;margin-bottom:-1px}
+.utabs button.on{color:var(--ink);border-color:var(--ink);font-weight:700}
+.sw{width:50px;height:30px;border-radius:15px;background:#D5D6D9;border:0;position:relative;flex:none;transition:.2s}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+.sw.on{background:var(--g)}.sw.on:after{left:23px}
+/* day picker */
+.days{display:flex;background:var(--ch);border-radius:22px;padding:4px;gap:2px;margin-bottom:4px}
+.dy{flex:1;height:56px;border-radius:18px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;color:var(--mu);font-weight:600}
+.dy b{font-size:16px;color:var(--ink)}.dy.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.dot{width:6px;height:6px;border-radius:50%;margin-top:2px}.dot.l{background:var(--g)}.dot.f{background:var(--or)}.dot.p{border:1.5px dashed var(--mu)}
+/* carousel product cards */
+.pc{flex:none;width:136px;background:none;border:0;padding:0;text-align:left}
+.pc .im{height:120px;border-radius:14px;background:#F6F5F2;position:relative;display:grid;place-items:center;margin-bottom:8px}
+.pc .ad{position:absolute;top:-6px;right:-4px;width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;border:3px solid #fff}
+/* list rows */
+.lr{display:flex;align-items:center;gap:12px;padding:12px 0;border:0;background:none;width:100%;text-align:left;border-bottom:1px solid var(--ln)}
+.lr:last-child{border-bottom:0}
+.ic{width:52px;height:52px;border-radius:14px;background:#F6F5F2;display:grid;place-items:center;font-size:26px;flex:none}
+/* promo */
+.promo{border:1px solid var(--ln);border-radius:18px;padding:16px;display:flex;gap:8px;overflow:hidden;position:relative;margin-top:16px}
+.promo h3{font-size:21px;font-weight:800;line-height:1.2;letter-spacing:-.3px}
+.bar{height:6px;background:var(--ch);border-radius:4px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;border-radius:4px}
+/* floating basket */
+.fab{position:absolute;left:16px;right:16px;bottom:70px;background:var(--g);color:#fff;border-radius:28px;padding:10px 10px 10px 18px;display:flex;align-items:center;gap:10px;z-index:15;box-shadow:0 6px 18px rgba(0,0,0,.18);border:0;text-align:left}
+.fab .t{flex:1;font-size:14px;font-weight:600}.fab .pb{height:4px;background:rgba(255,255,255,.35);border-radius:2px;margin-top:6px;overflow:hidden}.fab .pb i{display:block;height:100%;background:#fff}
+.fab .go{background:rgba(0,0,0,.15);border-radius:20px;height:40px;padding:0 14px;display:flex;align-items:center;gap:6px;font-weight:800;font-size:15px}
+/* overlays */
+.ov{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end}
+.sheet{background:#fff;border-radius:24px 24px 0 0;padding:10px 16px 28px;width:100%;max-height:90%;overflow-y:auto}
+.sheet:before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:#D5D6D9;margin:0 auto 16px}
+.sheet h3{font-size:22px;font-weight:800;text-align:center;margin-bottom:6px}
+.dr{position:absolute;top:0;bottom:0;left:0;width:80%;background:#fff;z-index:30;display:flex;flex-direction:column;box-shadow:4px 0 24px rgba(0,0,0,.15)}
+.dr .top{background:var(--cr);padding:56px 20px 18px}
+.dr button.it{min-height:52px;text-align:left;border:0;background:none;font-size:16px;font-weight:600;padding:0 20px;display:flex;align-items:center;gap:14px}.dr button.it:active{background:var(--ch)}
+.tg{position:absolute;left:24px;right:24px;bottom:136px;background:var(--ink);color:#fff;padding:13px 16px;border-radius:12px;font-size:14px;font-weight:600;text-align:center;z-index:40;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.wr{background:#FFF8D6;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;margin-top:8px;display:flex;gap:8px}
+.cam{height:220px;background:#111;border-radius:16px;position:relative;margin:12px 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;color:#ccc;font-size:13px}
+.cam:after{content:"";position:absolute;top:30px;left:50%;width:140px;height:140px;margin-left:-70px;border:3px solid #fff;border-radius:16px}
+.tag{width:200px;margin:8px auto 16px;border:1px solid var(--ln);border-radius:16px;padding:16px;background:#fff;text-align:center}
+.tag div{display:flex;justify-content:center}.tag b{display:block;margin-top:8px;font-size:18px;letter-spacing:1px}
+/* login */
+.hero{background:var(--dg);color:#fff;padding:20px 24px 40px;text-align:center;flex:none}
+.hero h1{font-size:34px;font-weight:800;letter-spacing:1px;margin-top:4px}
+.hero p{font-size:22px;font-weight:800;line-height:1.3;margin-top:10px}.hero .hl{color:var(--ink)}
+.lsheet{flex:1;background:#fff;border-radius:24px 24px 0 0;margin-top:-20px;padding:8px 20px 24px;overflow-y:auto}
+.or{display:flex;align-items:center;gap:10px;color:var(--mu);font-size:13px;margin:14px 0}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--ln)}
+</style></head><body><div class="app" id="app"></div>
+<script>
+const $=s=>document.querySelector(s),A=$('#app');
+/* icons */
+const sv=(p,s=22,w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const IC={
+ search:sv('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',20),
+ bell:sv('<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'),
+ user:sv('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.7a6 6 0 0 1 10 0"/>'),
+ back:sv('<path d="M19 12H5M12 19l-7-7 7-7"/>'),
+ menu:sv('<path d="M4 6h16M4 12h16M4 18h16"/>'),
+ down:sv('<path d="m6 9 6 6 6-6"/>',18,2.5),
+ plus:sv('<path d="M12 5v14M5 12h14"/>',20,3),
+ chev:sv('<path d="m9 18 6-6-6-6"/>',18),
+ home:sv('<path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/>'),
+ pen:sv('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
+ hen:sv('<path d="M8 4c0-1 1-2 2-1 0-1 2-1 2 .5"/><path d="M6 10a4 4 0 0 1 8-3c2 0 5 2 6 5-1 5-5 8-9 8s-6-3-6-6l-2-1 3-1z"/><circle cx="9" cy="9" r=".6" fill="currentColor"/>'),
+ box:sv('<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'),
+ qr:sv('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',20),
+ truck:sv('<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',18),
+ wifi:sv('<path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.17-2.7M19 13a10 10 0 0 0-2.17-1.5M12 20h.01"/>',16),
+ pin:sv('<path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',16),
+ check:sv('<path d="M20 6 9 17l-5-5"/>',18,2.5)
+};
+const ST={ok:['#E8F3E4','#1F6E1C'],low:['#FFE34D','#343538'],drop:['#FFF3C4','#6B5200'],dan:['#FDE2CC','#A14700'],em:['#D6262E','#fff']};
+const pill=(t,k)=>`<span class="pill" style="background:${ST[k][0]};color:${ST[k][1]}">${t}</span>`;
+const T0=new Date(2026,10,8),fd=n=>{const d=new Date(T0);d.setDate(d.getDate()+n);return d.toLocaleDateString('en',{month:'short',day:'numeric'})};
+const THI=(t,h)=>(1.8*t+32)-(0.55-0.0055*h)*(1.8*t-26);
+const Z=x=>x<70?{n:'COMFORT',k:'ok',s:'Hens are comfortable',tip:'Keep routine going'}:x<76?{n:'ALERT',k:'low',s:'Getting warm for hens',tip:'Refresh water, watch panting'}:x<=81?{n:'DANGER',k:'dan',s:'Too hot & humid for hens',tip:'Check waterers, run fans, shift feeding'}:{n:'EXTREME',k:'em',s:'Dangerous heat for hens',tip:'Cool the house now, add water'};
+const ZC={ok:'#2F8A2B',low:'#E0B400',dan:'#F07C13',em:'#D6262E'};
+const cap=s=>s[0]+s.slice(1).toLowerCase();
+const sin=i=>Math.sin(i*1.7);
+const S={role:'Owner',scr:'login',menu:0,sel:29,hens:3000,liveBefore:3001,lead:2,farm:'Sample Layer Farm',town:'Nagcarlan, Laguna',flock:'Flock A',feedBefore:2330,deliv:0,offline:true,
+ w:{t:28,h:80,c:'Partly cloudy',wd:9,fc:[[32,78],[29,72],[28,70],[26,65]]},dis:new Set(),hist:[],aTab:0,logOpen:0,confirm:0,
+ days:[...Array(30)].map((_,i)=>{const hot=i>=25;return{rate:i==29?88.2:i<25?91.6+.12*sin(i):[91.6,91.5,91.7,91.6][i-25],feed:i==29?330:i<25?335+2*sin(i):322,t:hot?(i==25?27:28):22,h:hot?(i==25?78:80):60,mort:i==29?1:0,eggs:0}}),
+ stock:{ca:{n:'Calcium / Shell Grit',kg:120,use:25,lead:4,e:'🐚'},gr:{n:'Grower Crumble',kg:800,use:40,lead:3,e:'🥣'}},
+ hl:[{id:'26A-0101',c:'Green',leg:'Left',house:'House 1 · Row A',age:'43 wks',tl:['Today · Normal eating, laying well','Nov 6 · Routine health check'],next:'Nov 12'},
+ {id:'26A-0102',c:'Yellow',leg:'Left',house:'House 1 · Row A',age:'43 wks',tl:['Today · Low appetite noted','Nov 7 · Moved to observation'],next:'Nov 10'},
+ {id:'26A-0104',c:'Red',leg:'Right',house:'House 1 · Row B',age:'43 wks',tl:['Today · Medication dose given','Nov 6 · Panting reported'],next:'Nov 9'}],hs:2,hOpen:1,sq:''};
+S.days.forEach(d=>d.eggs=Math.round(d.rate/100*3000));
+const CC={Green:['#3E8E5A','Active Layer','ok'],Yellow:['#E8C230','Observation','low'],Red:['#D6262E','Medication','dan'],Blue:['#2F6FB5','New Batch','ok']};
+const avgF=()=>S.days.slice(23).reduce((a,d)=>a+d.feed,0)/7;
+const avgR=i=>{const a=S.days.slice(Math.max(0,i-7),i);return a.reduce((s,d)=>s+d.rate,0)/a.length};
+const dropAt=i=>avgR(i)-S.days[i].rate;
+const feedKg=()=>S.feedBefore-S.days[29].feed+S.deliv;
+const kg=n=>Math.round(n).toLocaleString();
+function items(){const m={n:'Layer Mash',kg:feedKg(),use:avgF(),lead:S.lead,id:'mash',e:'🌾'};
+ return [m,...Object.entries(S.stock).map(([id,o])=>({...o,id}))].map(o=>{o.d=o.kg/o.use;o.by=Math.max(0,Math.floor(o.d-o.lead-1));o.st=o.d<=o.lead+1?['ORDER NOW','em']:o.d<=7?['LOW STOCK','low']:['OK','ok'];o.u=o.d-o.lead;return o}).sort((a,b)=>a.u-b.u)}
+function alerts(){const a=[],d=S.days[29],z=Z(THI(d.t,d.h)),dr=dropAt(29);
+ if(z.n!='COMFORT'&&z.n!='ALERT')a.push({k:'heat'+z.n,e:'🌡️',t:'Heat Stress: '+cap(z.n),s:`${d.t}°C · ${d.h}% humidity — ${z.s}`,p:pill(z.n=='EXTREME'?'EMERGENCY':'DANGER · HIGH HEAT',z.k)});
+ if(dr>3)a.push({k:'drop'+dr.toFixed(1),e:'🥚',t:`Egg Output Down ${dr.toFixed(1)}%`,s:'Below your 7-day average',p:pill('EGG DROP','drop')});
+ items().forEach(o=>{if(o.st[1]!='ok')a.push({k:o.id+o.st[0],e:o.e,t:`${o.n} · ${o.st[0]=='LOW STOCK'?'Low stock':'Order now'}`,s:`${o.kg.toFixed(0)} kg · ${o.d.toFixed(1)} days left`,p:pill(o.st[0]=='LOW STOCK'?'LOW STOCK':'ORDER NOW',o.st[1])})});
+ (S.issues||[]).forEach(x=>a.push(x));return a.filter(x=>!S.dis.has(x.k))}
+const go=s=>{S.scr=s;S.menu=0;S.modal=null;render();const m=$('main');if(m)m.scrollTop=0};
+function toast(t){const e=document.createElement('div');e.className='tg';e.textContent=t;A.appendChild(e);setTimeout(()=>e.remove(),2200)}
+const sbar=()=>`<div class="sbar"><span>9:41</span><span style="display:flex;gap:6px;align-items:center"><svg width="18" height="11" viewBox="0 0 18 11" fill="currentColor"><rect y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" width="3" height="11" rx="1"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><rect x="23" y="4" width="1.5" height="4" rx=".75" fill="currentColor" opacity=".4"/></svg></span></div>`;
+function render(){if(S.scr=='login')return A.innerHTML=login();
+ const T={home:'Home',log:"Today's Log",hens:'Chickens',stock:'Stocks',alerts:'Alerts',setup:'Farm Setup'};
+ const n=alerts().length,isH=S.scr=='home';
+ const head=isH?`<div class="hd cr">${sbar()}<div class="hrow"><button class="loc" onclick="S.menu=1;render()">${S.farm} ${IC.down}</button><button class="ib" aria-label="Alerts" onclick="go('alerts')">${IC.bell}${n?`<span class="bd">${n}</span>`:''}</button><button class="ib" aria-label="Menu" onclick="S.menu=1;render()">${IC.user}</button></div>
+  <button class="srch" onclick="go('hens')">${IC.search}<span>Search hens, stocks, and logs</span></button>
+  <div class="cats">${[['log','📝','Log'],['hens','🐔','Chickens'],['stock','🌾','Stocks'],['alerts','🔔','Alerts'],['setup','🏡','Farm']].filter(c=>c[0]!='setup'||S.role=='Owner').map(([k,e,l])=>`<button class="cat" onclick="go('${k}')"><i>${e}</i>${l}</button>`).join('')}</div></div>`
+  :`<div class="hd">${sbar()}<div class="hrow"><button class="ib s" aria-label="Back" onclick="go('home')">${IC.back}</button><span class="ttl">${T[S.scr]}</span>${S.offline?`<span class="chip" style="height:30px;font-size:12px">${IC.wifi} Offline</span>`:''}</div></div>`;
+ A.innerHTML=`${head}<main id="m" style="${isH?'padding-bottom:90px':''}">${({home,log,hens,stock,alerts:alr,setup})[S.scr]()}</main>
+ ${isH?fab():''}
+ <nav>${[['home',IC.home,'Home'],['log',IC.pen,'Log'],['hens',IC.hen,'Chickens'],['stock',IC.box,'Stocks'],['alerts',IC.bell,'Alerts']].map(([k,i,l])=>`<button class="${S.scr==k?'on':''}" onclick="go('${k}')">${i}${l}${k=='alerts'&&n?`<span class="bd">${n}</span>`:''}</button>`).join('')}</nav>
+ ${S.menu?`<div class="ov" style="z-index:25" onclick="S.menu=0;render()"></div><div class="dr"><div class="top">${logo(40)}<b style="font-size:20px;letter-spacing:1px;display:block;text-align:center;margin-top:6px">TILAOK</b><div class="mu" style="text-align:center;margin-top:2px">${S.farm} · ${S.role}</div></div><div style="padding:8px 0;flex:1;display:flex;flex-direction:column">${[['home','🏠','Home'],['hens','🐔','Chickens'],['stock','🌾','Stocks'],['log','📝','Daily Log'],['alerts','🔔','Alerts'],...(S.role=='Owner'?[['setup','🏡','Farm Setup']]:[])].map(([k,e,l])=>`<button class="it" onclick="go('${k}')"><span style="font-size:22px">${e}</span>${l}</button>`).join('')}<button class="it" style="margin-top:auto;color:var(--rd)" onclick="S.scr='login';render()">Sign out</button></div></div>`:''}
+ ${S.modal||''}`;
+ if(S.after){S.after();S.after=null}}
+function fab(){const d=S.days[29],goal=Math.round(S.liveBefore*.92),p=Math.min(100,d.eggs/goal*100);
+ return`<button class="fab" onclick="go('log')"><div class="t">${d.eggs.toLocaleString()} of ${goal.toLocaleString()} egg goal today<div class="pb"><i style="width:${p}%"></i></div></div><span class="go">${IC.pen} Log</span></button>`}
+function login(){return`${sbar().replace('class="sbar"','class="sbar" style="background:var(--dg);color:#fff"')}<div class="hero">${logo(64)}<h1>TILAOK</h1><p>Catch <span class="hl">heat stress &amp; egg drops</span> before they cost you</p></div>
+<div class="lsheet"><div class="utabs">${['Owner','Caretaker'].map(r=>`<button class="${S.role==r?'on':''}" onclick="S.role='${r}';render()">${r}</button>`).join('')}</div>
+<input placeholder="Email" value="demo@tilaok.ph" aria-label="Email"><div style="height:10px"></div><input type="password" placeholder="Password" value="tilaok2026" aria-label="Password">
+<p class="mu" style="font-size:12px;margin:10px 0 14px">By continuing, you agree to our <u style="color:var(--g)">Terms of Service</u> &amp; <u style="color:var(--g)">Privacy Policy</u>.</p>
+<button class="btn full" onclick="go('home');loadW()">Sign in</button><div class="or">Or</div><button class="btn out full" onclick="toast('Code sent to your phone')">Continue with phone number</button>
+<p style="text-align:center;margin-top:16px"><button class="lnk" onclick="go('home');loadW()">Demo credentials pre-filled · Skip</button></p></div>`}
+let LG=0;function logo(w){const m='lm'+(LG++);return`<svg width="${w}" height="${Math.round(w*1.5)}" viewBox="690 350 560 860" role="img" aria-label="Tilaok logo" style="display:block;margin:0 auto"><defs><mask id="${m}" maskUnits="userSpaceOnUse" x="690" y="350" width="560" height="860"><rect x="690" y="350" width="560" height="860" fill="#fff"/><polyline points="680,1042 890,835 985,928 1230,685" fill="none" stroke="#000" stroke-width="66" stroke-linejoin="miter" stroke-miterlimit="10"/></mask></defs><path mask="url(#${m})" fill="#E18E04" d="M965,525C1050,525 1125,600 1190,760C1215,830 1225,880 1225,915C1225,1070 1110,1185 965,1185C860,1185 780,1120 735,1040C715,1000 708,950 708,910C708,780 790,525 965,525Z"/><path fill="#B92A18" d="M860,533C835,515 828,490 822,455C818,435 818,420 825,418C860,412 895,430 916,457C920,430 912,400 913,382C915,365 930,366 945,368C985,375 1005,410 1016,455C1030,435 1040,415 1055,408C1085,398 1112,420 1112,455C1110,490 1095,520 1078,539C1040,510 1000,497 965,497C920,497 885,515 860,533Z"/></svg>`}
+function home(){const i=S.sel,d=S.days[i],th=THI(d.t,d.h),z=Z(th),dr=dropAt(i),flag=dr>3,mash=items().find(o=>o.id=='mash');
+ const strip=[...Array(7)].map((_,k)=>{const n=k-3,ix=29+n,dd=S.days[ix];const cls=ix>29?(n==3?'p':''):(Z(THI(dd.t,dd.h)).n=='DANGER'||dropAt(ix)>3?'f':'l');
+ return`<button class="dy ${ix==i?'on':''}" onclick="${ix<=29?`S.sel=${ix};render()`:`toast('${fd(n)} · ${n==3?'Reorder by this day':'Next check'}')`}"><span>${fd(n).split(' ')[0]}</span><b>${fd(n).split(' ')[1]}</b><span class="dot ${cls}"></span></button>`}).join('');
+ const w=S.w,wz=Z(THI(w.t,w.h)),rin=Math.max(0,Math.floor(mash.d-S.lead-1));
+ return`<div class="hs" style="margin-bottom:16px">${S.offline?`<span class="chip">${IC.wifi} Offline · saved on phone</span>`:`<span class="chip"><span style="width:8px;height:8px;border-radius:50%;background:var(--g)"></span> Live weather</span>`}<span class="chip">🐔 ${S.hens.toLocaleString()} hens</span><span class="chip">${IC.pin} ${S.town.split(',')[0]}</span><span class="chip">${IC.truck} ${S.lead}-day feed delivery</span></div>
+ <div class="days">${strip}</div>
+ <div class="row" style="margin-top:14px"><div class="tile"><div class="lb">🥚 Egg output</div><div class="big" style="margin:6px 0 2px">${d.rate.toFixed(1)}%</div><div class="mu">${d.eggs.toLocaleString()} eggs</div><div style="margin-top:10px">${flag?pill('Down '+dr.toFixed(1)+'%','low'):pill('On track','ok')}</div></div>
+ <div class="tile"><div class="lb">🌡️ Heat stress</div><div class="big" style="margin:6px 0 2px;font-size:24px;line-height:32px;color:${ZC[z.k]}">${cap(z.n)}</div><div class="mu">${d.t}°C · ${d.h}% humid</div><div class="mu" style="margin-top:10px;color:var(--ink);font-weight:600">${z.tip}</div></div></div>
+ <div class="promo"><div style="flex:1;min-width:0"><div class="mu" style="font-weight:600;margin-bottom:6px">🌾 Layer Mash · ${kg(mash.kg)} kg left</div><h3>Reorder feed <span class="hl">in ${rin} days</span></h3><div class="mu" style="margin:6px 0 12px">Order by ${fd(mash.by)} to beat the ${S.lead}-day delivery</div><button class="btn blk" onclick="recDel('mash')">+ Record delivery</button></div><div style="width:84px;flex:none;align-self:flex-end;font-size:64px;line-height:1;text-align:center">🚚</div></div>
+ <div class="sec"><h2>Weather · ${S.town.split(',')[0]}</h2>${pill(cap(wz.n),wz.k)}</div>
+ <div class="card" style="margin-bottom:0"><div class="sb"><div><div class="big" style="font-size:36px">${w.t}°</div><div class="mu">${w.c} · ${w.h}% humidity · ${w.wd} km/h</div></div><div style="font-size:48px">${w.c=='Rainy'?'🌧️':w.c=='Cloudy'?'☁️':'⛅'}</div></div><div class="dv"></div>
+ <div class="sb">${w.fc.map((f,k)=>{const q=Z(THI(f[0],f[1]));return`<div style="text-align:center;flex:1"><div class="mu">${fd(k+1)}</div><div style="font-weight:800;font-size:16px;margin:4px 0">${Math.round(f[0])}°</div><span class="pill" style="background:${ST[q.k][0]};color:${ST[q.k][1]};font-size:11px">${cap(q.n)}</span></div>`}).join('')}</div></div>
+ <div class="sec"><h2>Your flock</h2><button onclick="go('hens')">Show all</button></div>
+ <div class="hs">${S.hl.map((h,k)=>{const c=CC[h.c];return`<button class="pc" onclick="S.hs=${k};go('hens')"><div class="im"><span style="width:56px;height:56px;border-radius:50%;background:${c[0]};display:grid;place-items:center;font-size:28px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.5)">🐔</span><span class="ad" onclick="event.stopPropagation();S.hs=${k};issue()">${IC.plus}</span></div><div style="font-weight:800;font-size:16px">${h.id}</div><div style="margin:4px 0">${pill(c[1],c[2])}</div><div class="mu">${h.house.split(' · ')[1]} · ${h.age}</div></button>`}).join('')}<button class="pc" onclick="go('hens');addHen()"><div class="im" style="border:1.5px dashed #C9CACE;background:#fff"><span style="font-size:15px;font-weight:700;color:var(--g)">+ Add hen</span></div></button></div>
+ <div class="sec"><h2>30-day story</h2></div>
+ <div class="card">${chart()}<div class="wr" style="margin-top:10px">⚠️ <span>Egg output dropped ${dropAt(29).toFixed(1)}% after 4 straight days of high heat</span></div></div>`}
+function chart(){const W=330,H=150,p=14,x=i=>p+i*(W-2*p)/29,S2=[['rate',86,93,'#2F8A2B',3],['feed',315,340,'#F2A900',2],['heat',60,82,'#D6262E',2]];
+ const y=(v,a,b)=>H-p-(Math.min(b,Math.max(a,v))-a)/(b-a)*(H-2*p);
+ const path=pts=>{let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const a=pts[i-1]||pts[i],b=pts[i],c=pts[i+1],e=pts[i+2]||c;d+=`C${b[0]+(c[0]-a[0])/6},${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6},${c[1]-(e[1]-b[1])/6} ${c[0]},${c[1]}`}return d};
+ const L=S2.map(([k,a,b,c,w])=>{const pts=S.days.map((d,i)=>[x(i),y(k=='heat'?THI(d.t,d.h):d[k],a,b)]);return`<path d="${path(pts)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`}).join('');
+ const dx=x(29),dy=y(S.days[29].rate,86,93);
+ return`<svg viewBox="0 0 ${W} ${H+8}" width="100%"><rect x="${x(25)}" y="6" width="${x(28)-x(25)}" height="${H-p-4}" fill="#FFF3C4" rx="6"/>${L}<circle cx="${dx}" cy="${dy}" r="6" fill="#D6262E" stroke="#fff" stroke-width="2"/><text x="${dx-10}" y="${dy+20}" text-anchor="end" font-size="14" font-weight="800" fill="#343538" stroke="#fff" stroke-width="4" paint-order="stroke">${S.days[29].rate.toFixed(1)}%</text></svg>
+ <div class="mu" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-weight:600">${[['#2F8A2B','Egg output'],['#F2A900','Feed eaten'],['#D6262E','Heat level']].map(([c,l])=>`<span style="display:flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:${c}"></i>${l}</span>`).join('')}</div>`}
+function log(){const d=S.days[29],f=S.f||(S.f={eggs:d.eggs,mort:d.mort,used:Math.round(d.feed),del:0,man:0,t:d.t,h:d.h});const live=S.liveBefore-(+f.mort||0),over=f.eggs>live;
+ const th=Z(THI(+f.t,+f.h));
+ return`<div class="sb"><div><div class="mid">${fd(0)}</div><div class="mu">Editing today's log</div></div>${S.offline?pill('Saved on phone','drop'):pill('Live weather','ok')}</div>
+ <label>Eggs collected</label><input inputmode="numeric" value="${f.eggs}" oninput="S.f.eggs=+this.value;S.confirm=0;chk()">
+ <div id="wn">${over?warn(live):''}</div>
+ <div class="row"><div><label>Mortality</label><input inputmode="numeric" value="${f.mort}" oninput="S.f.mort=+this.value;chk()"></div><div><label>Feed used (kg)</label><input inputmode="numeric" value="${f.used}" oninput="S.f.used=+this.value"></div></div>
+ <label>Feed delivered (kg)</label><input inputmode="numeric" value="${f.del}" oninput="S.f.del=+this.value">
+ <div class="card" style="margin-top:18px"><div class="sb"><div><div class="lb">Auto weather</div><div class="mid" style="margin-top:2px">${f.t}°C · ${f.h}%</div></div>${pill(cap(th.n),th.k)}</div><div class="mu" style="margin-top:4px">${th.s}</div><div class="dv"></div>
+ <div class="sb"><span style="font-weight:700">Manual override</span><button class="sw ${f.man?'on':''}" aria-label="Manual override" onclick="S.f.man=!S.f.man;render()"></button></div>
+ ${f.man?`<div class="row"><div><label>Temp °C</label><input inputmode="numeric" value="${f.t}" oninput="S.f.t=+this.value"></div><div><label>Humidity %</label><input inputmode="numeric" value="${f.h}" oninput="S.f.h=+this.value"></div></div>`:''}</div>
+ <button class="btn full" id="sv" style="margin-top:6px" onclick="saveLog()">${S.confirm?'Save anyway':'Save log'}</button>`}
+const warn=live=>`<div class="wr">⚠️ <span>Above your ${live.toLocaleString()} live hens — double-check?</span></div>`;
+function chk(){const live=S.liveBefore-(+S.f.mort||0);$('#wn').innerHTML=S.f.eggs>live?warn(live):'';$('#sv').textContent='Save log'}
+function saveLog(){const f=S.f,live=S.liveBefore-(+f.mort||0);if(f.eggs>live&&!S.confirm){S.confirm=1;$('#sv').textContent='Save anyway';toast('Check eggs count first');return}
+ const d=S.days[29];Object.assign(d,{eggs:+f.eggs,mort:+f.mort,rate:f.eggs/live*100,feed:+f.used,t:+f.t,h:+f.h});S.hens=live;S.deliv+=+f.del;f.del=0;S.confirm=0;S.sel=29;go('home');toast('Saved · Home, Stocks & Alerts updated')}
+function hens(){const h=S.hl[S.hs],c=CC[h.c];
+ return`<div class="srch" style="margin:0 0 12px">${IC.search}<input placeholder="Search ID, e.g. 26A-0104" value="${S.sq}" oninput="S.sq=this.value;const i=S.hl.findIndex(x=>x.id.toLowerCase().includes(this.value.toLowerCase())&&this.value);if(i>=0){S.hs=i;S.sq=this.value;render();const e=$('.srch input');e.focus();e.setSelectionRange(99,99)}"></div>
+ <div class="row" style="margin-bottom:16px"><button class="btn alt sm" onclick="scan()">${IC.qr} Scan band QR</button><button class="btn sm" onclick="addHen()">+ Add hen</button></div>
+ <div class="card"><div class="sb" style="align-items:flex-start"><div style="display:flex;gap:12px;align-items:center"><span class="ic" style="background:${c[0]}22"><span style="width:30px;height:30px;border-radius:50%;background:${c[0]}"></span></span><div><div class="mid">${h.id}</div><div class="mu">${h.house} · ${h.age}</div></div></div><button class="ib s" aria-label="View QR tag" onclick="showQR('${h.id}')">${IC.qr}</button></div>
+ <div style="margin:12px 0 0;display:flex;gap:6px;flex-wrap:wrap">${pill(h.c+' · '+c[1],c[2])}${pill(h.leg+' leg','drop')}</div>
+ <div class="dv"></div><div class="sb sm"><span class="mu">Last logged</span><b style="text-align:right">${h.tl[0]}</b></div>
+ <div class="sb sm" style="margin-top:8px"><span class="mu">Next predicted check</span><span class="pill" style="background:var(--hl)">${h.next}</span></div>
+ <button class="btn full" style="margin-top:16px" onclick="issue()">+ Log sudden issue</button></div>
+ <div class="card"><button class="sb" style="width:100%;background:none;border:0;min-height:32px;font-weight:800;font-size:17px;padding:0" onclick="S.hOpen=!S.hOpen;render()"><span>Timeline</span><span style="transform:rotate(${S.hOpen?180:0}deg);display:flex">${IC.down}</span></button>${S.hOpen?h.tl.slice(0,3).map((t,k)=>`<div style="display:flex;gap:12px;padding-top:12px"><span style="width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none;background:${k?'#C9CACE':'var(--g)'}"></span><span class="sm">${t}</span></div>`).join(''):''}</div>
+ <div class="sec" style="margin-top:20px"><h2>All hens</h2><span class="mu">${S.hl.length} tagged</span></div>
+ ${S.hl.map((x,k)=>{const q=CC[x.c];return`<button class="lr" onclick="S.hs=${k};render();$('main').scrollTop=0"><span class="ic" style="background:${q[0]}22"><span style="width:22px;height:22px;border-radius:50%;background:${q[0]}"></span></span><div style="flex:1"><div style="font-weight:800">${x.id}</div><div class="mu">${x.house} · ${q[1]}</div></div>${k==S.hs?`<span style="color:var(--g)">${IC.check}</span>`:`<span style="color:var(--mu)">${IC.chev}</span>`}</button>`}).join('')}`}
+const ov=h=>`<div class="ov" onclick="if(event.target==this){S.modal=null;render()}"><div class="sheet">${h}</div></div>`;
+const cancel=`<button class="btn alt full" style="margin-top:10px" onclick="S.modal=null;render()">Not now</button>`;
+const hsel=id=>{const i=S.hl.findIndex(x=>x.id==id);if(i<0)return toast('ID not found');S.hs=i;S.modal=null;S.sq='';render();toast('Found '+id)};
+function scan(){S.modal=ov(`<h3>Scan band QR</h3><p class="mu" style="text-align:center">Point your camera at the leg-band tag</p><div class="cam">Looking for a tag…</div><button class="btn full" onclick="hsel('26A-0104')">Simulate scan: 26A-0104</button><label>Can't scan? Type the code</label><div class="row" style="gap:8px"><input id="mid" placeholder="26A-0101"><button class="btn blk" style="flex:none;min-height:52px;border-radius:12px" onclick="hsel($('#mid').value.trim().toUpperCase())">Find</button></div>`);render()}
+function showQR(id,nw){S.modal=ov(`<h3>${nw?'Tag created!':'Leg-band tag'}</h3><div class="tag"><div id="qr"></div><b>${id}</b></div><button class="btn full" onclick="dlQR('${id}')">Download / print tag</button>${cancel.replace('Not now','Close')}`);S.after=()=>{try{new QRCode($('#qr'),{text:'TILAOK:'+id,width:150,height:150,correctLevel:QRCode.CorrectLevel.M})}catch(e){$('#qr').textContent='TILAOK:'+id}};render()}
+function dlQR(id){const c=$('#qr canvas');if(!c)return toast('Tag ready to print');const a=document.createElement('a');a.href=c.toDataURL();a.download=id+'.png';a.click();toast('Tag downloaded')}
+let nh={c:'Green',leg:'Left'};
+function addHen(){const id='26A-01'+String(S.hl.length+2).padStart(2,'0');nh={c:'Green',leg:'Left',id};S.modal=ov(`<h3>Add hen</h3><p class="mu" style="text-align:center">Auto-assigned code <b style="color:var(--ink)">${id}</b></p><label>House / Row</label><select id="hr"><option>House 1 · Row A</option><option>House 1 · Row B</option><option>House 2 · Row A</option></select><label>Age (weeks)</label><input id="ag" inputmode="numeric" value="43"><label>Band color</label><div class="chips">${Object.keys(CC).map(c=>`<button class="chip ${nh.c==c?'on':''}" onclick="nh.c='${c}';addSel(this)"><span style="width:12px;height:12px;border-radius:50%;background:${CC[c][0]}"></span>${c}</button>`).join('')}</div><label>Leg</label><div class="chips">${['Left','Right'].map(l=>`<button class="chip ${nh.leg==l?'on':''}" onclick="nh.leg='${l}';addSel(this)">${l} leg</button>`).join('')}</div><div style="height:20px"></div><button class="btn full" onclick="saveHen()">Save &amp; generate QR</button>${cancel}`);render()}
+function addSel(b){[...b.parentNode.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+function saveHen(){S.hl.push({id:nh.id,c:nh.c,leg:nh.leg,house:$('#hr').value,age:$('#ag').value+' wks',tl:['Today · Tag registered'],next:fd(3)});S.hs=S.hl.length-1;showQR(nh.id,1)}
+let is='';
+function issue(){const L=['Low appetite','Panting / too hot','Soft-shell eggs','Weak / quiet','Injury','Isolated','Mortality'];is='';S.modal=ov(`<h3>Log sudden issue</h3><p class="mu" style="text-align:center;margin-bottom:14px">${S.hl[S.hs].id}</p><div class="chips">${L.map(l=>`<button class="chip" onclick="is='${l}';addSel(this)">${l}</button>`).join('')}</div><label>Note (optional)</label><input placeholder="e.g. noticed this morning"><div style="height:20px"></div><button class="btn full" onclick="saveIssue()">Save issue</button>${cancel}`);render()}
+const SEV=['Weak / quiet','Injury','Mortality'];
+function saveIssue(){if(!is)return toast('Pick one issue');const h=S.hl[S.hs];h.tl.unshift('Today · '+is);if(SEV.includes(is)){S.issues=S.issues||[];S.issues.push({k:'i'+h.id+is+Date.now(),e:'🐔',t:`${h.id} · ${is}`,s:'Hen needs attention today',p:pill('EMERGENCY','em')})}S.modal=null;render();toast('Issue logged'+(SEV.includes(is)?' · Alert raised':''))}
+function stock(){const it=items(),urgent=it.filter(o=>o.st[1]!='ok').length;
+ return`<div class="promo" style="margin:0 0 18px;background:var(--cr);border:0"><div style="flex:1"><h3>${urgent?`<span class="hl">${urgent} item${urgent>1?'s':''}</span> need reordering soon`:'All stocks look good'}</h3><div class="mu" style="margin-top:6px">Based on your last 7 days of use</div></div><div style="font-size:52px;align-self:center">📦</div></div>`+
+ it.map(o=>{const col=o.st[1]=='em'?'var(--rd)':o.st[1]=='low'?'var(--or)':'var(--g)';return`<div class="card"><div style="display:flex;gap:12px;align-items:center"><span class="ic">${o.e}</span><div style="flex:1;min-width:0"><div class="sb"><b style="font-size:16px">${o.n}</b>${pill(o.st[0]=='OK'?'OK':cap(o.st[0]),o.st[1])}</div><div class="mu" style="margin-top:2px">${Math.round(o.use)} kg/day · ${o.lead}-day delivery</div></div></div>
+ <div class="sb" style="margin-top:14px;align-items:baseline"><span class="mid">${kg(o.kg)} kg</span><span class="sm" style="font-weight:700;color:${col}">${o.d.toFixed(1)} days left</span></div><div class="bar"><i style="width:${Math.min(100,o.d/14*100)}%;background:${col}"></i></div>
+ <div class="sb" style="margin-top:4px"><span class="sm">Order by <span class="hl" style="font-weight:800">${o.by?fd(o.by):'today'}</span></span><button class="btn alt sm" onclick="recDel('${o.id}')">Record delivery</button></div></div>`}).join('')}
+function recDel(id){const o=items().find(x=>x.id==id),kg=id=='mash'?1500:500;S.modal=ov(`<h3>Record delivery</h3><div class="card" style="display:flex;gap:12px;align-items:center;margin:14px 0 0"><span class="ic">${o.e}</span><div><b>${o.n}</b><div class="mu">${Math.round(o.kg)} kg in stock</div></div></div><label>Delivered (kg)</label><input id="dk" inputmode="numeric" value="${kg}"><div style="height:20px"></div><button class="btn full" onclick="addDel('${id}')">Save delivery</button>${cancel}`);render()}
+function addDel(id){const k=+$('#dk').value||0;if(id=='mash')S.deliv+=k;else S.stock[id].kg+=k;S.modal=null;render();toast('Delivery recorded · Stock updated')}
+function alr(){const a=alerts();return`<div class="utabs" style="margin-top:-4px"><button class="${S.aTab?'':'on'}" onclick="S.aTab=0;render()">Active (${a.length})</button><button class="${S.aTab?'on':''}" onclick="S.aTab=1;render()">History</button></div>`+
+ (S.aTab?(S.hist.length?S.hist.map(h=>`<div class="lr"><span class="ic" style="background:var(--gt);color:var(--g)">${IC.check}</span><span style="font-weight:600">${h}</span></div>`).join(''):empty('🗂️','Nothing resolved yet','Alerts you mark done show up here')):(a.length?a.map(x=>`<div class="card"><div style="display:flex;gap:12px"><span class="ic">${x.e}</span><div style="flex:1;min-width:0"><b style="font-size:16px">${x.t}</b><div style="margin:6px 0">${x.p}</div><div class="mu">${x.s}</div></div></div>${x.k?`<button class="btn alt sm full" style="margin-top:12px" onclick="done('${x.k}','${x.t.replace(/'/g,'')}')">${IC.check} Mark done</button>`:''}</div>`).join(''):empty('✅','All clear','No active alerts right now')))}
+const empty=(e,t,s)=>`<div style="text-align:center;padding:48px 20px"><div style="font-size:56px">${e}</div><div class="mid" style="margin-top:10px">${t}</div><p class="mu" style="margin-top:4px">${s}</p></div>`;
+function done(k,t){S.dis.add(k);S.hist.unshift(t);render();toast('Marked done')}
+function setup(){return`<label style="margin-top:0">Farm name</label><input value="${S.farm}" oninput="S.farm=this.value"><label>Town</label><input value="${S.town}" oninput="S.town=this.value"><label>Flock name</label><input value="${S.flock}" oninput="S.flock=this.value"><div class="row"><div><label>Live hens</label><input inputmode="numeric" value="${S.liveBefore-1}" oninput="S.liveBefore=(+this.value||0)+1"></div><div><label>Feed lead time (days)</label><input inputmode="numeric" value="${S.lead}" oninput="S.lead=+this.value||1"></div></div><div style="height:24px"></div><button class="btn full" onclick="S.f=null;toast('Farm saved');go('home')">Save</button>`}
+async function loadW(){try{const c=new AbortController();setTimeout(()=>c.abort(),4000);const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=14.1367&longitude=121.4167&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,relative_humidity_2m_mean&timezone=Asia%2FManila&forecast_days=5',{signal:c.signal});const j=await r.json(),q=j.current;
+ S.w={t:Math.round(q.temperature_2m),h:Math.round(q.relative_humidity_2m),c:q.weather_code<3?'Partly cloudy':q.weather_code<50?'Cloudy':'Rainy',wd:Math.round(q.wind_speed_10m),fc:[1,2,3,4].map(i=>[j.daily.temperature_2m_max[i],j.daily.relative_humidity_2m_mean[i]])};S.offline=false;S.days[29].t=S.w.t;S.days[29].h=S.w.h;S.f=null;if(S.scr=='home')render()}catch(e){S.offline=true}}
+render();
+</script></body></html>
