@@ -5,7 +5,7 @@ description: Design guidelines for the Tilaok app UI. Tilaok is styled in a clea
 
 # Tilaok UI guidelines
 
-The current UI lives in `Tilaok – Prototype v2.html`. Its look comes from studying the Instacart iOS app's screens (sign-up, store picker, storefront, promo banner, notification sheet). We copy the **patterns**, never the brand: Tilaok keeps its own name, hen logo and farm content.
+The current UI lives in `index.html`. Its look comes from studying the Instacart iOS app's screens (sign-up, store picker, storefront, promo banner, notification sheet). We copy the **patterns**, never the brand: Tilaok keeps its own name, hen logo and farm content.
 
 Before designing, look at the reference screenshots of the finished UI in `references/screens/`:
 
@@ -78,7 +78,7 @@ Before designing, look at the reference screenshots of the finished UI in `refer
 After a UI change, render the screens with headless Chrome and look at them. The window must be ≥500px wide so the phone frame isn't cropped:
 
 ```bash
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=520,900 --virtual-time-budget=3000 --screenshot=out.png "file://$PWD/Tilaok – Prototype v2.html"
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=520,900 --virtual-time-budget=3000 --screenshot=out.png "file://$PWD/index.html"
 ```
 
 To capture a screen other than login, write a temporary copy of the file and append `S.scr='home';render();` (or call `addHen()`, `issue()`, etc.) right after the final `render();`. For a full-length scroll capture, change the `.app` height from `844px` to `1900px` and use `--window-size=520,1960`. If the UI changed on purpose, update the PNGs in `references/screens/` to match.

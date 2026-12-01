@@ -1,6 +1,6 @@
 # Component recipes (v2)
 
-Every class below already exists in `Tilaok – Prototype v2.html`. Copy these patterns instead of writing new CSS.
+Every class below already exists in `index.html`. Copy these patterns instead of writing new CSS.
 
 ## Buttons
 
