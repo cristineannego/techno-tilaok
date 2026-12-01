@@ -13,10 +13,10 @@
   - phone-size screen (390 × 844).
 - **Source code:** read in full.
 - **Calculations:** checked against our Week 4 sample numbers.
-- **Screenshots:** in `prototype-screenshots/`:
+- **Screenshots:** in `screenshots/v2/`:
   - 21 key screens, numbered in demo order;
-  - all 93 in `prototype-screenshots/all/`.
-- **Synced with the updated Week 4 chapter** (`Documents/Group4_Technopreneurship_Week 4.docx.pdf`, dated Dec 1, 2026). Prototype v2 is now officially our MVP, with features **F1 to F8**, Should-Haves **S1 to S7** and future items **E1 to E6**. Feature and roadmap codes in this brief follow that numbering.
+  - all 93 in `screenshots/v2/all/`.
+- **Synced with the updated Week 4 chapter** (`sources/week4-spec.pdf`, dated Dec 1, 2026). Prototype v2 is now officially our MVP, with features **F1 to F8**, Should-Haves **S1 to S7** and future items **E1 to E6**. Feature and roadmap codes in this brief follow that numbering.
 
 > **Ground rule for this document:** the professor accepts an MVP with **mock data**. Nothing here treats mock data as a flaw. It only separates three things so we never overclaim:
 > - **Live:** the app really calculates it from what you type, or fetches it from the internet.
@@ -144,7 +144,7 @@ There are no web addresses for individual screens. Everything happens on one pag
 
 > **Demo tip:** if the room has internet, live weather replaces today's temperature and humidity when you sign in. Today's real weather may be in a calmer zone, so turn on **Manual override** in Today's Log and enter **28 °C and 80 %** to show the Danger example from our pitch.
 > - **If the internet fails,** the app falls back to built-in sample weather and still works.
-> - **Backup:** the screenshots in `prototype-screenshots/`.
+> - **Backup:** the screenshots in `screenshots/v2/`.
 
 ---
 
@@ -994,5 +994,5 @@ Decided Dec 1: **condition**, **status** and **band colour** are three separate 
   - no web app manifest.
 - **Console:** no JavaScript errors. One 404, likely the missing favicon.
 - **Screenshots:**
-  - `prototype-screenshots/01` to `21`: curated, in demo order;
-  - `prototype-screenshots/all/`: all 93 captures (desktop sample-weather run, live-weather run, phone-size run) plus a downloaded QR tag.
+  - `screenshots/v2/01` to `21`: curated, in demo order;
+  - `screenshots/v2/all/`: all 93 captures (desktop sample-weather run, live-weather run, phone-size run) plus a downloaded QR tag.

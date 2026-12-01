@@ -2,7 +2,7 @@
 
 **Checked:** Dec 1, 2026, against commit `da41a46` ("prototype v3").
 **Compared with:**
-- the updated Week 4 chapter (`Documents/Group4_Technopreneurship_Week 4.docx.pdf`, dated Dec 1). This is the submitted spec.
+- the updated Week 4 chapter (`sources/week4-spec.pdf`, dated Dec 1). This is the submitted spec.
 - the decisions in `Tilaok_Prototype_Tech_Brief.md`, Part 11. They are marked 🟢 there and were agreed on Dec 1.
 
 **Deadlines:** classroom defense on **Thu, Dec 3, 2026**. Techno Festival on Dec 9, if our group is endorsed.
@@ -82,9 +82,9 @@ v3 added features after Week 4 and the Tech Brief were written. Tell the team so
 
 | Need | File |
 |---|---|
-| The submitted spec: features F1 to F8, screens, data, formulas, risks | `Documents/Group4_Technopreneurship_Week 4.docx.pdf` (Parts C, D and E) |
+| The submitted spec: features F1 to F8, screens, data, formulas, risks | `sources/week4-spec.pdf` (Parts C, D and E) |
 | Business model, pricing, go-to-market, team | `Tilaok_Project_Overview.md` |
 | Screen-by-screen description of v2, the formulas checked, live vs. mock, Q&A, all Dec 1 decisions | `Tilaok_Prototype_Tech_Brief.md` (Parts 3, 4, 5, 8 and 11) |
-| What the PM first imagined (per-hen barcodes, side menu, alert levels) | `Screenshot 2026-12-01 143957.png`; how each item landed is in the Overview, Part 2B |
-| What the demo has to show, and how it's graded | `Documents/Technopreneurship_Final_Group_Project_UPDATED_v2.pdf`, `Documents/Technopreneurship_Elevator_Pitch_Guide_15min_Updated.pdf` |
-| What v2 looked like on Dec 1 (before v3) | `prototype-screenshots/01` to `21` |
+| What the PM first imagined (per-hen barcodes, side menu, alert levels) | `screenshots/pm-message-per-hen.png`; how each item landed is in the Overview, Part 2B |
+| What the demo has to show, and how it's graded | `sources/project-brief-rubric.pdf`, `sources/elevator-pitch-guide.pdf` |
+| What v2 looked like on Dec 1 (before v3) | `screenshots/v2/01` to `21` |
