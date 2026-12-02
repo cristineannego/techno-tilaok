@@ -145,12 +145,26 @@ const IC={
 };
 const ST={ok:['#E8F3E4','#1F6E1C'],low:['#FFE34D','#343538'],drop:['#FFF3C4','#6B5200'],dan:['#FDE2CC','#A14700'],em:['#D6262E','#fff']};
 const pill=(t,k)=>`<span class="pill" style="background:${ST[k][0]};color:${ST[k][1]}">${t}</span>`;
-const T0=new Date(2026,10,8),day=n=>{const d=new Date(T0);d.setDate(d.getDate()+n);return d},fd=n=>day(n).toLocaleDateString('en',{month:'short',day:'numeric'});
+const T0=new Date(2026,10,8),day=n=>{const d=new Date(T0);d.setDate(d.getDate()+n);return d},md=d=>d.toLocaleDateString('en',{month:'short',day:'numeric'}),fd=n=>md(day(n));
 // Lay records: per tagged hen (by leg-band ID), {'2026-11-08':1 (Laid) | 0 (Didn't lay)}. A day with no record is Not checked.
-const dk=n=>{const d=day(n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),dk=n=>ymd(day(n));
 const LAY={1:['Laid','l'],0:["Didn't lay",'f'],null:['Not checked','p']},layOf=(id,n=0)=>(S.lay[id]||{})[dk(n)]??null;
 // Today's record for one hen on the phone (v = 1 / 0), or v = null to drop all her saved records.
 function saveLay(id,v){const t=store.get().lay||{};if(v==null)delete t[id];else t[id]={...t[id],[dk(0)]:v};store.set({lay:t})}
+// Egg outlook: a plain rule from one hen's own lay records (rec, as above) and today's date. Pure: reads no app state, ignores her status.
+// Window = the last 28 calendar days up to today; only Laid and Didn't lay days count, a Not checked day is never Didn't lay.
+function outlook(rec,today){
+ const w=[...Array(28)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()-27+i);return{d,v:rec[ymd(d)]??null}}),// oldest → today
+  c=w.filter(x=>x.v!=null),checked=c.length,laid=c.filter(x=>x.v).length;
+ // Usual run = average completed laying run: Laid days in a row with a checked Didn't lay on both sides (a Not checked gap or the window edge doesn't close one).
+ const runs=[];let n=0;w.forEach((x,i)=>{if(x.v===1)return n++;if(n&&x.v===0&&w[i-n-1]?.v===0)runs.push(n);n=0});
+ const usual=runs.length?runs.reduce((a,b)=>a+b)/runs.length:0;
+ // Current laying run, counted back from her last checked day; a Not checked gap ends it.
+ let i=27;while(i>=0&&w[i].v==null)i--;let run=0;for(let j=i;j>=0&&w[j].v===1;j--)run++;
+ // Didn't lay days in a row among her checked days (Not checked days skipped): when the pause began, and 4+ = Stopped laying.
+ let k=checked;while(k>0&&c[k-1].v===0)k--;const off=checked-k,stopped=off>=4;
+ const next=stopped?null:w[27].v==null?'today':runs.length&&run>=usual?'pause':'tomorrow';
+ return{checked,laid,enough:checked>=14,run,pausedSince:off?c[k].d:null,next,eggs7:checked?Math.round(laid/checked*7):0,stopped}}
 const seed=(from,str)=>Object.fromEntries([...str].map((c,i)=>[dk(from+i),c=='L'?1:c=='D'?0:null]).filter(e=>e[1]!=null));
 const THI=(t,h)=>(1.8*t+32)-(0.55-0.0055*h)*(1.8*t-26);
 const Z=x=>x<70?{n:'COMFORT',k:'ok',s:'Hens are comfortable',sFil:'Komportable ang mga manok',tip:'Keep routine going',tipFil:'Ituloy ang nakasanayan'}:x<76?{n:'ALERT',k:'low',s:'Getting warm for hens',sFil:'Umiinit na para sa manok',tip:'Refresh water, watch panting',tipFil:'Palitan ang tubig, bantayan ang hingal'}:x<=81?{n:'DANGER',k:'dan',s:'Too hot & humid for hens',sFil:'Sobrang init at alinsangan para sa manok',tip:'Check waterers, run fans, shift feeding',tipFil:'Silipin ang tubig, buksan ang bentilador, ilipat ang oras ng pakain'}:{n:'EXTREME',k:'em',s:'Dangerous heat for hens',sFil:'Mapanganib na init para sa manok',tip:'Cool the house now, add water',tipFil:'Palamigin agad ang kulungan, dagdagan ang tubig'};
@@ -297,19 +311,27 @@ function hens(){const h=S.hl[S.hs],c=CC[h.c];
  <div class="card"><div class="sb" style="align-items:flex-start"><div style="display:flex;gap:12px;align-items:center">${henImg(S.hs,'sm')}<div><div class="mid">${h.id}</div><div class="mu">${h.house} · ${h.age}</div></div></div><button class="ib s" aria-label="View QR tag" onclick="showQR('${h.id}')">${IC.qr}</button></div>
  <div style="margin:12px 0 0;display:flex;gap:6px;flex-wrap:wrap">${pill(h.c+' · '+c[1],c[2])}${pill(h.leg+' leg','drop')}</div>
  <div class="dv"></div><div class="sb sm"><span class="mu">Last logged</span><b style="text-align:right">${h.tl[0]}</b></div>
- <div class="sb sm" style="margin-top:8px"><span class="mu">Next predicted check</span><span class="pill" style="background:var(--hl)">${h.next}</span></div>
+ <div class="sb sm" style="margin-top:8px"><span class="mu">Next check</span><span class="pill" style="background:var(--hl)">${h.next}</span></div>
  <button class="btn full" style="margin-top:16px" onclick="issue()">+ Log sudden issue</button></div>
  ${eggCard(h)}
  <div class="card"><button class="sb" style="width:100%;background:none;border:0;min-height:32px;font-weight:800;font-size:17px;padding:0" onclick="S.hOpen=!S.hOpen;render()"><span>Timeline</span><span style="transform:rotate(${S.hOpen?180:0}deg);display:flex">${IC.down}</span></button>${S.hOpen?h.tl.slice(0,3).map((t,k)=>`<div style="display:flex;gap:12px;padding-top:12px"><span style="width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none;background:${k?'#C9CACE':'var(--g)'}"></span><span class="sm">${t}</span></div>`).join(''):''}</div>
  <div class="sec" style="margin-top:20px"><h2>All hens</h2><span class="mu">${S.hl.length} tagged</span></div>
  ${S.hl.map((x,k)=>{const q=CC[x.c];return`<button class="lr" onclick="S.hs=${k};render();$('main').scrollTop=0">${henImg(k,'sm',q[0])}<div style="flex:1"><div style="font-weight:800">${x.id}</div><div class="mu">${x.house} · ${q[1]}</div>${layOf(x.id)!=null?'<div style="font-size:13px;font-weight:700;color:var(--gd)">Checked today ✓</div>':'<div class="mu">Not checked</div>'}</div>${k==S.hs?`<span style="color:var(--g)">${IC.check}</span>`:`<span style="color:var(--mu)">${IC.chev}</span>`}</button>`}).join('')}`}
-// Egg outlook card: today's Laid / Didn't lay (earlier days can't be back-filled) and a 28-day strip. Taps don't touch the Timeline or flock numbers.
+// Egg outlook card: today's Laid / Didn't lay (earlier days can't be back-filled), a 28-day strip and the outlook() result. Taps don't touch the Timeline or flock numbers.
+const NX={today:'Expected today',tomorrow:'Expected tomorrow',pause:'After a pause day'};
+function eggOut(o){const row=(l,v)=>`<div class="sb sm" style="margin-top:8px"><span class="mu">${l}</span><b style="text-align:right">${v}</b></div>`;
+ return`<div class="dv"></div>${o.stopped?`<div style="margin-bottom:10px">${pill('Stopped laying','dan')}</div>`:''}${o.enough?`
+ <div class="mid">About ${o.eggs7} eggs</div><div class="mu">in the next 7 days</div>
+ ${o.next?`<div class="sb sm" style="margin-top:10px"><span class="mu">Next egg</span>${pill(NX[o.next],'low')}</div>`:''}
+ ${row('Laying days',`${o.laid} of ${o.checked} checked days`)}${row('Laying run',o.run?`Laying ${o.run} day${o.run>1?'s':''} in a row`:'Paused since '+md(o.pausedSince))}
+ <div class="mu" style="margin-top:12px">Based on her last ${o.checked} checked days</div>`
+ :`<div class="sm" style="font-weight:700">Not enough data yet · ${o.checked} of 14 days logged</div><div class="bar"><i style="width:${Math.min(o.checked/14,1)*100}%;background:var(--g)"></i></div><div class="mu">Her egg outlook starts once 14 of the last 28 days are checked.</div>`}`}
 function eggCard(h){const t=layOf(h.id),dot=v=>`<span class="dot ${LAY[v][1]}" style="width:8px;height:8px;margin:0;box-sizing:border-box;flex:none"></span>`;
  return`<div class="card"><div class="sb" style="min-height:32px"><span style="font-weight:800;font-size:17px">Egg outlook</span><span class="mu">Today · ${fd(0)}</span></div>
  <div class="days" style="margin:12px 0 16px">${[[1,'Laid today'],[0,LAY[0][0]]].map(([v,l])=>`<button class="dy ${t===v?'on':''}" style="height:44px;flex-direction:row;gap:6px;font-size:14px;font-weight:700;color:${t===v?'var(--gd)':'var(--ink)'}" aria-pressed="${t===v}" onclick="layTap(${v})">${t===v?IC.check:''}${l}</button>`).join('')}</div>
  <div style="display:flex;justify-content:space-between;align-items:center">${[...Array(28)].map((_,i)=>{const n=i-27;return`<span title="${fd(n)} · ${LAY[layOf(h.id,n)][0]}" style="display:flex">${dot(layOf(h.id,n))}</span>`}).join('')}</div>
  <div class="sb mu" style="margin-top:6px"><span>${fd(-27)}</span><span>Today</span></div>
- <div class="mu" style="display:flex;gap:14px;margin-top:10px">${[1,0,null].map(v=>`<span style="display:flex;align-items:center;gap:5px">${dot(v)}${LAY[v][0]}</span>`).join('')}</div></div>`}
+ <div class="mu" style="display:flex;gap:14px;margin-top:10px">${[1,0,null].map(v=>`<span style="display:flex;align-items:center;gap:5px">${dot(v)}${LAY[v][0]}</span>`).join('')}</div>${eggOut(outlook(S.lay[h.id]||{},T0))}</div>`}
 function layTap(v){const id=S.hl[S.hs].id,d=dk(0),y=$('main')?.scrollTop||0;(S.lay[id]=S.lay[id]||{})[d]=v;saveLay(id,v);render();$('main').scrollTop=y;toast((v?'Laid today':LAY[0][0])+' · '+id)}
 const ov=h=>`<div class="ov" onclick="if(event.target==this){stopScanner();S.modal=null;render()}"><div class="sheet">${h}</div></div>`;
 const cancel=`<button class="btn alt full" style="margin-top:10px" onclick="S.modal=null;render()">Not now</button>`;
