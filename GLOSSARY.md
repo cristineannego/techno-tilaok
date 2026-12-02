@@ -42,6 +42,40 @@ _Avoid_: "pts", "% drop", heat drop
 The day's target number of eggs, shown in the bar at the bottom of Home.
 _Avoid_: Quota
 
+## Tagged hens
+
+**Tagged hen**:
+A hen with a QR leg band, kept where her own eggs can be told apart from the flock's (a single cage or trap nest). Her eggs are already counted in the daily log; her records never change egg output.
+_Avoid_: Sentinel (unless she is one), marked hen
+
+**Laid / Didn't lay / Not checked**:
+What a caretaker records for one tagged hen on one day. **Not checked** means nobody looked; it never counts as **Didn't lay**.
+_Avoid_: Missed, no egg (for an unchecked day)
+
+**Laying days**:
+How many of a tagged hen's checked days in the last 28 she laid, said as "22 of 28 checked days". Never a percentage, so it isn't confused with egg output.
+_Avoid_: Laying rate, lay %, hen-day rate
+
+**Laying run**:
+Days in a row on which a tagged hen laid. A single Didn't lay day between runs is a **pause day**.
+_Avoid_: Clutch, sequence, streak
+
+**Egg outlook**:
+When a tagged hen's next egg is expected and about how many eggs she'll lay in the next 7 days, worked out by a plain rule from her own records. Not machine learning.
+_Avoid_: Forecast, prediction, AI
+
+**Not enough data**:
+A tagged hen has fewer than 14 checked days in the last 28, so she has no egg outlook yet.
+_Avoid_: No data, insufficient history
+
+**Track record**:
+How often the egg outlook's "egg tomorrow?" turned out right on her past days, said as "Right 11 of last 14 days · 79%".
+_Avoid_: Accuracy, confidence
+
+**Stopped laying**:
+A tagged hen has 4 or more checked Didn't lay days in a row. It names no cause.
+_Avoid_: Out of lay, molting, sick
+
 ## Heat
 
 **House temperature / house humidity**:
