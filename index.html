@@ -153,7 +153,7 @@ const LAY={1:['Laid','l'],0:["Didn't lay",'f'],null:['Not checked','p']},layOf=(
 function saveLay(id,v){const t=store.get().lay||{};if(v==null)delete t[id];else t[id]={...t[id],[dk(0)]:v};store.set({lay:t})}
 // Egg outlook: a plain rule from one hen's own lay records (rec, as above) and today's date. Pure: reads no app state, ignores her status.
 // Window = the last 28 calendar days up to today; only Laid and Didn't lay days count, a Not checked day is never Didn't lay.
-function outlook(rec,today){
+function layRule(rec,today){
  const w=[...Array(28)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()-27+i);return{d,v:rec[ymd(d)]??null}}),// oldest → today
   c=w.filter(x=>x.v!=null),checked=c.length,laid=c.filter(x=>x.v).length;
  // Usual run = average completed laying run: Laid days in a row with a checked Didn't lay on both sides (a Not checked gap or the window edge doesn't close one).
@@ -164,7 +164,12 @@ function outlook(rec,today){
  // Didn't lay days in a row among her checked days (Not checked days skipped): when the pause began, and 4+ = Stopped laying.
  let k=checked;while(k>0&&c[k-1].v===0)k--;const off=checked-k,stopped=off>=4;
  const next=stopped?null:w[27].v==null?'today':runs.length&&run>=usual?'pause':'tomorrow';
- return{checked,laid,enough:checked>=14,run,pausedSince:off?c[k].d:null,next,eggs7:checked?Math.round(laid/checked*7):0,stopped}}
+ return{w,checked,laid,enough:checked>=14,run,pausedSince:off?c[k].d:null,next,eggs7:checked?Math.round(laid/checked*7):0,stopped}}
+// Track record: replay "egg tomorrow?" (next = tomorrow) at each past checked day in the window that had enough data then and whose next day
+// was checked, and compare with that day. Shown from 7 scored days.
+function outlook(rec,today){const{w,...o}=layRule(rec,today);let right=0,scored=0;
+ w.slice(0,27).forEach((x,i)=>{const nx=w[i+1].v;if(x.v==null||nx==null)return;const p=layRule(rec,x.d);if(p.enough){scored++;right+=(p.next=='tomorrow')==(nx===1)}});
+ return{...o,track:scored>=7?{right,scored,pct:Math.round(right/scored*100)}:null}}
 const seed=(from,str)=>Object.fromEntries([...str].map((c,i)=>[dk(from+i),c=='L'?1:c=='D'?0:null]).filter(e=>e[1]!=null));
 const THI=(t,h)=>(1.8*t+32)-(0.55-0.0055*h)*(1.8*t-26);
 const Z=x=>x<70?{n:'COMFORT',k:'ok',s:'Hens are comfortable',sFil:'Komportable ang mga manok',tip:'Keep routine going',tipFil:'Ituloy ang nakasanayan'}:x<76?{n:'ALERT',k:'low',s:'Getting warm for hens',sFil:'Umiinit na para sa manok',tip:'Refresh water, watch panting',tipFil:'Palitan ang tubig, bantayan ang hingal'}:x<=81?{n:'DANGER',k:'dan',s:'Too hot & humid for hens',sFil:'Sobrang init at alinsangan para sa manok',tip:'Check waterers, run fans, shift feeding',tipFil:'Silipin ang tubig, buksan ang bentilador, ilipat ang oras ng pakain'}:{n:'EXTREME',k:'em',s:'Dangerous heat for hens',sFil:'Mapanganib na init para sa manok',tip:'Cool the house now, add water',tipFil:'Palamigin agad ang kulungan, dagdagan ang tubig'};
@@ -324,6 +329,7 @@ function eggOut(o){const row=(l,v)=>`<div class="sb sm" style="margin-top:8px"><
  <div class="mid">About ${o.eggs7} eggs</div><div class="mu">in the next 7 days</div>
  ${o.next?`<div class="sb sm" style="margin-top:10px"><span class="mu">Next egg</span>${pill(NX[o.next],'low')}</div>`:''}
  ${row('Laying days',`${o.laid} of ${o.checked} checked days`)}${row('Laying run',o.run?`Laying ${o.run} day${o.run>1?'s':''} in a row`:'Paused since '+md(o.pausedSince))}
+ ${o.track?row('Track record',`Right ${o.track.right} of last ${o.track.scored} days · ${o.track.pct}%`):''}
  <div class="mu" style="margin-top:12px">Based on her last ${o.checked} checked days</div>`
  :`<div class="sm" style="font-weight:700">Not enough data yet · ${o.checked} of 14 days logged</div><div class="bar"><i style="width:${Math.min(o.checked/14,1)*100}%;background:var(--g)"></i></div><div class="mu">Her egg outlook starts once 14 of the last 28 days are checked.</div>`}`}
 function eggCard(h){const t=layOf(h.id),dot=v=>`<span class="dot ${LAY[v][1]}" style="width:8px;height:8px;margin:0;box-sizing:border-box;flex:none"></span>`;

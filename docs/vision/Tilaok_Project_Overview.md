@@ -221,7 +221,7 @@ Features were prioritized by the problem they address, importance to the value p
 | Hosting | GitHub Pages (free) | Vercel and the Supabase Free plan; Supabase Pro at USD 25 a month when needed |
 | Cost during MVP | **₱0** | **₱0** (free tiers) |
 
-**Why no AI or machine learning yet?** A new farm has no history to train a model on. Published forecasting models were trained on years of commercial farm records (Adejola et al., 2025). Machine learning is on the roadmap (E1) once farms build up data.
+**Why no AI or machine learning yet?** A new farm has no history to train a model on. Published forecasting models were trained on years of commercial farm records (Adejola et al., 2025). Machine learning is on the roadmap (E1) once farms build up data. The prototype's **Egg outlook** for tagged hens is not machine learning: it is a plain rule from each hen's own Laid / Didn't lay records, it says "Not enough data" until she has 14 checked days in the last 28, and it shows a track record of how often it was right.
 
 **Why no sensors yet?** Live weather for the farm's town fills in the house temperature and humidity automatically, and caretakers change them to a thermometer reading when they have one. Town weather can differ from conditions inside the poultry house, so pilot farms will compare both. Sensors (E3) become worth their cost once pilot farms show they act on the alerts.
 
