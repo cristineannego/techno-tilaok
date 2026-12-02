@@ -30,7 +30,7 @@ Before changing behaviour (not just looks), check `docs/vision/`:
 - Bottom sheets: set `S.modal = ov(html)` and then call `render()`. Close one with `S.modal = null`.
 - The domain logic is shared with v1 and must keep working. It includes `THI()` (temperature-humidity index), `Z()` (heat zones COMFORT/ALERT/DANGER/EXTREME), `items()` (days of feed left and order-by dates), `alerts()`, and `loadW()` (live weather from Open-Meteo for Nagcarlan, Laguna, falling back to offline mode).
 - **Language:** every string on Home, Daily log, Alerts, the nav, the drawer and their sheets and toasts goes through `L(english, filipino)`. `setLang()` switches (login screen and drawer) and saves the choice. Chickens, Stocks, Farm Setup and Login stay English for now. Keep "THI" and the heat-zone names (Comfort, Alert, Danger, Extreme) in English in both languages.
-- **Saved on the phone:** `store` wraps `localStorage` (key `tilaok.v4`): today's daily log and its effects, the draft, the waiting-to-send list, the No signal demo switch and the language. `restore()` reads it at start; **Reset demo data** (`resetDemo()`) clears everything except the language.
+- **Saved on the phone:** `store` wraps `localStorage` (key `tilaok.v4`): today's daily log and its effects, the draft, the waiting-to-send list, the No signal demo switch, the language and the lay records tapped on Chickens (`S.lay`, per hen by leg-band ID and date). `restore()` reads it at start; **Reset demo data** (`resetDemo()`) clears everything except the language and restores the seeded lay histories.
 - Icons are inline SVG in the `IC` map. Category and illustration icons are emoji.
 
 ## Rules
