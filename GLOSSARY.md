@@ -100,7 +100,7 @@ _Avoid_: Heat level, heat status
 ## Feed
 
 **Stock item**:
-A feed or supply the farm tracks on Stocks, in kg: what's on hand, how much is used a day, and its own lead time. Layer Mash is always one; the Owner can add others.
+A feed or supply the farm tracks on Stocks, in kg: what's on hand, how much is used a day, and its own lead time. Layer Mash is always one; the Owner can add others. Layer Mash's daily use is its average over the last 7 days of use; every other item's is the Owner's fixed estimate, and Stocks labels it "about N kg/day (your estimate)".
 _Avoid_: Product, inventory item, SKU, supply (on its own)
 
 **Lead time**:

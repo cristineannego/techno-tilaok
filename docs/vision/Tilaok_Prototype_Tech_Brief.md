@@ -345,7 +345,7 @@ Screenshots: `14-stocks.png`, `15-record-delivery.png`
 
 - **Banner** (📦):
   - "2 items need reordering soon" (or "All stocks look good");
-  - "Based on your last 7 days of use".
+  - "Layer Mash from your last 7 days of use · others from your estimates" (v5, #29). Every card except Layer Mash shows its daily use as "about N kg/day (your estimate)".
 - **One card per supply, most urgent first.** Each card has:
   - name and status pill: **Order now** (red), **Low stock** (yellow) or **OK** (green);
   - kg used per day · delivery lead time;
@@ -565,7 +565,7 @@ Week 4 marks all eight Must-Have features as "Built". This table shows what "bui
 - **Hens chip on Home:** make it update when Live hens changes in Farm Setup.
 - **Hidden extra hen:** the code starts from 3,001 hens; with 0 mortality the app shows 3,001.
 - ~~**Chart note:** show "Egg output dropped … after 4 straight days of high heat" only when there really is a drop.~~ Done in v4 (#7): the note is gone; the Eggs tab caption shows only when there is a drop and names no cause.
-- **Typo:** "1 item need reordering" should read "1 item needs".
+- ~~**Typo:** "1 item need reordering" should read "1 item needs".~~ Done in v5 (#29).
 - **Favicon:** add one (the only console error is a missing favicon).
 - **CLAUDE.md:** it still mentions the deleted v1 file.
 
