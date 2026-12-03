@@ -545,14 +545,12 @@ Week 4 marks all eight Must-Have features as "Built". This table shows what "bui
 
 > Hi Cristine! The prototype looks great and all the formulas check out. A few small fixes would stop a panelist from catching something live. Each one should take about 5 to 15 minutes.
 
-**Must-fix (3 left: items 1, 3 and 4):**
+**Must-fix (1 left: item 1):**
 1. **Dates are frozen at Nov 8, 2026.**
    - **Problem:** with internet on, the live forecast for Dec 2–5 shows up labelled "Nov 9–12".
    - **Fix:** use the real date (`new Date()`) for "today", or at least label the forecast with the real dates from Open-Meteo.
 2. ~~**Rename "Extreme" to "Emergency".**~~ **Dropped (Dec 1):** the updated Week 4 adopts "Extreme" as the app's label and notes that the research calls it Emergency. Keep the prototype as it is; make sure the **pitch deck** says "Extreme" too.
-3. **Validate the log form.**
-   - **Problem:** typing letters in Eggs collected shows "NaN%" and "NaN eggs" on Home, and a negative Mortality increases the hen count.
-   - **Fix:** use number fields with `min="0"` and reject anything that isn't a number.
+3. ~~**Validate the log form.**~~ **Done in v5 (#16).** Save log now checks every field and refuses letters, blanks, negatives, decimal eggs or mortality, mortality above the live hens and humidity above 100. A toast (English or Filipino) names the first wrong field, and nothing is saved.
 4. ~~**Change the "Saved on phone" / "Offline · saved on phone" label.**~~ **Done in v4 (#3).** Saving the daily log now keeps it on the phone, so "Saved on this phone" is true. When live weather fails, the chip says "Sample weather".
    - **Problem (v3):** nothing was actually saved, so a panelist who reloaded the page would catch it.
 5. ~~**The Alert zone (THI 70 to < 76) creates no alert.**~~ **Not a bug any more (Dec 1).** Week 4's risk table says to show the level on Home and **alert only on rising risk or Extreme**, so no alert in the Alert zone is the intended behaviour.
