@@ -99,8 +99,12 @@ _Avoid_: Heat level, heat status
 
 ## Feed
 
+**Stock item**:
+A feed or supply the farm tracks on Stocks, in kg: what's on hand, how much is used a day, and its own lead time. Layer Mash is always one; the Owner can add others.
+_Avoid_: Product, inventory item, SKU, supply (on its own)
+
 **Lead time**:
-The number of days between ordering feed and it arriving at the farm.
+The number of days between ordering a stock item and it arriving at the farm. Each stock item has its own; Farm Setup's lead time is Layer Mash's and the default for new items.
 _Avoid_: Delivery time
 
 **Order-by date**:
