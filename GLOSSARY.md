@@ -107,10 +107,20 @@ _Avoid_: Delivery time
 The last day feed can be ordered so it arrives before stock runs out (Nov 11 in the worked example). Always shown as a date, never as "in N days".
 _Avoid_: Reorder in N days, reorder date
 
+## Plans
+
+**Plan**:
+A monthly or annual subscription for one farm, priced by farm size: Starter, Standard or Commercial. Every plan includes all 8 features; plans differ in farm size, houses, users and support.
+_Avoid_: Tier, package, "your plan"
+
+**Free pilot**:
+The first 30 days of any plan, free, with all 8 features and assisted setup. It is not a plan of its own and never limits features.
+_Avoid_: Free plan, free tier, trial
+
 ## People
 
 **Owner**:
-The person who runs the farm and decides on purchases. Sees Farm Setup and is told about missing logs.
+The person who runs the farm and decides on purchases. Sees Farm Setup and plans and pricing, and is told about missing logs.
 
 **Caretaker**:
 The person who does the daily work in the poultry house and saves the daily log.
