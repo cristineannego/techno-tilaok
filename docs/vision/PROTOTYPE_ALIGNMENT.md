@@ -81,6 +81,10 @@ v3 added features after Week 4 and the Tech Brief were written. Tell the team so
 
 ---
 
+## F. Package purchase demo
+
+The sample farm in `index.html` starts without a **Package**. Before purchase, the dashboard remains visible as a gray, disabled preview; the Owner can open Package status and choose Starter, Standard or Commercial. Checkout is a local simulation: a full payment or card installment down payment activates the Package, and the state survives reloads. **Reset demo data** clears the Package status and restores the unpaid sample. No real account, backend, payment gateway or charge is involved. This update supersedes E7's earlier description of plans as a read-only sheet with no purchase flow; the Annual Care Plan remains separate from the one-time Package.
+
 ## Where to look
 
 | Need | File |
