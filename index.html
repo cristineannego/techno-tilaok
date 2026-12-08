@@ -101,6 +101,11 @@ label{font-size:14px;font-weight:700;display:block;margin:14px 0 6px}
 .sheet{background:#fff;border-radius:24px 24px 0 0;padding:10px 16px 28px;width:100%;max-height:90%;overflow-y:auto}
 .sheet:before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:#D5D6D9;margin:0 auto 16px}
 .sheet h3{font-size:22px;font-weight:800;text-align:center;margin-bottom:6px}
+.pay-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pay-choice{width:100%;margin:0;text-align:left;color:var(--ink);font-size:14px}
+.pay-choice.selected{border-color:var(--g);background:var(--gt)}
+.pay-choice small{display:block;color:var(--mu);font-size:12px;font-weight:500;margin-top:4px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
 .dr{position:absolute;top:0;bottom:0;left:0;width:80%;background:#fff;z-index:30;display:flex;flex-direction:column;box-shadow:4px 0 24px rgba(0,0,0,.15)}
 .dr .top{background:var(--cr);padding:56px 20px 18px}
 .dr button.it{min-height:52px;text-align:left;border:0;background:none;font-size:16px;font-weight:600;padding:0 20px;display:flex;align-items:center;gap:14px}.dr button.it:active{background:var(--ch)}
@@ -224,7 +229,7 @@ function render(){document.documentElement.lang=S.lang=='fil'?'fil':'en';if(S.sc
  A.innerHTML=`${head}<main id="m" style="${isH?'padding-bottom:90px':''}">${({home,log,hens,stock,alerts:alr,setup})[S.scr]()}</main>
  ${isH?fab():''}
  <nav>${[['home',IC.home,L('Home','Home')],['log',IC.pen,'Log'],['hens',IC.hen,L('Chickens','Manok')],['stock',IC.box,L('Stocks','Stock')],['alerts',IC.bell,L('Alerts','Babala')]].map(([k,i,l])=>`<button class="${S.scr==k?'on':''}" onclick="go('${k}')">${i}${l}${k=='alerts'&&n?`<span class="bd">${n}</span>`:''}</button>`).join('')}</nav>
- ${S.menu?`<div class="ov" style="z-index:25" onclick="S.menu=0;render()"></div><div class="dr"><div class="top">${logo(40)}<b style="font-size:20px;letter-spacing:1px;display:block;text-align:center;margin-top:6px">TILAOK</b><div class="mu" style="text-align:center;margin-top:2px">${S.farm} · ${S.role=='Owner'?L('Owner','May-ari'):L('Caretaker','Tagapag-alaga')}</div></div><div style="padding:8px 0;flex:1;display:flex;flex-direction:column">${[['home','🏠','Home'],['hens','<img class="cat-hen-img" src="assets/img/hen-1.jpg" alt="Hen">',L('Chickens','Manok')],['stock','🌾',L('Stocks','Stock')],['log','📝',L('Daily Log','Araw-araw na log')],['alerts','🔔',L('Alerts','Babala')],...(S.role=='Owner'?[['setup','🏡',L('Farm Setup','Ayos ng farm')]]:[])].map(([k,e,l])=>`<button class="it" onclick="go('${k}')"><span style="font-size:22px">${e}</span>${l}</button>`).join('')}${S.role=='Owner'?`<button class="it" onclick="S.menu=0;plans(0)"><span style="font-size:22px">🏷️</span>${L('Plans &amp; pricing','Mga plano at presyo')}</button>`:''}<div style="padding:12px 20px 4px"><div class="lb" style="margin-bottom:8px">${L('Language','Wika')}</div>${langSw()}</div><div style="padding:12px 20px 0"><div class="lb" style="margin-bottom:4px">${L('Demo controls','Pang-demo')}</div>${[['noSig',L('No signal','Walang signal')],['pm4',L("It's 4 PM, no log yet",'4 PM na, wala pang log')]].map(([k,l])=>`<div class="sb" style="min-height:40px"><span class="sm" style="font-weight:600">${l}</span><button class="sw ${S[k=='noSig'?'sigOff':k]?'on':''}" onclick="${k=='pm4'?'toggle4pm()':'toggleSig()'}"></button></div>`).join('')}<button class="lnk" style="padding:6px 0" onclick="resetDemo()">${L('Reset demo data','I-reset ang demo data')}</button></div><button class="it" style="margin-top:auto;color:var(--rd)" onclick="go('login')">${L('Sign out','Mag-sign out')}</button></div></div>`:''}
+ ${S.menu?`<div class="ov" style="z-index:25" onclick="S.menu=0;render()"></div><div class="dr"><div class="top">${logo(40)}<b style="font-size:20px;letter-spacing:1px;display:block;text-align:center;margin-top:6px">TILAOK</b><div class="mu" style="text-align:center;margin-top:2px">${S.farm} · ${S.role=='Owner'?L('Owner','May-ari'):L('Caretaker','Tagapag-alaga')}</div></div><div style="padding:8px 0;flex:1;display:flex;flex-direction:column">${[['home','🏠','Home'],['hens','<img class="cat-hen-img" src="assets/img/hen-1.jpg" alt="Hen">',L('Chickens','Manok')],['stock','🌾',L('Stocks','Stock')],['log','📝',L('Daily Log','Araw-araw na log')],['alerts','🔔',L('Alerts','Babala')],...(S.role=='Owner'?[['setup','🏡',L('Farm Setup','Ayos ng farm')]]:[])].map(([k,e,l])=>`<button class="it" onclick="go('${k}')"><span style="font-size:22px">${e}</span>${l}</button>`).join('')}${S.role=='Owner'?`<button class="it" onclick="S.menu=0;plans(0)"><span style="font-size:22px">🏷️</span>${L('Plans &amp; pricing','Mga plano at presyo')}</button><button class="it" onclick="S.menu=0;checkout('Starter')"><span style="font-size:22px">💳</span>${L('Starter checkout demo','Demo checkout ng Starter')}</button>`:''}<div style="padding:12px 20px 4px"><div class="lb" style="margin-bottom:8px">${L('Language','Wika')}</div>${langSw()}</div><div style="padding:12px 20px 0"><div class="lb" style="margin-bottom:4px">${L('Demo controls','Pang-demo')}</div>${[['noSig',L('No signal','Walang signal')],['pm4',L("It's 4 PM, no log yet",'4 PM na, wala pang log')]].map(([k,l])=>`<div class="sb" style="min-height:40px"><span class="sm" style="font-weight:600">${l}</span><button class="sw ${S[k=='noSig'?'sigOff':k]?'on':''}" onclick="${k=='pm4'?'toggle4pm()':'toggleSig()'}"></button></div>`).join('')}<button class="lnk" style="padding:6px 0" onclick="resetDemo()">${L('Reset demo data','I-reset ang demo data')}</button></div><button class="it" style="margin-top:auto;color:var(--rd)" onclick="go('login')">${L('Sign out','Mag-sign out')}</button></div></div>`:''}
  ${S.modal||''}`;
  if(S.after){S.after();S.after=null}}
 function fab(){const d=S.days[29],goal=Math.round(S.liveBefore*.92),p=Math.min(100,d.eggs/goal*100);
@@ -377,6 +382,60 @@ function plans(annual){S.annual=annual?1:0;const live=S.liveBefore-1,fit=fitPlan
   ${p.inc.map(([e,f,w])=>`<div class="sm" style="display:flex;gap:8px;margin-top:6px"><span style="color:var(--g);flex:none;display:flex">${IC.check}</span><span>${L(e,f)}${w?' '+soon:''}</span></div>`).join('')}${p.pilot?`<p class="mu" style="margin-top:12px">${L(...p.end)}</p>`:''}</div>`).join('')}
  <div style="margin:4px 0 18px">${foot.map(([e,f,m])=>`<div class="mu" style="display:flex;gap:8px;margin-top:6px"><span style="flex:none">•</span><span>${L(e,f)}${m?' '+fits:''}</span></div>`).join('')}</div>
  ${cancel.replace('Not now',L('Close','Isara')).replace('margin-top:10px','margin-top:0')}`);render();const s=$('.sheet');if(s)s.scrollTop=y}
+const PURCHASE_PACKAGES={
+ Starter:{price:20000,down:4000,monthly:1600,range:['1,000–5,000 hens','1,000–5,000 inahing manok']},
+ Standard:{price:25000,down:5000,monthly:2000,range:['5,001–20,000 hens','5,001–20,000 inahing manok']},
+ Commercial:{price:45000,down:9000,monthly:3600,range:['20,001–50,000 hens','20,001–50,000 inahing manok']}
+};
+const CHECKOUT_METHODS=[
+ {id:'qrph',name:'QR Ph',fee:'1.5%',rate:.015},
+ {id:'maya',name:'Maya',fee:'~2.0%',rate:.02},
+ {id:'gcash',name:'GCash',fee:'2.5%',rate:.025},
+ {id:'card',name:'Debit / Credit Card',fee:'3.5% + ₱15',rate:.035,fixed:15}
+];
+const pesos=v=>'₱'+Math.round(v).toLocaleString('en-PH');
+function checkout(pkgName){
+ if(S.role!='Owner')return toast(L('Checkout is available to the Owner only','Checkout lang para sa May-ari'));
+ if(!PURCHASE_PACKAGES[pkgName])return toast(L('Selected Package not found','Hindi makita ang napiling Package'));
+ S.checkout={pkg:pkgName,method:null,option:null,notice:0};
+ renderCheckout();
+}
+function checkoutOption(option){
+ if(!S.checkout||!['full','installment'].includes(option))return;
+ if(option=='installment'&&S.checkout.method&&S.checkout.method!='card')return;
+ S.checkout.option=option;S.checkout.notice=0;renderCheckout();
+}
+function checkoutMethod(method){
+ if(!S.checkout||!CHECKOUT_METHODS.some(m=>m.id==method))return;
+ S.checkout.method=method;
+ if(method!='card'&&S.checkout.option=='installment')S.checkout.option='full';
+ S.checkout.notice=0;renderCheckout();
+}
+function continueCheckout(){
+ if(!S.checkout?.option||!S.checkout.method)return;
+ S.checkout.notice=1;renderCheckout();
+}
+function closeCheckout(){S.checkout=null;S.modal=null;render()}
+function renderCheckout(){
+ const c=S.checkout,p=PURCHASE_PACKAGES[c.pkg],method=CHECKOUT_METHODS.find(m=>m.id==c.method);
+ const due=c.option=='full'?p.price:c.option=='installment'?p.down:null;
+ const fee=method&&due!=null?pesos(due*method.rate+(method.fixed||0)):null;
+ const optionButton=(id,title,detail,extra='')=>`<button type="button" class="card pay-choice ${c.option==id?'selected':''}" aria-pressed="${c.option==id}" onclick="checkoutOption('${id}')"><b>${title}</b><small>${detail}</small>${extra}</button>`;
+ const methodButton=m=>`<button type="button" class="card pay-choice ${c.method==m.id?'selected':''}" aria-pressed="${c.method==m.id}" onclick="checkoutMethod('${m.id}')"><b>${m.name}</b><small>${L(`${m.fee} estimated gateway fee`,`${m.fee} tantiyang bayad sa gateway`)}</small></button>`;
+ S.modal=ov(`<h3>${L('Checkout A','Checkout A')}</h3><p class="mu" style="text-align:center;margin-bottom:14px">${L('Review the farm and selected Package before choosing how to pay.','Suriin ang farm at napiling Package bago pumili ng paraan ng pagbabayad.')}</p>
+ <div class="card"><div class="lb">${L('Farm','Farm')}</div><b style="display:block;margin-top:3px">${esc(S.farm)}</b><div class="mu" style="margin-top:2px">${(S.liveBefore-1).toLocaleString()} ${L('live hens','buhay na inahin')}</div><div class="dv"></div><div class="lb">${L('Selected Package','Napiling Package')}</div><b style="display:block;margin-top:3px">${c.pkg} Package</b><div class="mu">${L(...p.range)} · ${L('One-time farm license','Lisensya ng farm na isang beses bayaran')}</div><div class="sm" style="margin-top:8px">₱${p.price.toLocaleString()} ${L('total · first year of service included','kabuuan · kasama ang unang taon ng serbisyo')}</div></div>
+ <div class="lb" style="margin:14px 0 8px">${L('Payment option','Paraan ng pagbabayad')}</div><div class="pay-grid" role="group" aria-label="${L('Payment option','Paraan ng pagbabayad')}">
+ ${optionButton('full',L('Pay in full','Bayaran nang buo'),`₱${p.price.toLocaleString()} ${L('once','isang beses')}`)}
+ ${!method||method.id=='card'?optionButton('installment',L('10-month installment','Hulugan sa loob ng 10 buwan'),`₱${p.down.toLocaleString()} ${L('down','paunang bayad')} + ₱${p.monthly.toLocaleString()} × 10 ${L('months','buwan')}`,`<small><span class="pill" style="background:var(--ch);color:var(--ink)">${L('Card only','Para sa card lang')}</span></small>`):''}
+ </div>
+ <div class="lb" style="margin:14px 0 8px">${L('Payment method','Paraan ng pagbabayad')}</div><div class="pay-grid" role="group" aria-label="${L('Payment method','Paraan ng pagbabayad')}">${CHECKOUT_METHODS.map(methodButton).join('')}</div>
+ <div class="card" style="margin:14px 0 10px;background:var(--cr)"><div class="sb"><b>${L('Due today','Babayaran ngayon')}</b><b style="font-size:20px">${due==null?'—':pesos(due)}</b></div><div class="mu" style="margin-top:4px">${due==null?L('Choose a payment option to see the amount due.','Pumili ng paraan ng pagbabayad para makita ang halaga.'):c.option=='full'?L('Full Package price','Buong presyo ng Package'):L('Installment down payment','Paunang hulog')}</div>
+ <div class="dv"></div><div class="sm">${fee?L(`Estimated ${method.name} gateway fee: ${fee}. Informational only; not added to Due today.`,`Tinatayang bayad sa gateway ng ${method.name}: ${fee}. Tantiya lang; hindi kasama sa babayaran ngayon.`):L('Choose a payment method to see its estimated gateway fee. Fees are not added to Due today.','Pumili ng paraan ng pagbabayad para makita ang tantiyang bayad sa gateway. Hindi ito idinadagdag sa babayaran ngayon.')}</div></div>
+ ${c.notice?`<p class="mu" role="status" aria-live="polite" style="margin:0 0 10px">${L('Payment is not connected in this demo. No payment was made.','Hindi konektado ang bayad sa demo na ito. Walang binayaran.')}</p>`:''}
+ <button class="btn full" ${due==null||!method?'disabled':''} onclick="continueCheckout()">${L('Continue','Magpatuloy')}</button>
+ <button class="btn alt full" style="margin-top:10px" onclick="closeCheckout()">${L('Not now','Huwag muna')}</button>`);
+ render();
+}
 const hsel=id=>{const i=S.hl.findIndex(x=>x.id==id);if(i<0)return toast('ID not found');stopScanner();S.hs=i;S.modal=null;S.sq='';render();toast('Found '+id)};
 let scanStream=null,scanFrame=0,scanActive=false,scanGeneration=0,scanLastFrame=0;
 function stopScanner(){scanGeneration++;scanActive=false;scanLastFrame=0;if(scanFrame)cancelAnimationFrame(scanFrame);scanFrame=0;if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}const v=$('#scan-video');if(v)v.srcObject=null}
