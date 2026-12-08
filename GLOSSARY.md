@@ -111,15 +111,23 @@ _Avoid_: Delivery time
 The last day feed can be ordered so it arrives before stock runs out (Nov 11 in the worked example). Always shown as a date, never as "in N days".
 _Avoid_: Reorder in N days, reorder date
 
-## Plans
+## Packages & care
 
-**Plan**:
-A monthly or annual subscription for one farm, priced by farm size: Starter, Standard or Commercial. Every plan includes all 8 features; plans differ in farm size, houses, users and support.
-_Avoid_: Tier, package, "your plan"
+**Package**:
+A one-time farm license in the Starter, Standard or Commercial tier, with limits for hens, houses and users. It includes setup, QR leg bands and the first year of service.
+_Avoid_: Subscription, "your plan"
 
-**Free pilot**:
-The first 30 days of any plan, free, with all 8 features and assisted setup. It is not a plan of its own and never limits features.
-_Avoid_: Free plan, free tier, trial
+**Installment payment**:
+A way to pay for a **Package** with a down payment followed by 10 monthly payments. Making the down payment unlocks the package.
+_Avoid_: Monthly subscription
+
+**Annual Care Plan**:
+The yearly renewal from year 2 onward for cloud hosting, live weather and SMS alerts; the first year is included with a **Package**.
+_Avoid_: Subscription
+
+**Hard paywall**:
+An access gate that keeps an unpaid farm from using Tilaok's farm features until the Owner pays for the **Package** in full or makes its down payment through an **Installment payment**.
+_Avoid_: Free tier, free trial
 
 ## People
 

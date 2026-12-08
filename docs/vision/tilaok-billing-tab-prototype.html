@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tilaok · Billing and checkout prototype (not production)</title>
+<!-- Three visual variants each for Billing and Checkout; use screen, context, and variant URL parameters. -->
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--cr:#FAF1E5;--g:#2F8A2B;--gd:#1F6E1C;--gt:#E8F3E4;--ink:#343538;--mu:#72767E;--ln:#E3E4E6;--ch:#F1F1F2;--hl:#FFE34D;--or:#F07C13;--rd:#D6262E;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;font-family:'Figtree',system-ui,sans-serif}
+body{min-height:100vh;background:#ECE8E1;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.app{width:390px;height:844px;max-height:100vh;background:var(--bg);border-radius:44px;position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 10px #111,0 30px 60px rgba(0,0,0,.25)}
+.sbar{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0;font-weight:700;font-size:15px}
+.hd{flex:none;padding:6px 16px 12px}
+.hrow{display:flex;align-items:center;gap:10px;min-height:44px}
+.ib{width:40px;height:40px;border:0;border-radius:50%;background:var(--ch);display:grid;place-items:center;font-size:20px}
+.ttl{font-size:22px;font-weight:800;letter-spacing:-.3px}
+main{flex:1;overflow-y:auto;padding:8px 16px 112px;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.farm{display:flex;align-items:center;gap:10px;margin:2px 0 16px;color:var(--mu);font-size:13px}
+.farm .icon{width:36px;height:36px;border-radius:12px;background:var(--cr);display:grid;place-items:center;font-size:20px}
+.farm b{display:block;color:var(--ink);font-size:15px}
+.eyebrow,.lb{font-size:12px;font-weight:700;color:var(--mu);letter-spacing:.3px}
+.eyebrow{margin:8px 0}
+.card{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:16px;margin-bottom:12px}
+.cream{background:var(--cr);border:0;border-radius:18px;padding:18px;margin-bottom:14px}
+.sb{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mu{font-size:13px;color:var(--mu);line-height:1.4}
+.sm{font-size:14px;line-height:1.4}
+.small{font-size:12px}
+.big{font-size:32px;font-weight:800;letter-spacing:-.5px;line-height:1.05}
+.mid{font-size:20px;font-weight:800}
+.title{font-size:18px;font-weight:800}
+.pill{display:inline-flex;align-items:center;padding:4px 9px;border-radius:7px;background:var(--gt);color:var(--gd);font-size:12px;font-weight:700;white-space:nowrap}
+.pill.yellow{background:#FFF4B8;color:#654F00}
+.hl{background:var(--hl);padding:0 4px;border-radius:4px}
+.dv{height:1px;background:var(--ln);margin:14px 0}
+.btn{min-height:50px;border:0;border-radius:25px;padding:0 18px;background:var(--g);color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;width:100%;margin-top:14px}
+.btn.alt{background:var(--ch);color:var(--ink)}
+.btn:disabled{background:#B8BEC4;cursor:not-allowed}
+.link{border:0;background:none;color:var(--gd);font-size:14px;font-weight:700;padding:8px 0}
+.limits{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.limit{background:#F8F8F8;border-radius:12px;padding:10px 8px;text-align:center}
+.limit b{display:block;font-size:16px}
+.limit span{display:block;color:var(--mu);font-size:11px;margin-top:3px}
+.service-icon{width:40px;height:40px;flex:none;border-radius:13px;background:var(--gt);display:grid;place-items:center;font-size:20px}
+.timeline{position:relative;padding-left:28px;margin:16px 0 0}
+.timeline:before{content:"";position:absolute;left:8px;top:8px;bottom:10px;width:2px;background:var(--ln)}
+.step{position:relative;padding:0 0 20px}
+.step:before{content:"";position:absolute;left:-25px;top:3px;width:12px;height:12px;background:var(--g);border:2px solid #fff;box-shadow:0 0 0 1px var(--g);border-radius:50%}
+.step.future:before{background:#fff;box-shadow:0 0 0 1px #A5A8AD}
+.date{font-size:12px;font-weight:700;color:var(--mu);margin-bottom:3px}
+.amount{font-weight:800;font-size:17px;white-space:nowrap}
+.note{border-radius:12px;background:#F7F7F7;padding:12px;font-size:13px;color:var(--mu);line-height:1.45}
+.receipt-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}
+.receipt-row strong{font-size:15px;text-align:right;white-space:nowrap}
+.receipt-row:last-child{border-bottom:0}
+.context-switch{display:flex;gap:4px;background:var(--ch);padding:4px;border-radius:22px;margin-bottom:14px}
+.context-switch button{flex:1;min-height:36px;border:0;border-radius:18px;background:transparent;color:var(--mu);font-weight:600}
+.context-switch button.on{background:#fff;color:var(--gd);font-weight:800}
+.checkout-title{font-size:20px;font-weight:800;margin:18px 0 10px}
+.mode-options{display:grid;gap:8px}
+.mode-options.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mode-options.single{grid-template-columns:1fr}
+.pay-option{width:100%;min-width:0;text-align:left;border:1px solid var(--ln);border-radius:14px;background:#fff;padding:12px;display:flex;flex-direction:column;gap:5px}
+.pay-option.on{border:2px solid var(--g);background:#F8FBF7;padding:11px}
+.pay-option .option-title{font-weight:800;font-size:14px}
+.pay-option .option-price{font-weight:800;font-size:18px;line-height:1.15}
+.pay-option .option-detail{font-size:12px;color:var(--mu);line-height:1.35}
+.method-list{display:grid;gap:8px}
+.method-row{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff;text-align:left;padding:10px 12px}
+.method-row.on{border:2px solid var(--g);background:#F8FBF7;padding:9px 11px}
+.method-dot{width:18px;height:18px;border:1.5px solid #A5A8AD;border-radius:50%;flex:none;display:grid;place-items:center}
+.method-row.on .method-dot{border-color:var(--g)}
+.method-row.on .method-dot:after{content:"";width:9px;height:9px;background:var(--g);border-radius:50%}
+.method-copy{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:1;min-width:0}
+.method-copy b{font-size:14px}
+.method-copy small{font-size:12px;color:var(--mu);text-align:right}
+.due-panel{background:var(--cr);border-radius:16px;padding:14px;margin-top:12px}
+.due-panel strong{font-size:20px}
+.checkout-stepper{display:flex;align-items:center;gap:6px;margin:12px 0 16px}
+.checkout-stepper span{flex:1;text-align:center;padding:8px 4px;border-radius:16px;background:var(--ch);color:var(--mu);font-size:11px;font-weight:700}
+.checkout-stepper span.on{background:var(--ink);color:#fff}
+.full-difference{border:1px solid var(--ln);border-radius:14px;padding:14px}
+.full-difference .amount{font-size:21px}
+nav{height:62px;flex:none;border-top:1px solid var(--ln);display:flex;background:#fff;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--mu);font-size:10px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav svg{width:20px;height:20px}
+.switcher-dock{height:48px;flex:none;display:flex;align-items:center;justify-content:center}
+.switcher{height:40px;display:flex;align-items:center;gap:10px;padding:0 8px;border-radius:22px;background:#202124;color:#fff;box-shadow:0 3px 12px rgba(0,0,0,.25);white-space:nowrap}
+.switcher button{width:28px;height:28px;border:0;border-radius:50%;background:#3C4043;color:#fff;font-size:20px;line-height:1}
+.switcher strong{font-size:12px}
+.switcher small{font-size:11px;color:#D0D1D2}
+.toast{display:none;position:absolute;z-index:6;left:50%;bottom:118px;transform:translateX(-50%);max-width:calc(100% - 32px);border-radius:18px;background:#202124;color:#fff;padding:10px 14px;font-size:13px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.2)}
+.toast.on{display:block}
+@media(max-width:430px){body{background:#fff}.app{width:100%;height:100vh;border-radius:0;box-shadow:none}.sbar{padding-top:env(safe-area-inset-top,6px)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="sbar"><span>9:41</span><span style="display:flex;gap:6px;align-items:center" aria-hidden="true"><svg width="18" height="11" viewBox="0 0 18 11" fill="currentColor"><rect y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" width="3" height="11" rx="1"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><rect x="23" y="4" width="1.5" height="4" rx=".75" fill="currentColor" opacity=".4"/></svg></span></div>
+  <header class="hd">
+    <div class="hrow"><button id="page-back" class="ib" aria-label="Switch preview screen" onclick="togglePreviewScreen()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h1 id="page-title" class="ttl">Checkout</h1></div>
+  </header>
+  <main id="content" aria-live="polite"></main>
+  <div class="switcher-dock">
+    <div class="switcher" role="group" aria-label="Prototype variant switcher">
+      <button aria-label="Previous variant" onclick="stepVariant(-1)">‹</button>
+      <strong id="variant-label"></strong>
+      <button aria-label="Next variant" onclick="stepVariant(1)">›</button>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <nav aria-label="Main navigation">
+    <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+    <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Log</button>
+    <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4c0-1 1-2 2-1 0-1 2-1 2 .5"/><path d="M6 10a4 4 0 0 1 8-3c2 0 5 2 6 5-1 5-5 8-9 8s-6-3-6-6l-2-1 3-1z"/><circle cx="9" cy="9" r=".6" fill="currentColor"/></svg>Chickens</button>
+    <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Stocks</button>
+    <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Alerts</button>
+  </nav>
+</div>
+<script>
+const billingVariants = [
+  {
+    key: 'A',
+    name: 'Package overview',
+    html: `
+      <div class="farm"><span class="icon">🏡</span><div><b>Mang Ramon</b>3,000 hens · Owner</div></div>
+      <div class="eyebrow">YOUR PACKAGE</div>
+      <section class="card">
+        <div class="sb"><span class="title">Starter</span><span class="pill">Unlocked</span></div>
+        <div class="big" style="margin-top:12px">₱20,000</div>
+        <div class="mu" style="margin-top:4px">One-time package · Paid in full · ₱0 balance</div>
+        <div class="limits">
+          <div class="limit"><b>5,000</b><span>max hens</span></div>
+          <div class="limit"><b>1</b><span>house</span></div>
+          <div class="limit"><b>2</b><span>users</span></div>
+        </div>
+        <div class="dv"></div>
+        <div class="lb">Includes setup visit · about 100 QR leg bands · first year of service</div>
+      </section>
+      <button class="btn" onclick="openCheckout('upgrade')">Explore package upgrades</button>
+      <section class="card">
+        <div class="sb"><div><div class="lb">SERVICE STATUS</div><div class="title" style="margin-top:4px">Year 1 active</div></div><span class="service-icon">✓</span></div>
+        <div class="mu" style="margin-top:7px">Included with your package · Renewal in Mar 2028</div>
+        <div class="dv"></div>
+        <div class="sb"><span class="sm">Starter Annual Care Plan</span><b>₱2,500 / yr</b></div>
+        <div class="mu" style="margin-top:4px">From year 2 · hosting, live weather and SMS alerts</div>
+      </section>
+      `
+  },
+  {
+    key: 'B',
+    name: 'Service timeline',
+    html: `
+      <div class="farm"><span class="icon">🏡</span><div><b>Mang Ramon</b>3,000 hens · Owner</div></div>
+      <section class="cream">
+        <div class="lb">YOUR SERVICE</div>
+        <h2 class="title" style="font-size:21px;margin-top:6px">Year 1 active <span class="pill">Included</span></h2>
+        <p class="mu" style="margin-top:7px">Your Starter package includes service through the first year.</p>
+        <div class="timeline">
+          <div class="step"><div class="date">MAR 2027 — FEB 2028</div><b>Included service</b><div class="mu">Hosting · live weather · SMS alerts</div></div>
+          <div class="step future"><div class="date">FROM MAR 2028</div><b>Annual Care Plan renewal</b><div class="mu">Starter · ₱2,500 / year</div></div>
+        </div>
+      </section>
+      <section class="card">
+        <div class="lb">PACKAGE PAID</div>
+        <div class="sb" style="margin-top:7px"><div><div class="title">Starter</div><div class="mu">One-time · paid in full · ₱0 balance</div></div><div class="amount">₱20,000</div></div>
+        <div class="dv"></div>
+        <div class="sb sm"><span>Hens</span><b>Up to 5,000</b></div>
+        <div class="sb sm" style="margin-top:8px"><span>Houses · users</span><b>1 · 2</b></div>
+      </section>
+      <section class="note"><b>What the Annual Care Plan covers</b><br>Cloud hosting, live weather data and SMS alerts.</section>
+      <button class="btn" onclick="openCheckout('upgrade')">Explore package upgrades</button>
+      `
+  },
+  {
+    key: 'C',
+    name: 'Payment summary',
+    html: `
+      <div class="farm"><span class="icon">🏡</span><div><b>Mang Ramon</b>3,000 hens · Owner</div></div>
+      <section class="cream">
+        <div class="lb">ACCOUNT STATUS</div>
+        <div class="sb" style="margin-top:5px"><h2 class="title" style="font-size:21px">Service active</h2><span class="pill">Included</span></div>
+        <div class="mu" style="margin-top:5px">Starter package · Year 1 service</div>
+      </section>
+      <div class="eyebrow">PAYMENT &amp; SERVICE SUMMARY</div>
+      <section class="card">
+        <div class="receipt-row"><div><b>Package payment</b><div class="mu">Starter · paid in full</div></div><strong>₱20,000</strong></div>
+        <div class="receipt-row"><div><b>Remaining balance</b><div class="mu">No installment balance</div></div><strong>₱0</strong></div>
+        <div class="receipt-row"><div><b>Year 1 service</b><div class="mu">Included · through Feb 2028</div></div><span class="pill">Active</span></div>
+        <div class="receipt-row"><div><b>Annual Care Plan</b><div class="mu">From Mar 2028 · hosting, weather and SMS</div></div><strong>₱2,500 / yr</strong></div>
+      </section>
+      <div class="limits">
+        <div class="limit"><b>5,000</b><span>max hens</span></div>
+        <div class="limit"><b>1</b><span>house</span></div>
+        <div class="limit"><b>2</b><span>users</span></div>
+      </div>
+      <button class="btn" onclick="openCheckout('upgrade')">Explore package upgrades</button>
+      `
+  }
+];
+const checkoutMethods = [
+  {id:'qrph', name:'QR Ph', fee:'1.5% gateway fee'},
+  {id:'maya', name:'Maya', fee:'~2.0% gateway fee'},
+  {id:'gcash', name:'GCash', fee:'2.5% gateway fee'},
+  {id:'card', name:'Debit / Credit Card', fee:'3.5% + ₱15 gateway fee'}
+];
+let params = new URLSearchParams(location.search);
+let screen = params.get('screen') === 'billing' ? 'billing' : 'checkout';
+let checkoutContext = params.get('context') === 'upgrade' ? 'upgrade' : 'purchase';
+let variant = params.get('variant') || 'A';
+let paymentMode = null;
+let paymentMethod = null;
+const checkoutVariants = [
+  {
+    key:'A',
+    name:'Package first',
+    html:() => `
+      ${checkoutContextSwitch()}
+      ${checkoutFarm()}
+      <section class="card">${checkoutOrderSummary()}</section>
+      <h2 class="checkout-title">Choose how to pay</h2>
+      ${paymentModeOptions('grid')}
+      <h2 class="checkout-title">Choose a payment method</h2>
+      ${paymentMethodOptions()}
+      ${duePanel()}
+      ${continueButton()}`
+  },
+  {
+    key:'B',
+    name:'Amount first',
+    html:() => `
+      ${checkoutContextSwitch()}
+      <section class="cream">
+        <div class="lb">${checkoutContext === 'purchase' ? 'UNLOCK YOUR FARM' : 'UPGRADE YOUR PACKAGE'}</div>
+        <h2 class="title" style="font-size:22px;margin-top:6px">${dueNow()}</h2>
+        <div class="mu" style="margin-top:5px">${dueCaption()}</div>
+      </section>
+      <div class="checkout-stepper"><span class="on">Package</span><span class="on">Payment</span><span>Access</span></div>
+      <section class="card">
+        <div class="lb">ORDER SUMMARY</div>
+        <div style="margin-top:10px">${checkoutOrderSummary()}</div>
+      </section>
+      <section class="card">
+        <div class="lb">PAYMENT OPTION</div>
+        <div style="margin-top:10px">${paymentModeOptions('list')}</div>
+      </section>
+      <section class="card">
+        <div class="lb">PAY WITH</div>
+        <div style="margin-top:10px">${paymentMethodOptions()}</div>
+      </section>
+      ${duePanel()}
+      ${continueButton()}`
+  },
+  {
+    key:'C',
+    name:'Payment summary',
+    html:() => `
+      ${checkoutContextSwitch()}
+      ${checkoutFarm()}
+      <div class="checkout-stepper"><span class="on">1 · Package</span><span class="on">2 · Payment</span><span>3 · Done</span></div>
+      <div class="eyebrow">CHECKOUT SUMMARY</div>
+      <section class="card">
+        ${checkoutReceiptRows()}
+      </section>
+      <h2 class="checkout-title">Payment option</h2>
+      ${paymentModeOptions('list')}
+      <h2 class="checkout-title">Payment method</h2>
+      ${paymentMethodOptions()}
+      ${duePanel()}
+      ${continueButton()}`
+  }
+];
+function checkoutContextSwitch(){
+  return `<div class="context-switch" role="tablist" aria-label="Checkout preview context">
+    <button role="tab" aria-selected="${checkoutContext === 'purchase'}" class="${checkoutContext === 'purchase' ? 'on' : ''}" onclick="setCheckoutContext('purchase')">New purchase</button>
+    <button role="tab" aria-selected="${checkoutContext === 'upgrade'}" class="${checkoutContext === 'upgrade' ? 'on' : ''}" onclick="setCheckoutContext('upgrade')">Upgrade</button>
+  </div>`;
+}
+function checkoutFarm(){
+  return checkoutContext === 'purchase'
+    ? `<div class="farm"><span class="icon">🏡</span><div><b>Mang Ramon</b>3,000 hens · Owner</div></div>`
+    : `<div class="farm"><span class="icon">🏡</span><div><b>Standard farm</b>20,000 hens · Owner</div></div>`;
+}
+function checkoutOrderSummary(){
+  return checkoutContext === 'purchase'
+    ? `<div class="sb"><div><div class="lb">SELECTED PACKAGE</div><div class="title" style="margin-top:5px">Starter</div><div class="mu">3,000 hens · 1 house · 2 users</div></div><strong class="amount">₱20,000</strong></div>
+       <div class="mu" style="margin-top:10px">Includes setup visit, about 100 QR leg bands and the first year of service.</div>`
+    : `<div class="lb">PACKAGE UPGRADE</div>
+       <div class="receipt-row"><div><b>Current · Standard</b><div class="mu">Paid at list price</div></div><strong>₱25,000</strong></div>
+       <div class="receipt-row"><div><b>New · Commercial</b><div class="mu">Up to 50,000 hens · 10 houses · 15 users</div></div><strong>₱45,000</strong></div>
+       <div class="sb" style="margin-top:12px"><b>Difference due in full</b><strong class="amount">₱20,000</strong></div>`;
+}
+function checkoutReceiptRows(){
+  return checkoutContext === 'purchase'
+    ? `<div class="receipt-row"><div><b>Farm</b><div class="mu">Mang Ramon · 3,000 hens</div></div><strong>Starter</strong></div>
+       <div class="receipt-row"><div><b>Package total</b><div class="mu">One-time package</div></div><strong>₱20,000</strong></div>
+       <div class="receipt-row"><div><b>Includes</b><div class="mu">Setup, about 100 QR leg bands, Year 1 service</div></div><span class="pill">Included</span></div>`
+    : `<div class="receipt-row"><div><b>Farm</b><div class="mu">20,000 hens · Standard</div></div><span class="pill">Unlocked</span></div>
+       <div class="receipt-row"><div><b>Current package</b><div class="mu">Paid at list price</div></div><strong>₱25,000</strong></div>
+       <div class="receipt-row"><div><b>Upgrade to Commercial</b><div class="mu">₱45,000 target price − ₱25,000 paid</div></div><strong>₱20,000</strong></div>`;
+}
+function paymentModeOptions(layout){
+  if(checkoutContext === 'upgrade')return `<div class="full-difference">
+    <div class="lb">FULL PRICE DIFFERENCE · DUE NOW</div>
+    <div class="sb" style="margin-top:6px"><span class="title">Standard → Commercial</span><strong class="amount">₱20,000</strong></div>
+    <div class="mu" style="margin-top:5px">The upgrade difference is paid in full.</div>
+  </div>`;
+  const selectedMethod = checkoutMethods.find(method => method.id === paymentMethod);
+  const fullOnly = Boolean(selectedMethod && selectedMethod.id !== 'card');
+  return `<div class="mode-options ${layout} ${fullOnly ? 'single' : ''}">
+    <button class="pay-option ${paymentMode === 'full' ? 'on' : ''}" aria-pressed="${paymentMode === 'full'}" onclick="choosePaymentMode('full')">
+      <span class="option-title">Pay in full</span>
+      <span class="option-price">₱20,000 once</span>
+      <span class="option-detail">${fullOnly ? `Full payment only · ${selectedMethod.name}` : 'One payment · unlock after payment'}</span>
+    </button>
+    ${fullOnly ? '' : `
+    <button class="pay-option ${paymentMode === 'installment' ? 'on' : ''}" aria-pressed="${paymentMode === 'installment'}" onclick="choosePaymentMode('installment')">
+      <span class="option-title">10-month installment</span>
+      <span class="option-price">₱4,000 down</span>
+      <span class="option-detail">Card only · then ₱1,600 / month × 10<br>Total ₱20,000</span>
+    </button>`}
+  </div>`;
+}
+function paymentMethodOptions(){
+  return `<div class="method-list">${checkoutMethods.map(method => `<button class="method-row ${paymentMethod === method.id ? 'on' : ''}" aria-pressed="${paymentMethod === method.id}" onclick="choosePaymentMethod('${method.id}')">
+    <span class="method-dot"></span><span class="method-copy"><b>${method.name}</b><small>${method.fee}</small></span>
+  </button>`).join('')}</div>
+  <div class="mu small" style="margin-top:8px">Gateway fees are shown for reference and aren’t added to this amount.</div>`;
+}
+function dueNow(){
+  if(checkoutContext === 'upgrade')return '₱20,000';
+  if(paymentMode === 'full')return '₱20,000';
+  if(paymentMode === 'installment')return '₱4,000';
+  return 'Choose a payment option';
+}
+function dueCaption(){
+  if(checkoutContext === 'upgrade')return 'Full price difference · Standard to Commercial';
+  if(paymentMode === 'full')return 'Full package price · unlock after payment';
+  if(paymentMode === 'installment')return 'Down payment today · ₱1,600 × 10 monthly payments';
+  return 'Select full payment or installments to see what’s due today.';
+}
+function duePanel(){
+  return `<section class="due-panel">
+    <div class="sb"><span class="lb">DUE TODAY</span><strong>${dueNow()}</strong></div>
+    <div class="mu" style="margin-top:5px">${dueCaption()}</div>
+  </section>`;
+}
+function canContinue(){
+  return Boolean(paymentMethod) && (checkoutContext === 'upgrade' || Boolean(paymentMode));
+}
+function continueButton(){
+  const ready = canContinue();
+  const label = checkoutContext === 'upgrade'
+    ? 'Pay ₱20,000 difference'
+    : paymentMode === 'full'
+      ? 'Pay ₱20,000 and unlock'
+      : paymentMode === 'installment'
+        ? 'Pay ₱4,000 down payment and unlock'
+        : 'Choose a payment option';
+  return `<button class="btn" ${ready ? '' : 'disabled'} onclick="submitCheckout()">${label}</button>
+    <div class="mu small" style="text-align:center;margin-top:7px">${ready ? 'Review your payment details before continuing.' : checkoutContext === 'upgrade' ? 'Select a payment method to continue.' : 'Select a payment option and method to continue.'}</div>`;
+}
+function choosePaymentMode(mode){
+  if(checkoutContext !== 'purchase')return;
+  if(mode === 'installment' && paymentMethod && paymentMethod !== 'card')return;
+  paymentMode = mode;
+  render();
+  document.querySelector('.pay-option[aria-pressed="true"]')?.focus({preventScroll:true});
+}
+function choosePaymentMethod(method){
+  if(!checkoutMethods.some(option => option.id === method))return;
+  paymentMethod = method;
+  if(checkoutContext === 'purchase' && method !== 'card')paymentMode = 'full';
+  render();
+  document.querySelector('.method-row[aria-pressed="true"]')?.focus({preventScroll:true});
+}
+function setCheckoutContext(context){
+  checkoutContext = context === 'upgrade' ? 'upgrade' : 'purchase';
+  paymentMode = null;
+  paymentMethod = null;
+  updateUrl();
+  render();
+  document.querySelector('main').scrollTop = 0;
+  document.querySelector('.context-switch button.on')?.focus({preventScroll:true});
+}
+function submitCheckout(){
+  if(!canContinue())return showToast('Select the payment option and method first');
+  showToast('Checkout preview only · payment processing is not connected');
+}
+function variantsForScreen(){
+  return screen === 'billing' ? billingVariants : checkoutVariants;
+}
+function updateUrl(){
+  const url = new URL(location.href);
+  url.searchParams.set('screen', screen);
+  url.searchParams.set('variant', variant);
+  if(screen === 'checkout')url.searchParams.set('context', checkoutContext);
+  else url.searchParams.delete('context');
+  history.pushState({screen, variant, context:checkoutContext}, '', url);
+}
+function render(){
+  const list = variantsForScreen();
+  const selected = list.find(v => v.key === variant) || list[0];
+  variant = selected.key;
+  document.querySelector('#content').innerHTML = typeof selected.html === 'function' ? selected.html() : selected.html;
+  document.querySelector('#variant-label').innerHTML = `${selected.key} <small>· ${selected.name}</small>`;
+  document.querySelector('#page-title').textContent = screen === 'checkout' ? 'Checkout' : 'Billing & Care Plan';
+  document.querySelector('#page-back').setAttribute('aria-label', screen === 'checkout' ? 'View billing status' : 'Preview checkout');
+}
+function setVariant(key){
+  variant = variantsForScreen().some(v => v.key === key) ? key : 'A';
+  updateUrl();
+  render();
+  document.querySelector('main').scrollTop = 0;
+}
+function stepVariant(direction){
+  const list = variantsForScreen();
+  const index = list.findIndex(v => v.key === variant);
+  setVariant(list[(index + direction + list.length) % list.length].key);
+}
+function openCheckout(context='purchase'){
+  screen = 'checkout';
+  checkoutContext = context === 'upgrade' ? 'upgrade' : 'purchase';
+  paymentMode = null;
+  paymentMethod = null;
+  variant = 'A';
+  updateUrl();
+  render();
+  document.querySelector('main').scrollTop = 0;
+}
+function togglePreviewScreen(){
+  if(screen === 'checkout'){
+    screen = 'billing';
+    paymentMode = null;
+    paymentMethod = null;
+  }else{
+    screen = 'checkout';
+    checkoutContext = 'purchase';
+    paymentMode = null;
+    paymentMethod = null;
+  }
+  updateUrl();
+  render();
+  document.querySelector('main').scrollTop = 0;
+}
+let toastTimer;
+function showToast(message){
+  const toast = document.querySelector('#toast');
+  toast.textContent = message;
+  toast.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('on'), 2200);
+}
+window.addEventListener('popstate', () => {
+  params = new URLSearchParams(location.search);
+  screen = params.get('screen') === 'billing' ? 'billing' : 'checkout';
+  checkoutContext = params.get('context') === 'upgrade' ? 'upgrade' : 'purchase';
+  variant = params.get('variant') || 'A';
+  paymentMode = null;
+  paymentMethod = null;
+  render();
+});
+window.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (['INPUT','TEXTAREA'].includes(document.activeElement.tagName) || document.activeElement.isContentEditable) return;
+  if (event.key === 'ArrowLeft') stepVariant(-1);
+  if (event.key === 'ArrowRight') stepVariant(1);
+});
+if(!billingVariants.some(v => v.key === variant) && !checkoutVariants.some(v => v.key === variant))variant = 'A';
+render();
+</script>
+</body>
+</html>
